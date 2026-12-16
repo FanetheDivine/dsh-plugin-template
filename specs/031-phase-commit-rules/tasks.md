@@ -48,8 +48,8 @@ description: "Task list for 031-phase-commit-rules implementation"
 
 **Independent Test**: 检查两份 `SKILL.md` 覆盖 FR-003、FR-009、FR-011、FR-012，形成 `intake → issues.md → implement` 的闭环。
 
-- [ ] T004 [P] [US3] 更新 `.dsh/skills/speckit-implement/SKILL.md`：增加只读读取 `issues.md`、同时过滤失效追加任务与原始任务并报告、当前未提交阶段废弃任务在工作区撤销，以及每阶段完成时将代码产出与对应 `[X]` 勾选合并为一个实施 commit 的本地补丁
-- [ ] T005 [P] [US4] 更新 `.dsh/skills/speckit-intake/SKILL.md`：在「落点」步骤补充受影响的原始任务编号要求，并新增整阶段 `git revert --no-commit` 时在 `issues.md` 备注与关联产物中留痕原 commit 与回退 commit 的步骤
+- [X] T004 [P] [US3] 更新 `.dsh/skills/speckit-implement/SKILL.md`：增加只读读取 `issues.md`、同时过滤失效追加任务与原始任务并报告、当前未提交阶段废弃任务在工作区撤销，以及每阶段完成时将代码产出与对应 `[X]` 勾选合并为一个实施 commit 的本地补丁
+- [X] T005 [P] [US4] 更新 `.dsh/skills/speckit-intake/SKILL.md`：在「落点」步骤补充受影响的原始任务编号要求，并新增整阶段 `git revert --no-commit` 时在 `issues.md` 备注与关联产物中留痕原 commit 与回退 commit 的步骤
 
 **Checkpoint**: 废弃或回退任务的四种状态在 `AGENTS.md`、`speckit-intake` 与 `speckit-implement` 间闭环无歧义。
 

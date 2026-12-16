@@ -37,7 +37,7 @@ Run `.specify/scripts/bash/check-prerequisites.sh --json --paths-only` from the 
    - 范围外：报告与当前 feature 无关。
    - 缺陷只在「实现不符合 spec」与「spec 不符合预期」之间取值。
    - 判不出来时记「待确认」，向用户提问一次。
-4. **落点**：写受影响的 FR、SC、US-AC 或任务编号。落点写不出来时回到第 3 步重新判定。
+4. **落点**：写受影响的 FR、SC、US-AC 或任务编号。报告导致 `tasks.md` 中尚未执行的原始任务失效时，落点 MUST 包含受影响的原始任务编号。落点写不出来时回到第 3 步重新判定。
 5. **分流**：按判定执行对应命令，把 issue 编号与落点作为输入。
    - 实现不符合 spec：执行 `speckit-converge`，追加任务的描述 MUST 引用 issue 编号。
    - spec 不符合预期：执行 `speckit-specify` 修改既有需求与场景，落点写受影响的章节与需求编号；更新后依次经过 clarify、plan、tasks。
@@ -48,7 +48,8 @@ Run `.specify/scripts/bash/check-prerequisites.sh --json --paths-only` from the 
 7. **改判**：编号不变，重写判定与去向，备注追加「<日期> 改判：原判定 → 新判定，理由」，状态回到「待处理」后重新分流。
 8. **撤回**：状态改为「已撤回」，备注写日期与理由，保留原行。
 9. **已改的 spec**：由用户选择「保留」或「回退」。回退时再次执行 `speckit-specify`，选择与结果写入备注。
-10. **写入边界**：本 skill 是 `issues.md` 的唯一写入方，其他命令只读。写入落在路由之前，路由失败或用户暂缓时状态停在「待处理」。
+10. **整阶段回退留痕**：仅当已提交阶段整体作废且无后续依赖并执行 `git revert --no-commit <sha>` 时，确认保留 `tasks.md` 原已完成阶段勾选与 `issues.md`、`spec.md` 记录后提交独立回退 commit，并在对应 issue 的备注与关联产物中记下原 commit 与回退 commit。
+11. **写入边界**：本 skill 是 `issues.md` 的唯一写入方，其他命令只读。写入落在路由之前，路由失败或用户暂缓时状态停在「待处理」。
 
 ## 豁免
 
