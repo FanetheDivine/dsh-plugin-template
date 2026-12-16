@@ -20,12 +20,14 @@
 - [P-004] Q: 本次变更如何执行自身提交？ -> A: 自本计划起严格执行新规：规划文档（plan、research、quickstart、tasks）形成独立规划 commit；随后 4 个实施阶段各形成 1 个实施 commit（包含对应 `[X]` 勾选）。
 - [P-005] Q: `I-001` 重写 `speckit-intake/SKILL.md` 的英文枚举与 `AGENTS.md` 的章节结构如何设计？ -> A: `issues.md` 列名采用 `ID | Date | Phase | Observed | Expected | Classification | Route | Target | Status | Notes | Artifacts`；Classification 取 `Implementation Gap`、`Spec Mismatch`、`New Requirement`、`Out of Scope`、`Pending`；Status 取 `Open`、`Routed`、`Resolved`、`Waived`、`Withdrawn`；`AGENTS.md` 在 `# 开发流程` 下按步骤表、中途报告、提交规则、废弃或回退处置分节平铺，同步更新 `docs/development.md` 链接到 `#中途报告`。
 - [P-006] Q: `I-002` 下沉门禁与精简 `AGENTS.md` 的具体落点是什么？ -> A: `AGENTS.md` 主流程表改为「步骤 | skill | 触发条件」，仅保留跨 skill 编排与 `speckit-analyze` 必做阈值；`Open` issue 门禁直接写入 `speckit-tasks/SKILL.md` 与 `speckit-worktree-finish`（同步改 `.specify/extensions/worktree/commands/speckit.worktree.finish.md` 和 `.dsh/skills/speckit-worktree-finish/SKILL.md`，保留 front matter）；`[P]` 子代理并行要求同步写入 `AGENTS.md` 与 `speckit-implement/SKILL.md`。
+- [P-007] Q: `I-003` 进一步消除 `AGENTS.md` 复述后的最终归属是什么？ -> A: `AGENTS.md` 的 `# 开发流程` 只保留 `## 主流程`（末行无编号行收口 `speckit-intake`）、`## 关于 speckit-analyze 的说明`（3 次用户 issue 阈值）与 `## 提交规则`（全局 Git 规则）；已提交任务的废弃与回退分级处置补全到 `speckit-intake/SKILL.md`；未执行跳过、工作区撤销与 `[P]` 允许子代理并行归属 `speckit-implement/SKILL.md`；`docs/development.md` 锚点更新为 `#主流程`。
 
 ## Review Record
 
 - 2026-12-17 | Decision: Waived | Scope: current full document（用户批准完整规格时明确授权「后续自行实现即可」） | Open items: none | Risks: 受管核心 skill 本地补丁增至 4 个（specify、plan、tasks、implement），上游 Spec Kit 刷新时需对照 `docs/development.md` 登记表逐条复核并重应用
 - 2026-12-17 | Decision: Waived | Scope: current full document（增量纳入 I-001 与 P-005，保留 Phase 1–4 冻结并追加 Phase 5） | Open items: none | Risks: `speckit-intake` 改为英文枚举后与旧中文 `issues.md` 格式不同，新 feature 统一按英文格式创建
 - 2026-12-17 | Decision: Waived | Scope: current full document（增量纳入 I-002 与 P-006，保留 Phase 1–5 冻结并追加 Phase 6） | Open items: none | Risks: 同步更新 worktree 扩展源码与渲染后 skill 时须保持正文一致且保留 front matter
+- 2026-12-17 | Decision: Waived | Scope: current full document（增量纳入 I-003 与 P-007，保留 Phase 1–6 冻结并追加 Phase 7） | Open items: none | Risks: 无新增风险
 
 ## Summary
 
@@ -87,14 +89,16 @@ specs/031-phase-commit-rules/
 ### Changed Files (repository root)
 
 ```text
-AGENTS.md                                    # 提交分离规则、任务四级处置总则与流程表门禁
-.dsh/skills/speckit-plan/SKILL.md            # 本地补丁：plan.md 已存在时就地增量更新
-.dsh/skills/speckit-tasks/SKILL.md           # 本地补丁：冻结已提交阶段、更新待执行阶段、ID 单调递增
-.dsh/skills/speckit-implement/SKILL.md       # 本地补丁：过滤失效原始/追加任务、工作区撤销与阶段提交
-.dsh/skills/speckit-intake/SKILL.md          # 原始任务落点要求与整阶段 revert 留痕
-docs/development.md                          # 更新 Spec Kit 流程表并登记全部核心 skill 本地补丁
-.specify/integrations/dsh.manifest.json      # 同步 plan/tasks/implement 的 SHA-256
-CHANGELOG.md                                 # 新增 Unreleased 条目
+AGENTS.md                                                        # 主流程表（含 speckit-intake 行）、analyze 说明与全局提交规则
+.dsh/skills/speckit-plan/SKILL.md                                # 本地补丁：plan.md 已存在时就地增量更新
+.dsh/skills/speckit-tasks/SKILL.md                               # 本地补丁：冻结已提交阶段、更新待执行阶段、Open issue 门禁
+.dsh/skills/speckit-implement/SKILL.md                           # 本地补丁：过滤失效任务、工作区撤销、[P] 子代理并行与阶段提交
+.dsh/skills/speckit-intake/SKILL.md                              # 英文重写：分类/状态枚举、原始任务落点与已提交任务回退规则
+.specify/extensions/worktree/commands/speckit.worktree.finish.md # 扩展源码：Deliver 模式 Open issue 门禁
+.dsh/skills/speckit-worktree-finish/SKILL.md                     # 渲染同步：Deliver 模式 Open issue 门禁
+docs/development.md                                              # 流程表、锚点更新与核心 skill 本地补丁登记
+.specify/integrations/dsh.manifest.json                          # 同步 plan/tasks/implement 的 SHA-256
+CHANGELOG.md                                                     # 新增 Unreleased 条目
 ```
 
 **Structure Decision**: 仅修改现有文档、skill 与 manifest，不新增源码目录、脚本或测试文件。
