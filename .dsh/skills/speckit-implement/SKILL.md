@@ -106,6 +106,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - **IF EXISTS**: Read research.md for technical decisions and constraints
    - **IF EXISTS**: Read .specify/memory/constitution.md for governance constraints
    - **IF EXISTS**: Read quickstart.md for integration scenarios
+   - **IF EXISTS**: Read issues.md (read-only) to filter invalidated tasks
 
 4. **Project Setup Verification**:
    - **REQUIRED**: Create/verify ignore files based on actual project setup:
@@ -159,10 +160,13 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 6. Execute implementation following the task plan:
    - **Phase-by-phase execution**: Complete each phase before moving to the next
-   - **Respect dependencies**: Run sequential tasks in order, parallel tasks [P] can run together
+   - **Respect dependencies**: Run sequential tasks in order; parallel tasks marked [P] may be executed in parallel using subagents
    - **Follow TDD approach**: Execute test tasks before their corresponding implementation tasks
    - **File-based coordination**: Tasks affecting the same files must run sequentially
    - **Validation checkpoints**: Verify each phase completion before proceeding
+   - **Issue-based task filtering**: Skip both appended tasks and original tasks whose associated issue in `issues.md` is withdrawn or reclassified as no longer required; keep `tasks.md` unedited for skipped items and list their task IDs in the completion report
+   - **Discarded work before commit**: If a task in the current uncommitted phase is invalidated, undo its workspace changes so the phase still produces a single commit
+   - **Phase commit boundary**: After completing a phase and marking its completed tasks `[X]` in `tasks.md`, create one implementation commit containing both the phase outputs and those `[X]` updates
    - **New unknowns**: If a new uncertainty, unverified assumption, or implementation choice appears, stop the affected work. Record it in `Open Decisions`, complete exploration, and return to `/speckit-clarify` for requirement changes or `/speckit-plan` for implementation choices. Obtain the required review again before resuming.
 
 7. Implementation execution rules:

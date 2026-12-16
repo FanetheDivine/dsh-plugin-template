@@ -59,6 +59,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Both documents MUST have status `Approved` or `Waived` for their current complete versions.
    - Every item in both `Open Decisions` sections MUST be answered or explicitly waived by the user, with unresolved items and risks recorded.
    - Partial approval, missing review records, or substantive changes after review keep the corresponding document at `Draft`.
+   - If `issues.md` exists in the active feature directory, inspect it (read-only): every `Open` issue affecting this feature MUST be accounted for in the generated tasks or explicitly marked `Waived` by the user before task generation proceeds.
    - If the spec gate fails, return to `/speckit-clarify`. If the plan gate fails, return to `/speckit-plan` for implementation clarification and full-plan review.
    - Do not run `setup-tasks.sh` when either gate fails.
 
@@ -93,6 +94,10 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Dependencies section showing story completion order
    - Parallel execution examples per story
    - Implementation strategy section (MVP first, incremental delivery)
+   - **Incremental regeneration when `tasks.md` already exists**:
+     - Treat phases already implemented and committed in git as frozen history: preserve their phase numbers, task IDs, descriptions, and `[X]` checkboxes unchanged, and never insert new tasks into a committed phase.
+     - Pending phases that have not yet been executed or committed may be updated or replaced in place, numbered immediately after the last frozen phase.
+     - Place all added, revised, and removal or remediation work for committed behavior in pending phases, assign strictly increasing task IDs greater than the historical maximum without reusing removed IDs, and cite the source issue ID on affected phases or tasks.
 
 ## Mandatory Post-Execution Hooks
 

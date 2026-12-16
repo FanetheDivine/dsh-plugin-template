@@ -144,9 +144,9 @@ DSH 从 `.dsh/skills/` 加载 `speckit-*` skill，在对话框输入 `/` 调用�
 | 1 | `/speckit-specify <需求描述>` | 主工作区 `main` 同步到 `origin/main`，占号分支、worktree、规格草稿与待确认决策 |
 | 2 | `/speckit-clarify` | 探索结果、分批访谈记录、更新后的 spec，以及完整规格的 `Approved` 或 `Waived` 审查记录 |
 | 3 | `/speckit-plan` | `plan.md` 与设计产物、实现细节访谈记录，以及完整计划的 `Approved` 或 `Waived` 审查记录 |
-| 4 | `/speckit-tasks` | 通过规格与计划门禁后生成的 `tasks.md` |
+| 4 | `/speckit-tasks` | 通过规格与计划门禁后生成或增量更新的 `tasks.md` |
 | 5 | `/speckit-analyze` | 跨产物一致性报告 |
-| 6 | `/speckit-implement` | 复核门禁并按阶段提交的实现；新未决项返回对应访谈 |
+| 6 | `/speckit-implement` | 复核门禁、按 `issues.md` 过滤并按实施阶段提交的实现；新未决项返回对应访谈 |
 | — | `/speckit-intake <报告>` | `issues.md` 中的 issue 记录、判定与去向；流程途中收到报告时先执行这一步 |
 | 7 | `/speckit-worktree-finish` | 基线同步、编号校验、PR、无上限等待 CI 与合并、合并后同步主工作区 `main` 并清理，或以 `abandon` 放弃：删除 worktree 与本地分支，关闭 PR 并删除远程分支；两种模式都在清理前同步 `main` |
 
@@ -155,7 +155,7 @@ DSH 从 `.dsh/skills/` 加载 `speckit-*` skill，在对话框输入 `/` 调用�
 - 同号分支按完整分支名排序，保留第一个，其余自动改号；占号失败时中止，不留下分支与 worktree。
 - `/speckit-worktree-finish` 在推送与 PR 前运行 `check-spec-number.sh`，发现同号时停止。
 - `worktrees/` 已加入 `.gitignore`，biome 与 vitest 也会跳过它。
-- 记录与分流规则见 [speckit-intake](../.dsh/skills/speckit-intake/SKILL.md)，触发条件见 [AGENTS.md](../AGENTS.md#流程途中收到报告)。
+- 记录与分流规则见 [speckit-intake](../.dsh/skills/speckit-intake/SKILL.md)，触发条件见 [AGENTS.md](../AGENTS.md#主流程)。
 
 ## 维护 Spec Kit 核心流程
 
@@ -180,7 +180,12 @@ spec 与 plan 模板包含状态、待确认决策、澄清记录和审查记录
 - [speckit-implement](../.dsh/skills/speckit-implement/SKILL.md)：实现前复核与新未决项处理。
 - [speckit-intake](../.dsh/skills/speckit-intake/SKILL.md)：issue 记录、判定与分流。本 skill 由本仓库手写，不来自 integration。
 
-`speckit-specify` 含一处本地补丁：`spec.md` 已存在时就地更新，只改受影响章节。同步上游时保留这段分支。
+核心 skill 本地补丁，同步上游时逐项保留：
+
+- `speckit-specify`：`spec.md` 已存在时就地更新，只改受影响章节。
+- `speckit-plan`：`plan.md` 已存在时就地增量更新，保留有效技术决策与 `Review Record`。
+- `speckit-tasks`：`tasks.md` 已存在时冻结已提交阶段，仅更新待执行阶段并递增任务 ID；生成前核对 `issues.md` 中的 `Open` issue。
+- `speckit-implement`：只读读取 `issues.md` 过滤失效任务，`[P]` 任务允许使用子代理并行完成，并按实施阶段提交含 `[X]` 勾选的 commit。
 
 ## 维护 worktree 扩展
 

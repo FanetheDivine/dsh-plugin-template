@@ -34,6 +34,9 @@ You **MUST** consider the user input before proceeding (if not empty). Input con
   implementation in this conversation, show what was built (tasks completed, test results) and
   ask for acceptance before going further. When invoked as the optional `after_implement` hook,
   only offer this command — do not run it without the user's go-ahead.
+- **Deliver mode requires clean issue status.** If `issues.md` exists in the active feature
+  directory, inspect it (read-only) before delivering: every `Open` issue MUST be resolved or
+  explicitly marked `Waived` via `/speckit-intake` before proceeding.
 
 ## Deliver mode
 
