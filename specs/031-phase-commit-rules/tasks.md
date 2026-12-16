@@ -75,9 +75,9 @@ description: "Task list for 031-phase-commit-rules implementation"
 
 **Independent Test**: 审读重写后的 `speckit-intake/SKILL.md`、`AGENTS.md` 与 `docs/development.md`，确认全部英文枚举一致、锚点有效且 `pnpm format && pnpm check` 通过。
 
-- [ ] T009 [P] [US5] 重写 `.dsh/skills/speckit-intake/SKILL.md` 为英文：统一 front matter、`issues.md` 表头、Classification 与 Status 枚举（`Open`、`Routed`、`Resolved`、`Waived`、`Withdrawn`），梳理清晰分节与规则，保留全部既有行为（I-001）
-- [ ] T010 [P] [US5] 重写 `AGENTS.md` 的 `# 开发流程` 节并将 `# 流程途中收到报告` 并入其中，优化语言与结构，与英文 `issues.md` 状态值对齐（I-001）
-- [ ] T011 [US5] 更新 `docs/development.md` 中指向 `AGENTS.md` 的锚点链接，补充 `CHANGELOG.md`，更新 `specs/031-phase-commit-rules/issues.md` 中 `I-001` 状态为 `Resolved`，运行 `pnpm format && pnpm check`（I-001）
+- [X] T009 [P] [US5] 重写 `.dsh/skills/speckit-intake/SKILL.md` 为英文：统一 front matter、`issues.md` 表头、Classification 与 Status 枚举（`Open`、`Routed`、`Resolved`、`Waived`、`Withdrawn`），梳理清晰分节与规则，保留全部既有行为（I-001）
+- [X] T010 [P] [US5] 重写 `AGENTS.md` 的 `# 开发流程` 节并将 `# 流程途中收到报告` 并入其中，优化语言与结构，与英文 `issues.md` 状态值对齐（I-001）
+- [X] T011 [US5] 更新 `docs/development.md` 中指向 `AGENTS.md` 的锚点链接，补充 `CHANGELOG.md`，更新 `specs/031-phase-commit-rules/issues.md` 中 `I-001` 状态为 `Resolved`，运行 `pnpm format && pnpm check`（I-001）
 
 **Checkpoint**: `speckit-intake`、`AGENTS.md` 与 `docs/development.md` 风格统一、结构清晰、门禁通过。
 

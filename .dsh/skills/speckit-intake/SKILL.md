@@ -1,6 +1,6 @@
 ---
 name: speckit-intake
-description: 把用户提出的缺陷与新需求记为 issue，判定后分流到 speckit-converge 或 speckit-specify。流程途中收到报告、需要改判或撤回时使用。
+description: Record mid-flow defects, requirement changes, and new requests as tracked issues in issues.md, classify them, and route to speckit-converge or speckit-specify. Use when receiving user reports mid-flow, reclassifying, withdrawing, waiving, or auditing issues before finish.
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: dsh-plugin-template
@@ -19,46 +19,77 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Prerequisite
 
-Run `.specify/scripts/bash/check-prerequisites.sh --json --paths-only` from the repository root and take `FEATURE_DIR`. The record file is `FEATURE_DIR/issues.md`.
+Run `.specify/scripts/bash/check-prerequisites.sh --json --paths-only` from the repository root and read `FEATURE_DIR`. The issue log path is `FEATURE_DIR/issues.md`.
 
-## Steps
+## Ownership
 
-1. **拆分**：把用户的消息拆成缺陷与新需求。一条消息含两类时拆成两条 issue，各占一个编号。
-2. **记录**：先写 `FEATURE_DIR/issues.md`，再改代码或 spec。
-   - 文件不存在时创建，首行写明本文件由 `speckit-intake` 维护，其他命令只读。
-   - 表格列：编号、日期、来源阶段、现象、期望、判定、去向、落点、状态、备注、关联产物。
-   - 编号取现有最大值加一，三位补零，形如 `I-001`，只增不减。
-   - 同一现象与同一落点重复上报时合并到既有 issue，更新日期，保留编号。
-   - 正文只写仓库内相对路径与公网 URL。
-3. **判定**：取一个值。
-   - 实现不符合 spec：行为与 spec 文字不一致。
-   - spec 不符合预期：行为与 spec 一致，用户认为 spec 本身不符合需求。
-   - 需求新增：spec 未提及该能力。
-   - 范围外：报告与当前 feature 无关。
-   - 缺陷只在「实现不符合 spec」与「spec 不符合预期」之间取值。
-   - 判不出来时记「待确认」，向用户提问一次。
-4. **落点**：写受影响的 FR、SC、US-AC 或任务编号。报告导致 `tasks.md` 中尚未执行的原始任务失效时，落点 MUST 包含受影响的原始任务编号。落点写不出来时回到第 3 步重新判定。
-5. **分流**：按判定执行对应命令，把 issue 编号与落点作为输入。
-   - 实现不符合 spec：执行 `speckit-converge`，追加任务的描述 MUST 引用 issue 编号。
-   - spec 不符合预期：执行 `speckit-specify` 修改既有需求与场景，落点写受影响的章节与需求编号；更新后依次经过 clarify、plan、tasks。
-   - 需求新增：执行 `speckit-specify` 在当前 spec 追加用户故事与功能需求，不新建 spec 目录或分支；更新后依次经过 clarify、plan、tasks。
-   - 两条 specify 路线分开：改既有需求用「spec 不符合预期」，追加需求用「需求新增」。判定与写法对不上时先改判定。
-   - 范围外：记录归属与处理意向，排期由用户当次决定。
-6. **状态**：记录后为「待处理」，分流后为「已分流」，任务完成或规格审查通过后为「已解决」。
-7. **改判**：编号不变，重写判定与去向，备注追加「<日期> 改判：原判定 → 新判定，理由」，状态回到「待处理」后重新分流。
-8. **撤回**：状态改为「已撤回」，备注写日期与理由，保留原行。
-9. **已改的 spec**：由用户选择「保留」或「回退」。回退时再次执行 `speckit-specify`，选择与结果写入备注。
-10. **整阶段回退留痕**：仅当已提交阶段整体作废且无后续依赖并执行 `git revert --no-commit <sha>` 时，确认保留 `tasks.md` 原已完成阶段勾选与 `issues.md`、`spec.md` 记录后提交独立回退 commit，并在对应 issue 的备注与关联产物中记下原 commit 与回退 commit。
-11. **写入边界**：本 skill 是 `issues.md` 的唯一写入方，其他命令只读。写入落在路由之前，路由失败或用户暂缓时状态停在「待处理」。
+- This skill is the **sole writer** of `FEATURE_DIR/issues.md`. All other commands treat it as read-only.
+- Write to `issues.md` **before** modifying code, `spec.md`, `plan.md`, or `tasks.md`. If routing fails or the user pauses, the issue stays recorded with status `Open`.
 
-## 豁免
+## Record Format
 
-用户豁免某条 issue 时，状态改为「已豁免」，备注写日期与理由。
+When `FEATURE_DIR/issues.md` does not exist, create it with a top comment stating it is maintained exclusively by `speckit-intake` and read-only for other commands.
 
-## 收尾核对
+Use a single Markdown table with these columns:
 
-被要求核对时，输出待处理 issue 的编号、判定与落点。
+```markdown
+| ID | Date | Phase | Observed | Expected | Classification | Route | Target | Status | Notes | Artifacts |
+```
+
+Rules:
+
+- **ID**: Zero-padded sequence `I-001`, `I-002`, ... computed as `max(existing) + 1`. IDs strictly increase and are never reused.
+- **Deduplication**: When the same observation and target are reported again, merge into the existing row, update `Date`, and preserve the original `ID`.
+- **Public references**: Use repository-relative paths and public URLs only.
+
+## Classification & Routing
+
+Assign exactly one `Classification` value:
+
+| Classification | Criteria | Route |
+| --- | --- | --- |
+| `Implementation Gap` | Behavior deviates from the spec text | Run `/speckit-converge`; appended task descriptions MUST cite the issue `ID` |
+| `Spec Mismatch` | Behavior matches the spec, but the spec does not match user intent | Run `/speckit-specify` to revise affected requirements in place, then run `clarify` -> `plan` -> `tasks` |
+| `New Requirement` | Capability not covered by the current spec | Run `/speckit-specify` to append user stories and requirements to the active spec without creating a new spec directory or branch, then run `clarify` -> `plan` -> `tasks` |
+| `Out of Scope` | Unrelated to the active feature | Defer; record ownership and user-decided scheduling in `Notes` |
+| `Pending` | Cannot classify reliably | Ask the user one clarifying question before routing |
+
+Classification constraints:
+
+- Defects MUST be classified as either `Implementation Gap` or `Spec Mismatch`.
+- Keep the two `/speckit-specify` routes distinct: edit existing requirements under `Spec Mismatch`; append new requirements under `New Requirement`. If the edit contradicts the classification, reclassify first.
+
+## Status Lifecycle
+
+Use one of these exact `Status` values:
+
+| Status | Meaning |
+| --- | --- |
+| `Open` | Recorded and awaiting classification, routing, or resolution |
+| `Routed` | Dispatched to `/speckit-converge` or `/speckit-specify` |
+| `Resolved` | Remediation task completed or spec revision approved |
+| `Waived` | Explicitly waived by the user with date and reason in `Notes` |
+| `Withdrawn` | Cancelled by the user with date and reason in `Notes`; row preserved |
+
+## Workflow
+
+1. **Split**: Separate defects and new requirements. When a message contains both, create two issues with distinct IDs.
+2. **Record**: Append or merge rows in `FEATURE_DIR/issues.md` with initial status `Open`.
+3. **Target**: Fill `Target` with affected `FR-###`, `SC-###`, `US/AC`, or task IDs. When a report invalidates unexecuted original tasks in `tasks.md`, `Target` MUST include those task IDs. If no target can be identified, re-evaluate the classification.
+4. **Classify & Route**: Set `Classification` and `Route`, invoke the target command with the issue `ID` and `Target`, and update `Status` to `Routed`. Update `Status` to `Resolved` once the remediation task completes or the spec revision passes review.
+
+## Corrections, Withdrawals & Reverts
+
+- **Reclassify**: Keep the original `ID`, overwrite `Classification` and `Route`, append `<Date> Reclassified: <old> -> <new> (<reason>)` to `Notes`, reset `Status` to `Open`, and re-route.
+- **Withdraw**: Set `Status` to `Withdrawn`, record the date and reason in `Notes`, and keep the row intact.
+- **Spec rollback**: When a withdrawn or reclassified issue already modified `spec.md`, ask the user to keep or revert the spec change. To revert, run `/speckit-specify` again and record the choice and outcome in `Notes`.
+- **Whole-phase revert tracking**: Only when an entire committed phase is discarded with no downstream dependency and reverted via `git revert --no-commit <sha>`, preserve the original `[X]` phase history in `tasks.md` along with `issues.md` and `spec.md` records before committing the standalone revert commit. Record both the original commit and the revert commit in `Notes` and `Artifacts`.
+- **Waive**: When the user waives an issue, set `Status` to `Waived` and record the date and reason in `Notes`.
+
+## Finish Audit
+
+When auditing before `/speckit-worktree-finish`, list every `Open` issue with its `ID`, `Classification`, and `Target`. Finish proceeds only after all `Open` issues are resolved or marked `Waived`.
 
 ## Output
 
-报告新增或更新的 issue 编号、判定与去向。
+Report the added or updated issue `ID`, `Classification`, `Status`, and `Route`.
