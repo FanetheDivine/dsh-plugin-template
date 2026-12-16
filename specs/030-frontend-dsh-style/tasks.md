@@ -18,8 +18,8 @@
 
 **Independent Test**: 按 [quickstart.md](./quickstart.md) 第 2 步核对 `.specify/memory/constitution.md`。
 
-- [ ] T002 [US1] 按 [research.md](./research.md#r1-宪章原则-vi-正文) R1 在 `.specify/memory/constitution.md` 新增原则 `VI. 前端 UI 风格`，更新版本号为 `2.2.0`、`Last Amended` 为 `2026-12-16` 并同步顶部 Sync Impact Report
-- [ ] T003 [US2] 运行 `pnpm format && pnpm check`，提交 `.specify/memory/constitution.md` 与任务状态更新
+- [X] T002 [US1] 按 [research.md](./research.md#r1-宪章原则-vi-正文) R1 在 `.specify/memory/constitution.md` 新增原则 `VI. 前端 UI 风格`，更新版本号为 `2.2.0`、`Last Amended` 为 `2026-12-16` 并同步顶部 Sync Impact Report
+- [X] T003 [US2] 运行 `pnpm format && pnpm check`，提交 `.specify/memory/constitution.md` 与任务状态更新
 
 ---
 

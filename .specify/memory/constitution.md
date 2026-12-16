@@ -1,9 +1,9 @@
 <!--
 Sync Impact Report
-- Version change: 2.0.0 → 2.1.0
-- Modified principles:
-  - III. 文档结构：文档分为用户文档与技术文档；`README.md` 为用户文档，不计入单一归属；新增 README 规则；同步要求改为插件功能或使用建议变化时更新 README
-- Added sections: 无
+- Version change: 2.1.0 → 2.2.0
+- Modified principles: 无
+- Added sections:
+  - VI. 前端 UI 风格：涉及前端 UI 的变更 MUST 符合 DSH 原生视觉与交互风格；SHOULD 优先在原有组件微调并优先引用 DSH 自带前端组件与 CSS；偏离时按 Governance 在 Complexity Tracking 记录理由与风格对齐方式
 - Removed sections: 无
 - Templates requiring updates: 无，plan、spec、tasks 模板在运行时读取本文件
 - Follow-up TODOs: 无
@@ -106,6 +106,16 @@ README 规则：
 
 理由：其他用户克隆仓库后，每个链接、路径与依赖都必须能在其环境中解析。
 
+### VI. 前端 UI 风格
+
+涉及前端 UI 的变更 MUST 符合 DSH 原生视觉与交互风格：
+
+- 调整界面时 SHOULD 优先在 DSH 原有组件上进行微调。
+- 实现界面时 SHOULD 优先引用 DSH 自带的前端组件与 CSS，例如宿主平台模块提供的 `@deepseek-ai/dsh-client-ui-primitives`、`@deepseek-ai/dsh-client-schema-form` 及 `--dsw-*` 主题令牌。
+- 特殊场景无法复用 DSH 组件或需偏离本原则时，MUST 按 Governance 在 `plan.md` 的 Complexity Tracking 记录理由与风格对齐方式。
+
+理由：插件前端直接嵌入 DSH 界面，复用宿主组件与主题令牌能保持一致的视觉与交互体验，并自动跟随宿主明暗主题。
+
 ## Governance
 
 优先级从高到低：
@@ -130,4 +140,4 @@ README 规则：
   - PATCH：措辞澄清。
 - `/speckit-plan` 的 Constitution Check 与 `/speckit-analyze` MUST 逐条核对本宪章。
 
-**Version**: 2.1.0 | **Ratified**: 2026-11-17 | **Last Amended**: 2026-11-24
+**Version**: 2.2.0 | **Ratified**: 2026-11-17 | **Last Amended**: 2026-12-16
