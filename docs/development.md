@@ -42,6 +42,7 @@
 - `PLATFORM_MODULES` 列出宿主冻结模块表提供的模块，构建时保持 external。
 - 新增或升级宿主客户端依赖时，核对平台种子表与宿主版本。
 - 类型声明由 `tsc -p tsconfig.build.json` 生成到 `dist/client/`。
+- 前端 UI 风格与组件复用约束见[宪章](../.specify/memory/constitution.md)原则 VI。
 
 ## 前端 UI 链接
 

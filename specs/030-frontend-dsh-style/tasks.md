@@ -29,8 +29,8 @@
 
 **Independent Test**: 按 [quickstart.md](./quickstart.md) 第 3 步核对 `docs/development.md`。
 
-- [ ] T004 [US3] 按 [research.md](./research.md#r2-技术文档链接引用) R2 在 `docs/development.md` 的 `## 前端构建` 小节末尾追加指向宪章原则 VI 的单行链接
-- [ ] T005 [US3] 运行 `pnpm format && pnpm check`，提交 `docs/development.md` 与任务状态更新
+- [X] T004 [US3] 按 [research.md](./research.md#r2-技术文档链接引用) R2 在 `docs/development.md` 的 `## 前端构建` 小节末尾追加指向宪章原则 VI 的单行链接
+- [X] T005 [US3] 运行 `pnpm format && pnpm check`，提交 `docs/development.md` 与任务状态更新
 
 ---
 
