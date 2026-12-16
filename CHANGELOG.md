@@ -4,6 +4,9 @@
 
 ### Changed
 
+- 新增 `/speckit-intake`：把流程途中提出的缺陷与新需求记为 `issues.md` 中的 issue，缺陷按「实现不符合 spec」与「spec 不符合预期」分流，并支持改判、撤回与豁免
+- `speckit-specify` 支持就地更新已有 spec，只改受影响章节并保留审查记录
+- `AGENTS.md` 增加流程途中报告的触发条件，以及在任务生成、实现与收尾三处的 issue 门禁
 - `demo_echo` 的参数声明改为手写普通 JSON 常量，`parameters` 经 `as const satisfies` 受 zod 推出的类型约束；新增 `tests/tool-schema.test.ts` 与 `tests/support/lossless-json.ts` 校验全部工具声明的无损 JSON 与手写声明和 zod 投影的一致性
 - `docs/how-it-works.md` 增加工具参数声明小节：`parameters` MUST 是宿主可克隆的无损 JSON，`z.toJSONSchema` 的输出因不可枚举且不可删除的 `~standard` 键暂不可用
 - `docs/development.md` 新增「依赖升级」小节：核对宿主能否直接接受 zod 输出，以及接受后的简化步骤

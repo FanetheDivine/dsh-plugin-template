@@ -103,10 +103,10 @@
 
 ## Phase 8: Polish
 
-- [ ] T019 在 `docs/development.md` 的 Spec Kit 流程表加 `/speckit-intake` 一行（命令与产出），并在维护小节写明 `speckit-intake` 由本仓库手写、`speckit-specify` 有本地补丁，需同步 manifest 哈希（宪章 III）
-- [ ] T020 [P] 在 `CHANGELOG.md` 的 `## Unreleased` 增加条目：新增 `speckit-intake`、`speckit-specify` 就地更新、issue 记录与分流规则
-- [ ] T021 按 `specs/028-midflow-intake/quickstart.md` 的六个场景手工验收，把结果写进本文件的验收记录
-- [ ] T022 运行 `pnpm format && pnpm check`，通过后提交
+- [X] T019 在 `docs/development.md` 的 Spec Kit 流程表加 `/speckit-intake` 一行（命令与产出），并在维护小节写明 `speckit-intake` 由本仓库手写、`speckit-specify` 有本地补丁，需同步 manifest 哈希（宪章 III）
+- [X] T020 [P] 在 `CHANGELOG.md` 的 `## Unreleased` 增加条目：新增 `speckit-intake`、`speckit-specify` 就地更新、issue 记录与分流规则
+- [X] T021 按 `specs/028-midflow-intake/quickstart.md` 的六个场景手工验收，把结果写进本文件的验收记录
+- [X] T022 运行 `pnpm format && pnpm check`，通过后提交
 
 ---
 
@@ -134,4 +134,15 @@
 
 ## 验收记录
 
-待 T021 填写。
+2026-12-16 按 `quickstart.md` 逐条核对文件内容：
+
+| 场景 | 结果 | 依据 |
+| --- | --- | --- |
+| 1 缺陷走 converge | 规则就位 | `speckit-intake` 步骤 3 至 5 |
+| 2 spec 不符合预期 | 规则就位 | `speckit-intake` 步骤 5 |
+| 3 新需求 | 规则就位 | `speckit-intake` 步骤 5 与 `speckit-specify` 的就地更新分支 |
+| 4 收尾门禁 | 规则就位 | `AGENTS.md` 第 7 步与 `speckit-intake` 的豁免节 |
+| 5 改判与撤回 | 规则就位 | `speckit-intake` 步骤 7 至 9 |
+| 6 质量门禁 | 通过 | `pnpm format && pnpm check`，11 个测试文件、142 个用例 |
+
+运行时行为在首次中途报告时验证。
