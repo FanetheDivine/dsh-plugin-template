@@ -93,6 +93,10 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Dependencies section showing story completion order
    - Parallel execution examples per story
    - Implementation strategy section (MVP first, incremental delivery)
+   - **Incremental regeneration when `tasks.md` already exists**:
+     - Treat phases already implemented and committed in git as frozen history: preserve their phase numbers, task IDs, descriptions, and `[X]` checkboxes unchanged, and never insert new tasks into a committed phase.
+     - Pending phases that have not yet been executed or committed may be updated or replaced in place, numbered immediately after the last frozen phase.
+     - Place all added, revised, and removal or remediation work for committed behavior in pending phases, assign strictly increasing task IDs greater than the historical maximum without reusing removed IDs, and cite the source issue ID on affected phases or tasks.
 
 ## Mandatory Post-Execution Hooks
 

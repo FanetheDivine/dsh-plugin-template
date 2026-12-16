@@ -44,7 +44,9 @@ For single quotes in arguments, use valid shell escaping or double quotes.
 
 ### 3. Load context
 
-Read `FEATURE_SPEC`, `.specify/memory/constitution.md`, and the copied `IMPL_PLAN` template. The template includes `Open Decisions`, `Clarifications`, and `Review Record` sections that must be populated.
+Read `FEATURE_SPEC`, `.specify/memory/constitution.md`, and `IMPL_PLAN`. The plan template includes `Open Decisions`, `Clarifications`, and `Review Record` sections that must be populated.
+
+- If `IMPL_PLAN` already exists, update it in place: keep still-valid technical decisions, unaffected sections, and prior `Review Record` entries; revise only the affected design details, set the document status back to `Draft`, and complete full-plan review again.
 
 ### 4. Execute the planning workflow
 

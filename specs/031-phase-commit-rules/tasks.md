@@ -35,8 +35,8 @@ description: "Task list for 031-phase-commit-rules implementation"
 
 **Independent Test**: 检查两份 `SKILL.md` 保留 front matter，明确覆盖 FR-004 至 FR-007 且与 `AGENTS.md` 无冲突。
 
-- [ ] T002 [P] [US2] 更新 `.dsh/skills/speckit-plan/SKILL.md`：在计划执行流程中加入本地补丁，规定 `plan.md` 已存在时就地增量更新受影响部分、保留仍有效的技术决策与既有 `Review Record`、状态置回 `Draft` 等待复审
-- [ ] T003 [P] [US2] 更新 `.dsh/skills/speckit-tasks/SKILL.md`：在任务生成步骤中加入本地补丁，规定 `tasks.md` 已存在时冻结已提交阶段、允许就地更新或替换未执行旧阶段、任务 ID 严格大于历史最大值且永不复用、受 issue 影响的阶段或任务引用关联 issue 编号
+- [X] T002 [P] [US2] 更新 `.dsh/skills/speckit-plan/SKILL.md`：在计划执行流程中加入本地补丁，规定 `plan.md` 已存在时就地增量更新受影响部分、保留仍有效的技术决策与既有 `Review Record`、状态置回 `Draft` 等待复审
+- [X] T003 [P] [US2] 更新 `.dsh/skills/speckit-tasks/SKILL.md`：在任务生成步骤中加入本地补丁，规定 `tasks.md` 已存在时冻结已提交阶段、允许就地更新或替换未执行旧阶段、任务 ID 严格大于历史最大值且永不复用、受 issue 影响的阶段或任务引用关联 issue 编号
 
 **Checkpoint**: 中途走 `speckit-specify → clarify → plan → tasks` 时不再破坏已提交阶段与 commit 的 1:1 映射。
 
