@@ -1,0 +1,100 @@
+# Implementation Plan: 阶段提交规则与中途变更的产物协同
+
+**Branch**: `feat/031-phase-commit-rules` | **Date**: 2026-12-17 | **Spec**: [spec.md](./spec.md)
+
+**Input**: Feature specification from `/specs/031-phase-commit-rules/spec.md`
+
+**Status**: Waived
+
+## Open Decisions
+
+- 无待确认决策
+
+## Clarifications
+
+### Session 2026-12-17
+
+- [P-001] Q: 规则在文档与 skill 之间如何按单一归属切分？ -> A: `AGENTS.md` 负责全局提交边界、任务四级处置总则与流程门禁；各 `speckit-*` skill 负责自身执行时的具体动作；`docs/development.md` 负责命令表与本地补丁登记；文档间只放链接不互相复述。
+- [P-002] Q: 哪些核心 skill 需要加本地补丁？ -> A: `speckit-plan`、`speckit-tasks`、`speckit-implement` 三处加最小化本地补丁并更新 `.specify/integrations/dsh.manifest.json`；`speckit-converge` 已有 append-only 约束无需改动；`speckit-intake` 为本地手写 skill 直接更新。
+- [P-003] Q: `speckit-tasks` 如何区分已冻结阶段与待执行阶段？ -> A: 以 `tasks.md` 中已完成并已形成实施 commit 的阶段（全部任务 `[X]` 或已提交的既有阶段）作为冻结边界，只读保留；尚未提交的待执行阶段允许就地更新或替换，且所有新任务 ID 严格大于历史最大值。
+- [P-004] Q: 本次变更如何执行自身提交？ -> A: 自本计划起严格执行新规：规划文档（plan、research、quickstart、tasks）形成独立规划 commit；随后 4 个实施阶段各形成 1 个实施 commit（包含对应 `[X]` 勾选）。
+
+## Review Record
+
+- 2026-12-17 | Decision: Waived | Scope: current full document（用户批准完整规格时明确授权「后续自行实现即可」） | Open items: none | Risks: 受管核心 skill 本地补丁增至 4 个（specify、plan、tasks、implement），上游 Spec Kit 刷新时需对照 `docs/development.md` 登记表逐条复核并重应用
+
+## Summary
+
+- 在 `AGENTS.md` 明确规划文档 commit（三处关键门禁节点）与实施阶段 commit（每阶段一个 commit，含本阶段 `[X]` 勾选）的分离规则、历史不可改写约束，以及任务废弃/回退的四级处置规则。
+- 在 `speckit-plan`、`speckit-tasks`、`speckit-implement` 增加最小化本地补丁，使中途重跑 plan/tasks 冻结已提交阶段并仅更新待执行阶段，使 implement 同时过滤失效的追加任务与原始任务并按阶段提交。
+- 在 `speckit-intake` 补齐受影响原始任务编号的落点要求与整阶段 `git revert --no-commit` 的留痕步骤。
+- 在 `docs/development.md` 登记全部核心 skill 本地补丁，同步 `.specify/integrations/dsh.manifest.json` 的 SHA-256，更新 `CHANGELOG.md` 并通过 `pnpm format && pnpm check`。
+
+## Technical Context
+
+**Language/Version**: Markdown 与 JSON；仓库源码为 TypeScript 5 与 Node 24，本次变更不涉及运行时源码
+
+**Primary Dependencies**: 无新增依赖；沿用 DSH 按目录加载 `.dsh/skills/<name>/SKILL.md` 与 Spec Kit 清单校验
+
+**Storage**: 文件系统（仓库内文档、`specs/` 与 `.specify/integrations/dsh.manifest.json`）
+
+**Testing**: `pnpm format && pnpm check`（宪章原则 IV）；纯文档与流程变更不新增测试文件，专项核验见 [quickstart.md](./quickstart.md)
+
+**Target Platform**: DSH 会话及本模板的下游插件仓库
+
+**Project Type**: DSH 插件模板，本次变更类别为「模板变更」
+
+**Performance Goals**: N/A
+
+**Constraints**: 文档单一归属（宪章原则 III）；公开引用（宪章原则 V）；修改核心 skill 须保留 front matter 并更新 `.specify/integrations/dsh.manifest.json` SHA-256
+
+**Scale/Scope**: 4 个 skill（3 个核心受管 + 1 个本地手写）、3 个文档（`AGENTS.md`、`docs/development.md`、`CHANGELOG.md`）、1 个 manifest 文件
+
+## Constitution Check
+
+*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+
+| 原则 | 结果 | 依据 |
+| --- | --- | --- |
+| I 宿主依赖版本 | PASS | 不修改任何 `@deepseek-ai/*` 依赖与锁文件 |
+| II 测试同步 | PASS | 纯文档与流程变更，不改动运行时源码；实现阶段运行 `pnpm format && pnpm check`，并通过 `quickstart.md` 核验 |
+| III 文档结构 | PASS | 全局规则与门禁归 `AGENTS.md`，执行步骤归对应 `speckit-*` skill，命令表与补丁登记归 `docs/development.md`，文档间只放链接不互相复述；同步更新 `CHANGELOG.md` |
+| IV 质量门禁 | PASS | 变更完成后运行 `pnpm format && pnpm check` |
+| V 公开引用 | PASS | 全部新增与修改文档只引用仓库内相对路径或公网 URL |
+| VI 前端 UI 风格 | PASS | 不涉及前端 UI 变更 |
+
+复核（设计后）：6 条原则全部 PASS，无宪章偏离。
+
+## Project Structure
+
+### Documentation (this feature)
+
+```text
+specs/031-phase-commit-rules/
+├── spec.md              # 已批准的完整规格
+├── plan.md              # 本文件
+├── research.md          # 现有流程缺口分析与补丁方案依据
+├── quickstart.md        # 手工核验与门禁检查清单
+├── tasks.md             # 分阶段实施任务
+└── checklists/
+    └── requirements.md  # 需求质量检查清单（12/12）
+```
+
+### Changed Files (repository root)
+
+```text
+AGENTS.md                                    # 提交分离规则、任务四级处置总则与流程表门禁
+.dsh/skills/speckit-plan/SKILL.md            # 本地补丁：plan.md 已存在时就地增量更新
+.dsh/skills/speckit-tasks/SKILL.md           # 本地补丁：冻结已提交阶段、更新待执行阶段、ID 单调递增
+.dsh/skills/speckit-implement/SKILL.md       # 本地补丁：过滤失效原始/追加任务、工作区撤销与阶段提交
+.dsh/skills/speckit-intake/SKILL.md          # 原始任务落点要求与整阶段 revert 留痕
+docs/development.md                          # 更新 Spec Kit 流程表并登记全部核心 skill 本地补丁
+.specify/integrations/dsh.manifest.json      # 同步 plan/tasks/implement 的 SHA-256
+CHANGELOG.md                                 # 新增 Unreleased 条目
+```
+
+**Structure Decision**: 仅修改现有文档、skill 与 manifest，不新增源码目录、脚本或测试文件。
+
+## Complexity Tracking
+
+无。宪章无偏离。

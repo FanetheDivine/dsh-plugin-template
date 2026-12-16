@@ -1,0 +1,77 @@
+---
+description: "Task list for 031-phase-commit-rules implementation"
+---
+
+# Tasks: 阶段提交规则与中途变更的产物协同
+
+**Input**: Design documents from `/specs/031-phase-commit-rules/`
+
+**Prerequisites**: plan.md (Waived), spec.md (Approved), research.md, quickstart.md
+
+**Tests**: 纯文档与流程变更，不新增测试文件；收尾阶段运行 `pnpm format && pnpm check` 与 `quickstart.md` 核验。
+
+**Organization**: 按职责与用户故事分组，每个实施阶段完成后勾选本阶段 `[X]` 并形成 1 个独立实施 commit。
+
+## Format: `[ID] [P?] [Story] Description`
+
+- **[P]**: 可在同一阶段内并行修改不同文件
+- **[Story]**: 所属用户故事（US1、US2、US3、US4）
+
+## Phase 1: 流程提交边界与任务处置总则（US1 + US3）
+
+**Goal**: 在 `AGENTS.md` 固化规划文档与实施阶段的分离提交规则、历史不可改写约束、任务四级处置规则，以及 `speckit-tasks` / `speckit-implement` 门禁条件。
+
+**Independent Test**: 审读 `AGENTS.md` 的「开发流程」节，确认覆盖 FR-001 至 FR-003、FR-008 至 FR-012 的全局约定，且不与 skill 细则互相复述。
+
+- [ ] T001 [US1] 更新 `AGENTS.md` 的开发流程表与提交/实施规则：明确规划文档在三个门禁节点形成独立 commit、实施阶段每阶段一个 commit（含本阶段 `tasks.md` 的 `[X]` 勾选）、禁止 `git reset` 或 rebase 抹除已提交历史，以及任务废弃/回退的四级处置规则
+
+**Checkpoint**: `AGENTS.md` 成为全局提交边界与处置总则的单一归属文档。
+
+---
+
+## Phase 2: 计划与任务增量演进补丁（US2）
+
+**Goal**: 为受管核心 skill `speckit-plan` 与 `speckit-tasks` 增加本地补丁，确保中途重跑时增量更新 `plan.md`、冻结已提交阶段、允许更新未执行旧阶段且任务 ID 严格单调递增。
+
+**Independent Test**: 检查两份 `SKILL.md` 保留 front matter，明确覆盖 FR-004 至 FR-007 且与 `AGENTS.md` 无冲突。
+
+- [ ] T002 [P] [US2] 更新 `.dsh/skills/speckit-plan/SKILL.md`：在计划执行流程中加入本地补丁，规定 `plan.md` 已存在时就地增量更新受影响部分、保留仍有效的技术决策与既有 `Review Record`、状态置回 `Draft` 等待复审
+- [ ] T003 [P] [US2] 更新 `.dsh/skills/speckit-tasks/SKILL.md`：在任务生成步骤中加入本地补丁，规定 `tasks.md` 已存在时冻结已提交阶段、允许就地更新或替换未执行旧阶段、任务 ID 严格大于历史最大值且永不复用、受 issue 影响的阶段或任务引用关联 issue 编号
+
+**Checkpoint**: 中途走 `speckit-specify → clarify → plan → tasks` 时不再破坏已提交阶段与 commit 的 1:1 映射。
+
+---
+
+## Phase 3: 任务过滤、阶段提交与 intake 留痕协同（US3 + US4）
+
+**Goal**: 补齐 `speckit-implement` 与 `speckit-intake` 在原始任务失效识别、未提交阶段改动撤销、阶段提交含 `[X]` 勾选与整阶段 revert 留痕上的协同规则。
+
+**Independent Test**: 检查两份 `SKILL.md` 覆盖 FR-003、FR-009、FR-011、FR-012，形成 `intake → issues.md → implement` 的闭环。
+
+- [ ] T004 [P] [US3] 更新 `.dsh/skills/speckit-implement/SKILL.md`：增加只读读取 `issues.md`、同时过滤失效追加任务与原始任务并报告、当前未提交阶段废弃任务在工作区撤销，以及每阶段完成时将代码产出与对应 `[X]` 勾选合并为一个实施 commit 的本地补丁
+- [ ] T005 [P] [US4] 更新 `.dsh/skills/speckit-intake/SKILL.md`：在「落点」步骤补充受影响的原始任务编号要求，并新增整阶段 `git revert --no-commit` 时在 `issues.md` 备注与关联产物中留痕原 commit 与回退 commit 的步骤
+
+**Checkpoint**: 废弃或回退任务的四种状态在 `AGENTS.md`、`speckit-intake` 与 `speckit-implement` 间闭环无歧义。
+
+---
+
+## Phase 4: 维护登记、哈希同步与门禁验收（Polish）
+
+**Goal**: 更新 `docs/development.md` 登记本地补丁、同步 `.specify/integrations/dsh.manifest.json` 哈希、补充 `CHANGELOG.md` 并通过仓库质量门禁。
+
+**Independent Test**: 按 `quickstart.md` 运行 `pnpm format && pnpm check` 与 `sha256sum` 校验全部通过。
+
+- [ ] T006 更新 `docs/development.md`：同步 Spec Kit 流程表中 `/speckit-tasks` 与 `/speckit-implement` 的产出描述，并在「维护 Spec Kit 核心流程」登记 `speckit-specify`、`speckit-plan`、`speckit-tasks`、`speckit-implement` 四处本地补丁
+- [ ] T007 计算并更新 `.specify/integrations/dsh.manifest.json` 中 `.dsh/skills/speckit-plan/SKILL.md`、`.dsh/skills/speckit-tasks/SKILL.md` 与 `.dsh/skills/speckit-implement/SKILL.md` 的 SHA-256
+- [ ] T008 更新 `CHANGELOG.md` 的 `## Unreleased` 条目，运行 `pnpm format && pnpm check` 与 `quickstart.md` 核验项并确认全部通过
+
+**Checkpoint**: 全部文档、skill、manifest 哈希与质量门禁均就绪。
+
+---
+
+## Dependencies & Execution Order
+
+- **Phase 1** → 无前置依赖，优先确立全局规则。
+- **Phase 2** → 依赖 Phase 1；阶段内 `T002`、`T003` 操作不同文件，可并行执行。
+- **Phase 3** → 依赖 Phase 1；阶段内 `T004`、`T005` 操作不同文件，可并行执行。
+- **Phase 4** → 依赖 Phase 2 与 Phase 3 完成（`T007` 须在所有核心 skill 编辑完成后计算哈希；`T008` 为最终门禁验收）。
