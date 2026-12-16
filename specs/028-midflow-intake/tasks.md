@@ -95,7 +95,7 @@
 
 **Independent Test**: 留一条待处理 issue 执行收尾，流程停止并列出编号；豁免后继续
 
-- [ ] T018 [US4] 在 `.dsh/skills/speckit-intake/SKILL.md` 写豁免入口与收尾核对：记录豁免理由与日期，输出待处理编号清单；收尾以最终状态判定（FR-014）
+- [X] T018 [US4] 在 `.dsh/skills/speckit-intake/SKILL.md` 写豁免入口与收尾核对：记录豁免理由与日期，输出待处理编号清单；收尾以最终状态判定（FR-014）
 
 **Checkpoint**: US4 可独立验收（quickstart 场景 4）
 

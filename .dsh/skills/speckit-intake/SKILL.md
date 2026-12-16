@@ -50,6 +50,14 @@ Run `.specify/scripts/bash/check-prerequisites.sh --json --paths-only` from the 
 9. **已改的 spec**：由用户选择「保留」或「回退」。回退时再次执行 `speckit-specify`，选择与结果写入备注。
 10. **写入边界**：本 skill 是 `issues.md` 的唯一写入方，其他命令只读。写入落在路由之前，路由失败或用户暂缓时状态停在「待处理」。
 
+## 豁免
+
+用户豁免某条 issue 时，状态改为「已豁免」，备注写日期与理由。
+
+## 收尾核对
+
+被要求核对时，输出待处理 issue 的编号、判定与落点。
+
 ## Output
 
 报告新增或更新的 issue 编号、判定与去向。
