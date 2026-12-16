@@ -33,7 +33,7 @@ Record each undecided question with a stable id and its dependencies.
 - [I-001] 来源 issue `I-001`（需求新增）：新增 US5 与 FR-015 至 FR-017；重写 `.dsh/skills/speckit-intake/SKILL.md` 为英文并统一英文分类与状态值（`Open`、`Routed`、`Resolved`、`Waived`、`Withdrawn`），并将 `AGENTS.md` 的「流程途中收到报告」合并入「开发流程」节且精简语言与结构，同步修正 `docs/development.md` 锚点。
 - [I-002] 来源 issue `I-002`（需求新增）：新增 FR-018 至 FR-021；精简 `AGENTS.md` 主流程表至仅保留触发条件，将 `issues.md` 的 `Open` 门禁下沉到 `speckit-tasks` 与 `speckit-worktree-finish`，明确 `speckit-analyze` 必做触发阈值（涉及广泛/改动较多、用户提出 issue 达到 2 次或 issue 总数大于 10），并将阶段内 `[P]` 任务改为 MUST 使用子代理并行完成。
 - [I-003] 来源 issue `I-003`（spec 不符合预期）：修订 FR-016、FR-017、FR-020、FR-021；将 `speckit-intake` 并入 `AGENTS.md` 主流程表末的无编号行，删除 `## 中途报告` 与 `## 任务废弃与回退`（回退决策规则补全进 `speckit-intake`，跳过与工作区撤销留在 `speckit-implement`），`## 提交与实施` 精简为 `## 提交规则`，同步 `speckit-analyze` 阈值为用户提出 issue 达到 3 次、`[P]` 子代理并行恢复为允许并归属 `speckit-implement` 单一维护。
-- [I-004] 来源 issue `I-004`（需求新增）：新增 FR-022 至 FR-024；显式将 `speckit-worktree-create` 置为 `AGENTS.md` 主流程步骤 1（步骤 1–8），删除 `.specify/extensions.yml` 与 `extension.yml` 的 `hooks` 声明，清理 worktree 命令/skill 的 hook 文案并同步 `docs/development.md`。
+- [I-004] 来源 issue `I-004`（已撤回）：原新增 FR-022 至 FR-024 已回退，留待后续独立 spec 整体移除 `.specify/` 上游外壳。
 
 ## Review Record
 
@@ -41,7 +41,7 @@ Record each undecided question with a stable id and its dependencies.
 - 2026-12-17 | Decision: Waived | Scope: current full document（含 I-001、US5 与 FR-015 至 FR-017，沿用用户本次直接重写指令，待最终交付一并验收） | Open items: none | Risks: `issues.md` 状态与列名改为英文后，下游若沿用旧中文表头需兼容识别
 - 2026-12-17 | Decision: Waived | Scope: current full document（含 I-002 与 FR-018 至 FR-021，用户已确认推荐下沉方案并明确追加要求，待最终交付一并验收） | Open items: none | Risks: `speckit-tasks` 本地补丁增加 `issues.md` 检查，需在 `docs/development.md` 与 `dsh.manifest.json` 保持同步
 - 2026-12-17 | Decision: Waived | Scope: current full document（含 I-003 与 FR-016/FR-017/FR-020/FR-021 修订，用户确认「都按推荐」） | Open items: none | Risks: 无新增风险；规则单一归属度进一步提高
-- 2026-12-17 | Decision: Waived | Scope: current full document（含 I-004 与 FR-022 至 FR-024，用户明确选择方案 A 移除 hooks） | Open items: none | Risks: 9 个核心 skill 仍保留上游的「无 extensions.yml 时静默跳过」检查语句，不改动以避免上游同步负担
+- 2026-12-17 | Decision: Waived | Scope: current full document（I-004 已撤回并回退 FR-022 至 FR-024，用户决定先收尾交付） | Open items: none | Risks: 无新增风险
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -163,9 +163,6 @@ Record each undecided question with a stable id and its dependencies.
 - **FR-019**: `issues.md` 中的 `Open` issue 门禁 MUST 直接写入 `.dsh/skills/speckit-tasks/SKILL.md` 的 `Review gate` 与 `speckit-worktree-finish`（含扩展源码 `.specify/extensions/worktree/commands/speckit.worktree.finish.md` 与渲染文件 `.dsh/skills/speckit-worktree-finish/SKILL.md`）的 Deliver 模式 `Preconditions`。
 - **FR-020**: `AGENTS.md` MUST 明确 `speckit-analyze` 为可选流程，在以下任一情形满足时应当执行：用户要求执行、变更涉及范围广或改动较多、用户提出 issue 达到 3 次、`issues.md` 中 issue 总数大于 10。
 - **FR-021**: `.dsh/skills/speckit-implement/SKILL.md` MUST 明确阶段内标记 `[P]` 的任务允许使用子代理并行完成，并作为该规则的单一归属。
-- **FR-022**: `AGENTS.md` 主流程表 MUST 将 `speckit-worktree-create` 作为步骤 1 显式编排（原步骤顺延为 2–8），首句指向按主流程从 `speckit-worktree-create` 起推进。
-- **FR-023**: 仓库 MUST 删除 `.specify/extensions.yml`，移除 `.specify/extensions/worktree/extension.yml` 中的 `hooks` 配置，并清理 `speckit-worktree-create` 与 `speckit-worktree-finish`（源码与渲染 skill）中关于 `before_specify` / `after_implement` hook 的文案引用。
-- **FR-024**: `docs/development.md` 的 Spec Kit 流程表与文件地图 MUST 同步反映显式步骤 1–8 及已移除 `extensions.yml` 的状态。
 
 ### Key Entities
 
