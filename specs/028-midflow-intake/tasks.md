@@ -54,9 +54,9 @@
 
 **Independent Test**: 报告新功能后，`spec.md` 增加对应需求，`specs/` 无新目录，`Status` 回到 `Draft`
 
-- [ ] T010 [US2] 在 `.dsh/skills/speckit-specify/SKILL.md` 的建目录步骤加就地更新分支：`spec.md` 已存在时读取现有内容，只改受影响章节，缺失章节追加，状态置 `Draft`，保留未涉及章节与审查记录；重新生成 plan 与 tasks 前保留仍然有效的决定与已完成任务记录（FR-009、FR-019、FR-020）
-- [ ] T011 [US2] 按新文件内容重算 SHA-256，更新 `.specify/integrations/dsh.manifest.json` 中 `.dsh/skills/speckit-specify/SKILL.md` 的值（plan 约束）
-- [ ] T012 [US2] 在 `.dsh/skills/speckit-intake/SKILL.md` 写需求新增的路由：执行 `speckit-specify` 追加用户故事与功能需求，不新建目录或分支，落点记新增需求编号（FR-009、FR-021）
+- [X] T010 [US2] 在 `.dsh/skills/speckit-specify/SKILL.md` 的建目录步骤加就地更新分支：`spec.md` 已存在时读取现有内容，只改受影响章节，缺失章节追加，状态置 `Draft`，保留未涉及章节与审查记录；重新生成 plan 与 tasks 前保留仍然有效的决定与已完成任务记录（FR-009、FR-019、FR-020）
+- [X] T011 [US2] 按新文件内容重算 SHA-256，更新 `.specify/integrations/dsh.manifest.json` 中 `.dsh/skills/speckit-specify/SKILL.md` 的值（plan 约束）
+- [X] T012 [US2] 在 `.dsh/skills/speckit-intake/SKILL.md` 写需求新增的路由：执行 `speckit-specify` 追加用户故事与功能需求，不新建目录或分支，落点记新增需求编号（FR-009、FR-021）
 
 **Checkpoint**: US2 可独立验收（quickstart 场景 3）
 

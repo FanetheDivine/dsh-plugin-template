@@ -66,8 +66,14 @@ Generate the specification draft. Formal requirement questions are owned by the 
 
    - Run `.specify/scripts/bash/resolve-template.sh spec-template --json` from the repository root and parse `TEMPLATE_CONTENT` as the active spec template.
    - If the resolver fails, stop and report the resolution error. Do not continue with only one contributing template layer.
-   - Create the feature directory.
-   - Write `TEMPLATE_CONTENT` to `SPECIFY_FEATURE_DIRECTORY/spec.md`.
+   - If `SPECIFY_FEATURE_DIRECTORY/spec.md` exists, update it in place:
+     - Read the current file and keep every section this change does not touch, including `Open Decisions`, `Clarifications`, and `Review Record`.
+     - Rewrite the affected user stories, functional requirements, success criteria, and edge cases.
+     - Append new requirements with fresh `FR-###` numbers and keep existing numbers stable.
+     - Set the document status to `Draft`.
+     - Record the source issue id and the affected sections in `Clarifications`.
+     - Keep still-valid technical decisions and completed task records when plan or tasks are regenerated.
+   - Otherwise create the feature directory and write `TEMPLATE_CONTENT` to `SPECIFY_FEATURE_DIRECTORY/spec.md`.
    - Set `SPEC_FILE` to `SPECIFY_FEATURE_DIRECTORY/spec.md`.
    - Persist the actual resolved directory path to `.specify/feature.json`:
 
