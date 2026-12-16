@@ -4,6 +4,9 @@
 
 ### Changed
 
+- 精简 `.specify/`：只保留宪章、5 个产物模板、6 个 worktree 脚本与 `worktree-config.yml`，布局改为 `constitution.md`、`worktree-config.yml`、`templates/`、`scripts/`；删除 hook 配置、上游 bash 脚本、integration 清单、workflow 与 `init-options.json`
+- `.dsh/skills/speckit-*` 删除 extension hook 检查段，改由当前分支定位 `specs/<NNN>-<name>/` 并直接读取模板与宪章；`speckit-specify` 要求在特性 worktree 中执行
+- `AGENTS.md` 主流程以 `speckit-worktree-create` 为步骤 1，原步骤顺延为 2–8
 - 明确规划文档与实施阶段的提交分离规则：规划与跟踪文档在 spec 审查通过、plan/tasks 就绪与中途 intake 更新三处门禁节点形成独立 commit；实施阶段每阶段对应一个 commit（含本阶段 `tasks.md` 的 `[X]` 勾选）
 - `speckit-plan`、`speckit-tasks`、`speckit-implement` 与 `speckit-intake` 协同中途变更：已提交阶段冻结，未执行旧阶段可更新且任务 ID 单调递增，明确废弃或回退任务的四级处置规则并在 `docs/development.md` 登记核心 skill 本地补丁
 - 重写 `speckit-intake` 为英文并统一 `issues.md` 英文分类与状态枚举（`Open`/`Routed`/`Resolved`/`Waived`/`Withdrawn`）；精简 `AGENTS.md` 开发流程并把 `Open` issue 门禁、任务废弃回退与 `[P]` 子代理并行规则下沉到对应 skill，明确 `speckit-analyze` 触发阈值
@@ -46,11 +49,11 @@
 
 - `docs/template-conversion.md`：变更类别、模板变更要求与模板转化步骤
 - `tests/dependency-versions.test.ts`：回归 `dsh-*` 依赖版本一致与 `minimumReleaseAgeExclude` 条目
-- `.specify/extensions/worktree/scripts/bash/sync-main.sh`：检查主工作区并快进 `main` 到 `origin/main`
+- `.specify/scripts/sync-main.sh`：检查主工作区并快进 `main` 到 `origin/main`
 - `tests/sync-main.test.ts`：覆盖 `sync-main.sh` 的同步与拒绝场景
 - `sync-main.sh --prepare`：交付与放弃前整理主工作区，`tests/sync-main.test.ts` 覆盖分支切换、stash、临时分支与 detached HEAD
-- `.specify/extensions/worktree/scripts/bash/spec-number-lib.sh`：spec 编号解析与同号分支匹配
-- `.specify/extensions/worktree/scripts/bash/check-spec-number.sh`：交付前的编号唯一性校验
+- `.specify/scripts/spec-number-lib.sh`：spec 编号解析与同号分支匹配
+- `.specify/scripts/check-spec-number.sh`：交付前的编号唯一性校验
 - `tests/worktree-extension.test.ts`：占号、自动改号、远程分支同步与交付前校验用例
 - `tests/support/pack-report.ts`：把 `npm pack --json` 的报告归一为文件路径列表
 - `tests/pack-report.test.ts`：覆盖打包报告的数组与对象形状、缺 `files` 与非法形状

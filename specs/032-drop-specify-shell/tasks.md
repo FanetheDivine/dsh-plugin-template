@@ -44,9 +44,9 @@
 
 **Independent Test**: quickstart 第 1、2 步。
 
-- [ ] T016 [US3] 更新 `docs/development.md`：宪章链接；Spec Kit 流程表加入步骤 1 并顺延；`base_ref` 说明；「维护 Spec Kit 核心流程」删除 manifest 哈希与补丁清单（P-005）；「维护 worktree 扩展」改为「维护 worktree 脚本」；文件地图
-- [ ] T017 [P] [US3] 更新 `docs/how-it-works.md`、`docs/known-risks.md`、`docs/template-conversion.md` 的宪章链接为 `../.specify/constitution.md`
-- [ ] T018 [P] [US3] 更新 `CHANGELOG.md`：`Unreleased` 中 3 处旧脚本路径改为 `.specify/scripts/`；`Changed` 增加本次条目
+- [x] T016 [US3] 更新 `docs/development.md`：宪章链接；Spec Kit 流程表加入步骤 1 并顺延；`base_ref` 说明；「维护 Spec Kit 核心流程」删除 manifest 哈希与补丁清单（P-005）；「维护 worktree 扩展」改为「维护 worktree 脚本」；文件地图
+- [x] T017 [P] [US3] 更新 `docs/how-it-works.md`、`docs/known-risks.md`、`docs/template-conversion.md` 的宪章链接为 `../.specify/constitution.md`
+- [x] T018 [P] [US3] 更新 `CHANGELOG.md`：`Unreleased` 中 3 处旧脚本路径改为 `.specify/scripts/`；`Changed` 增加本次条目
 
 ## Phase 5: Polish
 
