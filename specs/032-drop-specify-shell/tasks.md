@@ -50,8 +50,8 @@
 
 ## Phase 5: Polish
 
-- [ ] T019 按 `quickstart.md` 第 1–4 步搜索与核对，修正遗漏
-- [ ] T020 运行 `pnpm format && pnpm full-check`，退出码为 0
+- [x] T019 按 `quickstart.md` 第 1–4 步搜索与核对，修正遗漏
+- [x] T020 运行 `pnpm format && pnpm full-check`，退出码为 0
 
 ## Dependencies
 
