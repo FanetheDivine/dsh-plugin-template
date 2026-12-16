@@ -61,9 +61,9 @@ description: "Task list for 031-phase-commit-rules implementation"
 
 **Independent Test**: 按 `quickstart.md` 运行 `pnpm format && pnpm check` 与 `sha256sum` 校验全部通过。
 
-- [ ] T006 更新 `docs/development.md`：同步 Spec Kit 流程表中 `/speckit-tasks` 与 `/speckit-implement` 的产出描述，并在「维护 Spec Kit 核心流程」登记 `speckit-specify`、`speckit-plan`、`speckit-tasks`、`speckit-implement` 四处本地补丁
-- [ ] T007 计算并更新 `.specify/integrations/dsh.manifest.json` 中 `.dsh/skills/speckit-plan/SKILL.md`、`.dsh/skills/speckit-tasks/SKILL.md` 与 `.dsh/skills/speckit-implement/SKILL.md` 的 SHA-256
-- [ ] T008 更新 `CHANGELOG.md` 的 `## Unreleased` 条目，运行 `pnpm format && pnpm check` 与 `quickstart.md` 核验项并确认全部通过
+- [X] T006 更新 `docs/development.md`：同步 Spec Kit 流程表中 `/speckit-tasks` 与 `/speckit-implement` 的产出描述，并在「维护 Spec Kit 核心流程」登记 `speckit-specify`、`speckit-plan`、`speckit-tasks`、`speckit-implement` 四处本地补丁
+- [X] T007 计算并更新 `.specify/integrations/dsh.manifest.json` 中 `.dsh/skills/speckit-plan/SKILL.md`、`.dsh/skills/speckit-tasks/SKILL.md` 与 `.dsh/skills/speckit-implement/SKILL.md` 的 SHA-256
+- [X] T008 更新 `CHANGELOG.md` 的 `## Unreleased` 条目，运行 `pnpm format && pnpm check` 与 `quickstart.md` 核验项并确认全部通过
 
 **Checkpoint**: 全部文档、skill、manifest 哈希与质量门禁均就绪。
 
