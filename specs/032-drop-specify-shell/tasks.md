@@ -8,13 +8,13 @@
 
 ## Phase 1: Setup（`.specify/` 打薄与脚本测试）
 
-- [ ] T001 用 `git mv` 移动 `.specify/memory/constitution.md` → `.specify/constitution.md`、`.specify/extensions/worktree/worktree-config.yml` → `.specify/worktree-config.yml`、`.specify/extensions/worktree/scripts/bash/*.sh` → `.specify/scripts/`
-- [ ] T002 用 `git rm` 删除 FR-002 列出的全部文件，包括 `.specify/scripts/bash/`、`extensions/`、`integrations/`、`workflows/`、`extensions.yml`、`init-options.json`、`integration.json`、`memory/.constitution-template.json` 与 `.specify/.gitignore`
-- [ ] T003 更新 `.specify/scripts/create-worktree.sh`：`CONFIG_FILE` 指向 `$SCRIPT_DIR/../worktree-config.yml`；base ref 校验改查 `.specify/scripts/create-worktree.sh` 并更新错误文案
-- [ ] T004 [P] 更新 `tests/worktree-extension.test.ts`：头注释、脚本路径 `.specify/scripts/<name>`、临时仓库复制 `.specify/scripts/` 与 `.specify/worktree-config.yml`、删除 `init-options.json`、创建后断言 `.specify/scripts/create-worktree.sh` 存在
-- [ ] T005 [P] 更新 `tests/sync-main.test.ts` 的头注释与 `SCRIPT` 路径
-- [ ] T006 [P] 更新 `.gitignore`：删除 `.specify/extensions/*/.specify-dev/` 与注释中的 Spec Kit 字样
-- [ ] T007 运行 `pnpm format && pnpm check`，确认两个脚本测试通过
+- [x] T001 用 `git mv` 移动 `.specify/memory/constitution.md` → `.specify/constitution.md`、`.specify/extensions/worktree/worktree-config.yml` → `.specify/worktree-config.yml`、`.specify/extensions/worktree/scripts/bash/*.sh` → `.specify/scripts/`
+- [x] T002 用 `git rm` 删除 FR-002 列出的全部文件，包括 `.specify/scripts/bash/`、`extensions/`、`integrations/`、`workflows/`、`extensions.yml`、`init-options.json`、`integration.json`、`memory/.constitution-template.json` 与 `.specify/.gitignore`
+- [x] T003 更新 `.specify/scripts/create-worktree.sh`：`CONFIG_FILE` 指向 `$SCRIPT_DIR/../worktree-config.yml`；base ref 校验改查 `.specify/scripts/create-worktree.sh` 并更新错误文案
+- [x] T004 [P] 更新 `tests/worktree-extension.test.ts`：头注释、脚本路径 `.specify/scripts/<name>`、临时仓库复制 `.specify/scripts/` 与 `.specify/worktree-config.yml`、删除 `init-options.json`、创建后断言 `.specify/scripts/create-worktree.sh` 存在
+- [x] T005 [P] 更新 `tests/sync-main.test.ts` 的头注释与 `SCRIPT` 路径
+- [x] T006 [P] 更新 `.gitignore`：删除 `.specify/extensions/*/.specify-dev/` 与注释中的 Spec Kit 字样
+- [x] T007 运行 `pnpm format && pnpm check`，确认两个脚本测试通过
 
 ## Phase 2: User Story 1 - 显式主流程入口 (P1)
 

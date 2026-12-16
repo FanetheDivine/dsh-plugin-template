@@ -1,5 +1,5 @@
-// Spec Kit worktree 扩展脚本测试：在临时 git 仓库（含 bare origin）里运行
-// .specify/extensions/worktree/scripts/bash 下的 create-worktree.sh / finish-worktree.sh，
+// worktree 脚本测试：在临时 git 仓库（含 bare origin）里运行
+// .specify/scripts 下的 create-worktree.sh / finish-worktree.sh 等脚本，
 // 断言分支命名、编号、平行 worktree 位置、复用与清理行为。
 import { spawnSync } from 'node:child_process';
 import {
@@ -18,7 +18,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 /** 仓库根目录（tests/ 的上一级）。 */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const EXT_DIR = path.join(ROOT, '.specify', 'extensions', 'worktree');
+/** 仓库的 .specify 目录，含 worktree 脚本与配置。 */
+const SPECIFY_DIR = path.join(ROOT, '.specify');
 
 const GIT_ENV = {
   ...process.env,
@@ -54,7 +55,7 @@ function git(cwd: string, ...args: string[]): string {
 }
 
 function script(cwd: string, name: string, ...args: string[]): RunResult {
-  return run('bash', [`.specify/extensions/worktree/scripts/bash/${name}`, ...args], cwd, {
+  return run('bash', [`.specify/scripts/${name}`, ...args], cwd, {
     ...GIT_ENV,
     ...scriptEnv,
   });
@@ -122,9 +123,13 @@ describe('worktree 扩展脚本', { timeout: 30_000 }, () => {
     git(base, 'init', '--quiet', '--bare', '-b', 'main', origin);
     git(base, 'clone', '--quiet', origin, repo);
     git(repo, 'checkout', '--quiet', '-b', 'main');
-    mkdirSync(path.join(repo, '.specify', 'extensions'), { recursive: true });
-    cpSync(EXT_DIR, path.join(repo, '.specify', 'extensions', 'worktree'), { recursive: true });
-    writeFileSync(path.join(repo, '.specify', 'init-options.json'), '{}\n');
+    cpSync(path.join(SPECIFY_DIR, 'scripts'), path.join(repo, '.specify', 'scripts'), {
+      recursive: true,
+    });
+    cpSync(
+      path.join(SPECIFY_DIR, 'worktree-config.yml'),
+      path.join(repo, '.specify', 'worktree-config.yml'),
+    );
     mkdirSync(path.join(repo, 'specs', '001-first'), { recursive: true });
     writeFileSync(path.join(repo, 'specs', '001-first', 'spec.md'), '# first\n');
     git(repo, 'add', '-A');
@@ -177,7 +182,7 @@ describe('worktree 扩展脚本', { timeout: 30_000 }, () => {
     );
 
     const wt = path.join(repo, 'worktrees', '002-user-auth');
-    expect(existsSync(path.join(wt, '.specify', 'init-options.json'))).toBe(true);
+    expect(existsSync(path.join(wt, '.specify', 'scripts', 'create-worktree.sh'))).toBe(true);
     expect(git(wt, 'rev-parse', '--abbrev-ref', 'HEAD')).toBe('fix/002-user-auth');
     expect(git(repo, 'rev-parse', '--abbrev-ref', 'HEAD')).toBe('main');
     // --no-track：新分支不跟踪 base ref
@@ -332,7 +337,7 @@ describe('worktree 扩展脚本', { timeout: 30_000 }, () => {
     expect(out.FEATURE_DIRECTORY).toBe('specs/002-reuse-me');
   });
 
-  it('base ref 缺少 Spec Kit 配置时拒绝创建', () => {
+  it('base ref 缺少 worktree 脚本时拒绝创建', () => {
     git(repo, 'checkout', '--quiet', '--orphan', 'bare');
     git(repo, 'rm', '-r', '--quiet', '--cached', '.');
     git(repo, 'commit', '--quiet', '--allow-empty', '-m', 'empty');
@@ -346,7 +351,7 @@ describe('worktree 扩展脚本', { timeout: 30_000 }, () => {
       'x',
     );
     expect(res.status).not.toBe(0);
-    expect(res.stderr).toContain('no Spec Kit setup');
+    expect(res.stderr).toContain('no worktree scripts');
   });
 
   it('finish：未传 --merged 时拒绝清理', () => {
