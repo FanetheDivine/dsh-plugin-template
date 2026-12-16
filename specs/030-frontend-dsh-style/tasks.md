@@ -40,8 +40,8 @@
 
 **Independent Test**: 按 [quickstart.md](./quickstart.md) 第 1 至 4 步逐项验收。
 
-- [ ] T006 在 `CHANGELOG.md` 的 `Unreleased` 下记录本次宪章 v2.2.0 修订与 `docs/development.md` 链接引用
-- [ ] T007 按 [quickstart.md](./quickstart.md) 校验全部修改文件与 `git diff --stat main`（确认 `src/` 与 `tests/` 无改动），运行 `pnpm format && pnpm check`，提交 `CHANGELOG.md` 与最终任务状态
+- [X] T006 在 `CHANGELOG.md` 的 `Unreleased` 下记录本次宪章 v2.2.0 修订与 `docs/development.md` 链接引用
+- [X] T007 按 [quickstart.md](./quickstart.md) 校验全部修改文件与 `git diff --stat main`（确认 `src/` 与 `tests/` 无改动），运行 `pnpm format && pnpm check`，提交 `CHANGELOG.md` 与最终任务状态
 
 ---
 
