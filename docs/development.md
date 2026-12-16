@@ -146,6 +146,7 @@ DSH 从 `.dsh/skills/` 加载 `speckit-*` skill，在对话框输入 `/` 调用�
 | 4 | `/speckit-tasks` | 通过规格与计划门禁后生成的 `tasks.md` |
 | 5 | `/speckit-analyze` | 跨产物一致性报告 |
 | 6 | `/speckit-implement` | 复核门禁并按阶段提交的实现；新未决项返回对应访谈 |
+| — | `/speckit-intake <报告>` | `issues.md` 中的 issue 记录、判定与去向；流程途中收到报告时先执行这一步 |
 | 7 | `/speckit-worktree-finish` | 基线同步、编号校验、PR、无上限等待 CI 与合并、合并后同步主工作区 `main` 并清理，或以 `abandon` 放弃：删除 worktree 与本地分支，关闭 PR 并删除远程分支；两种模式都在清理前同步 `main` |
 
 - `base_ref` 默认为 `origin/main`，必须已包含 `.specify/` 与 `.dsh/skills/`。
@@ -153,6 +154,7 @@ DSH 从 `.dsh/skills/` 加载 `speckit-*` skill，在对话框输入 `/` 调用�
 - 同号分支按完整分支名排序，保留第一个，其余自动改号；占号失败时中止，不留下分支与 worktree。
 - `/speckit-worktree-finish` 在推送与 PR 前运行 `check-spec-number.sh`，发现同号时停止。
 - `worktrees/` 已加入 `.gitignore`，biome 与 vitest 也会跳过它。
+- 记录与分流规则见 [speckit-intake](../.dsh/skills/speckit-intake/SKILL.md)，触发条件见 [AGENTS.md](../AGENTS.md#流程途中收到报告)。
 
 ## 维护 Spec Kit 核心流程
 
@@ -175,6 +177,9 @@ spec 与 plan 模板包含状态、待确认决策、澄清记录和审查记录
 - [speckit-plan](../.dsh/skills/speckit-plan/SKILL.md)：技术探索、分批实现细节访谈与完整计划审查。
 - [speckit-tasks](../.dsh/skills/speckit-tasks/SKILL.md)：任务生成前的规格与计划门禁。
 - [speckit-implement](../.dsh/skills/speckit-implement/SKILL.md)：实现前复核与新未决项处理。
+- [speckit-intake](../.dsh/skills/speckit-intake/SKILL.md)：issue 记录、判定与分流。本 skill 由本仓库手写，不来自 integration。
+
+`speckit-specify` 含一处本地补丁：`spec.md` 已存在时就地更新，只改受影响章节。同步上游时保留这段分支。
 
 ## 维护 worktree 扩展
 
@@ -219,9 +224,9 @@ locale/                     # 插件元数据资源，规范见 i18n.md
 tests/                      # vitest 单元测试
 changelogs/                 # 各版本的 CHANGELOG 归档
 docs/                       # 开发者文档
-specs/<NNN>-<name>/         # 每个需求的 spec、plan、tasks
+specs/<NNN>-<name>/         # 每个需求的 spec、plan、tasks 与 issues.md
 .dsh/skills/
-└── speckit-*/              # Spec Kit 流程 skill
+└── speckit-*/              # Spec Kit 流程 skill，speckit-intake 为本仓库手写
 .specify/
 ├── memory/constitution.md  # 项目宪章
 ├── templates/              # Spec Kit 产物模板与审查区块
