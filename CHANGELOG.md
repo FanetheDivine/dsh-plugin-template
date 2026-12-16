@@ -4,6 +4,7 @@
 
 ### Changed
 
+- 宪章升到 v2.2.0：新增原则 VI（前端 UI 风格），要求涉及前端 UI 的变更符合 DSH 原生视觉与交互风格，优先在原有组件上微调并引用 DSH 自带前端组件与 CSS，偏离时在 Complexity Tracking 记录；`docs/development.md` 的「前端构建」增加原则 VI 链接
 - 新增 `/speckit-intake`：把流程途中提出的缺陷与新需求记为 `issues.md` 中的 issue，缺陷按「实现不符合 spec」与「spec 不符合预期」分流，并支持改判、撤回与豁免
 - `speckit-specify` 支持就地更新已有 spec，只改受影响章节并保留审查记录
 - `AGENTS.md` 增加流程途中报告的触发条件，以及在任务生成、实现与收尾三处的 issue 门禁
