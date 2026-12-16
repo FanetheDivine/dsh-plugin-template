@@ -68,8 +68,8 @@
 
 **Independent Test**: 行为符合 spec 而用户不认可时，spec 对应需求被修改，`Status` 为 `Draft`
 
-- [ ] T013 [US3] 在 `.dsh/skills/speckit-intake/SKILL.md` 写 spec 不符合预期的路由：执行 `speckit-specify` 修改既有需求与场景，落点记受影响章节与需求编号（FR-008、FR-021）
-- [ ] T014 [US3] 在同一 skill 写明两条 specify 路线的区别：修改既有需求走「spec 不符合预期」，追加需求走「需求新增」；判定与写法错配时先改判定（FR-007 至 FR-009）
+- [X] T013 [US3] 在 `.dsh/skills/speckit-intake/SKILL.md` 写 spec 不符合预期的路由：执行 `speckit-specify` 修改既有需求与场景，落点记受影响章节与需求编号（FR-008、FR-021）
+- [X] T014 [US3] 在同一 skill 写明两条 specify 路线的区别：修改既有需求走「spec 不符合预期」，追加需求走「需求新增」；判定与写法错配时先改判定（FR-007 至 FR-009）
 
 **Checkpoint**: US3 可独立验收（quickstart 场景 2）
 

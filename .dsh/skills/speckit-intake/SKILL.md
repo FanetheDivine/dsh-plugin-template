@@ -40,7 +40,9 @@ Run `.specify/scripts/bash/check-prerequisites.sh --json --paths-only` from the 
 4. **落点**：写受影响的 FR、SC、US-AC 或任务编号。落点写不出来时回到第 3 步重新判定。
 5. **分流**：按判定执行对应命令，把 issue 编号与落点作为输入。
    - 实现不符合 spec：执行 `speckit-converge`，追加任务的描述 MUST 引用 issue 编号。
+   - spec 不符合预期：执行 `speckit-specify` 修改既有需求与场景，落点写受影响的章节与需求编号；更新后依次经过 clarify、plan、tasks。
    - 需求新增：执行 `speckit-specify` 在当前 spec 追加用户故事与功能需求，不新建 spec 目录或分支；更新后依次经过 clarify、plan、tasks。
+   - 两条 specify 路线分开：改既有需求用「spec 不符合预期」，追加需求用「需求新增」。判定与写法对不上时先改判定。
    - 范围外：记录归属与处理意向，排期由用户当次决定。
 6. **状态**：记录后为「待处理」，分流后为「已分流」，任务完成或规格审查通过后为「已解决」。
 7. **写入边界**：本 skill 是 `issues.md` 的唯一写入方，其他命令只读。写入落在路由之前，路由失败或用户暂缓时状态停在「待处理」。
