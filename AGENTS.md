@@ -48,32 +48,28 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
 | 2 | `speckit-clarify` | 必做 |
 | 3 | `speckit-plan` | 必做 |
 | 4 | `speckit-tasks` | 必做 |
-| 5 | `speckit-analyze` | 按需；变更涉及广泛或改动较多、用户提出 issue 达到 2 次或 `issues.md` 中 issue 总数大于 10 时必做 |
+| 5 | `speckit-analyze` | 按需 |
 | 6 | `speckit-implement` | 必做 |
 | 7 | `speckit-worktree-finish` | 用户验收或放弃后执行 |
+| — | `speckit-intake` | 流程任意阶段收到缺陷、新需求或需求更正时 |
 
-## 中途报告
+## 关于 `speckit-analyze` 的说明
 
-流程途中收到缺陷、新需求或需求更正时，先执行 `speckit-intake` 记录到 `issues.md` 并判定去向。判定与记录细则见 [speckit-intake](./.dsh/skills/speckit-intake/SKILL.md)。
+这是一个可选流程，但在以下情况应当执行：
 
-## 提交与实施
+- 用户要求进行此流程
+- 本次变更涉及范围广，或改动较多
+- 本次变更中，用户提出 issue 达到 3 次
+- 本次变更中，`issues.md` 中 issue 总数大于 10
+
+## 提交规则
 
 - 规划文档在三个门禁节点形成独立 commit，范围包含 `spec.md`、`plan.md`、`tasks.md`、`issues.md` 与设计产物：
   1. 完整规格获得 `Approved` 或 `Waived` 后提交一次。
   2. 完整计划获得 `Approved` 或 `Waived` 且 `tasks.md` 就绪后提交一次。
   3. 中途经 `speckit-intake` 更新文档后、恢复实施前提交一次。
 - `tasks.md` 的每个实施阶段 MUST 对应一个 commit，包含本阶段产出与对应任务的 `[X]` 勾选。
-- 阶段内标记 `[P]` 的任务 MUST 使用子代理并行完成。
 - 已提交的规划与实施 commit 禁止使用 `git reset` 或交互式 rebase 抹除。
-
-## 任务废弃与回退
-
-| 任务状态 | 处置方式 |
-| --- | --- |
-| 未执行 | `speckit-implement` 按 `issues.md` 跳过并列出编号，`tasks.md` 保持原样 |
-| 已改未提交 | 在工作区撤销改动，本阶段完成时仅产生一个实施 commit |
-| 已提交且局部作废 | 经 `speckit-intake` 更新需求或走 `speckit-converge`，由后续新阶段的正向 commit 移除或回改 |
-| 已提交且整阶段作废且无后续依赖 | 运行 `git revert --no-commit <sha>`，保留 `tasks.md` 原已完成阶段勾选与 `issues.md`、`spec.md` 记录后提交独立回退 commit，并在 `issues.md` 留痕 |
 
 # 写作规范
 

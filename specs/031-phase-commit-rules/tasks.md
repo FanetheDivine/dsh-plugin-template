@@ -105,10 +105,10 @@ description: "Task list for 031-phase-commit-rules implementation"
 
 **Independent Test**: 核对 `AGENTS.md`、`speckit-intake/SKILL.md`、`speckit-implement/SKILL.md`、`docs/development.md` 与 `dsh.manifest.json` 无复述、无漂移，且 `pnpm format && pnpm check` 通过。
 
-- [ ] T017 [P] [US5] 精简 `AGENTS.md` 的 `# 开发流程`：在 `## 主流程` 表末增加无编号行 `speckit-intake`（触发条件：流程任意阶段收到缺陷、新需求或需求更正时），删除 `## 中途报告` 与 `## 任务废弃与回退`，将 `## 提交与实施` 精简为 `## 提交规则`（移除 `[P]` 条目），保留用户调整后的 `## 关于 speckit-analyze 的说明`（I-003）
-- [ ] T018 [P] [US3] 更新 `.dsh/skills/speckit-intake/SKILL.md`：在 `Corrections, Withdrawals & Reverts` 中补全已提交任务废弃或回退的分级处置规则（局部作废走正向新阶段提交，不对原阶段 commit 执行 `git revert`；仅整阶段作废且无后续依赖时使用 `git revert --no-commit` 并留痕）（I-003）
-- [ ] T019 [P] [US3] 更新 `.dsh/skills/speckit-implement/SKILL.md`：将步骤 6 中 `[P]` 任务的并行描述更新为 `parallel tasks marked [P] may be executed in parallel using subagents`，作为 `[P]` 并行规则的单一归属（I-003）
-- [ ] T020 [US5] 更新 `docs/development.md`（锚点指向 `AGENTS.md#主流程` 并同步本地补丁登记）、同步 `.specify/integrations/dsh.manifest.json` 哈希、更新 `CHANGELOG.md` 与 `specs/031-phase-commit-rules/issues.md`（`I-003` 标为 `Resolved`），执行跨产物一致性检查（`speckit-analyze`）并运行 `pnpm format && pnpm check`（I-003）
+- [X] T017 [P] [US5] 精简 `AGENTS.md` 的 `# 开发流程`：在 `## 主流程` 表末增加无编号行 `speckit-intake`（触发条件：流程任意阶段收到缺陷、新需求或需求更正时），删除 `## 中途报告` 与 `## 任务废弃与回退`，将 `## 提交与实施` 精简为 `## 提交规则`（移除 `[P]` 条目），保留用户调整后的 `## 关于 speckit-analyze 的说明`（I-003）
+- [X] T018 [P] [US3] 更新 `.dsh/skills/speckit-intake/SKILL.md`：在 `Corrections, Withdrawals & Reverts` 中补全已提交任务废弃或回退的分级处置规则（局部作废走正向新阶段提交，不对原阶段 commit 执行 `git revert`；仅整阶段作废且无后续依赖时使用 `git revert --no-commit` 并留痕）（I-003）
+- [X] T019 [P] [US3] 更新 `.dsh/skills/speckit-implement/SKILL.md`：将步骤 6 中 `[P]` 任务的并行描述更新为 `parallel tasks marked [P] may be executed in parallel using subagents`，作为 `[P]` 并行规则的单一归属（I-003）
+- [X] T020 [US5] 更新 `docs/development.md`（锚点指向 `AGENTS.md#主流程` 并同步本地补丁登记）、同步 `.specify/integrations/dsh.manifest.json` 哈希、更新 `CHANGELOG.md` 与 `specs/031-phase-commit-rules/issues.md`（`I-003` 标为 `Resolved`），执行跨产物一致性检查（`speckit-analyze`）并运行 `pnpm format && pnpm check`（I-003）
 
 **Checkpoint**: 全部规则严格单一归属，跨产物一致性与质量门禁全部通过。
 

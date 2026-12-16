@@ -83,6 +83,7 @@ Use one of these exact `Status` values:
 - **Reclassify**: Keep the original `ID`, overwrite `Classification` and `Route`, append `<Date> Reclassified: <old> -> <new> (<reason>)` to `Notes`, reset `Status` to `Open`, and re-route.
 - **Withdraw**: Set `Status` to `Withdrawn`, record the date and reason in `Notes`, and keep the row intact.
 - **Spec rollback**: When a withdrawn or reclassified issue already modified `spec.md`, ask the user to keep or revert the spec change. To revert, run `/speckit-specify` again and record the choice and outcome in `Notes`.
+- **Partial rollback of committed tasks**: When one or more tasks inside a committed phase are invalidated or superseded, do not run `git revert` on that phase commit. Record and route the change via `/speckit-intake` (to `/speckit-specify` or `/speckit-converge`) so a new pending phase removes or revises the code in a forward commit.
 - **Whole-phase revert tracking**: Only when an entire committed phase is discarded with no downstream dependency and reverted via `git revert --no-commit <sha>`, preserve the original `[X]` phase history in `tasks.md` along with `issues.md` and `spec.md` records before committing the standalone revert commit. Record both the original commit and the revert commit in `Notes` and `Artifacts`.
 - **Waive**: When the user waives an issue, set `Status` to `Waived` and record the date and reason in `Notes`.
 

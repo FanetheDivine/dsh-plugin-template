@@ -155,7 +155,7 @@ DSH 从 `.dsh/skills/` 加载 `speckit-*` skill，在对话框输入 `/` 调用�
 - 同号分支按完整分支名排序，保留第一个，其余自动改号；占号失败时中止，不留下分支与 worktree。
 - `/speckit-worktree-finish` 在推送与 PR 前运行 `check-spec-number.sh`，发现同号时停止。
 - `worktrees/` 已加入 `.gitignore`，biome 与 vitest 也会跳过它。
-- 记录与分流规则见 [speckit-intake](../.dsh/skills/speckit-intake/SKILL.md)，触发条件见 [AGENTS.md](../AGENTS.md#中途报告)。
+- 记录与分流规则见 [speckit-intake](../.dsh/skills/speckit-intake/SKILL.md)，触发条件见 [AGENTS.md](../AGENTS.md#主流程)。
 
 ## 维护 Spec Kit 核心流程
 
@@ -185,7 +185,7 @@ spec 与 plan 模板包含状态、待确认决策、澄清记录和审查记录
 - `speckit-specify`：`spec.md` 已存在时就地更新，只改受影响章节。
 - `speckit-plan`：`plan.md` 已存在时就地增量更新，保留有效技术决策与 `Review Record`。
 - `speckit-tasks`：`tasks.md` 已存在时冻结已提交阶段，仅更新待执行阶段并递增任务 ID；生成前核对 `issues.md` 中的 `Open` issue。
-- `speckit-implement`：只读读取 `issues.md` 过滤失效任务，`[P]` 任务使用子代理并行完成，并按实施阶段提交含 `[X]` 勾选的 commit。
+- `speckit-implement`：只读读取 `issues.md` 过滤失效任务，`[P]` 任务允许使用子代理并行完成，并按实施阶段提交含 `[X]` 勾选的 commit。
 
 ## 维护 worktree 扩展
 
