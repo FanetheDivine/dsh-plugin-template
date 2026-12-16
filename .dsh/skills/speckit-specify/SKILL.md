@@ -1,10 +1,9 @@
 ---
 name: "speckit-specify"
 description: "Create or update the feature specification from a natural language feature description."
-compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
-  author: "github-spec-kit"
-  source: "templates/commands/specify.md"
+  author: "dsh-plugin-template"
+  source: "local"
 ---
 
 ## User Input
@@ -14,22 +13,6 @@ $ARGUMENTS
 ```
 
 You **MUST** consider the user input before proceeding (if not empty).
-
-## Pre-Execution Checks
-
-**Check for extension hooks (before specification)**:
-
-- Check if `.specify/extensions.yml` exists in the project root.
-- If it exists, read it and look for entries under the `hooks.before_specify` key.
-- If the YAML cannot be parsed or is invalid, do not skip silently: tell the user that `.specify/extensions.yml` could not be read, include the parser error, state that no hooks were checked, including mandatory `optional: false` hooks, then continue normally.
-- Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
-- For each remaining hook, do not attempt to interpret or evaluate hook `condition` expressions:
-  - If the hook has no `condition` field, or it is null/empty, treat the hook as executable.
-  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation.
-- When constructing command invocations from hook command names, replace dots (`.`) with hyphens (`-`).
-- For each executable hook, do not interpret an optional hook automatically. Output the command, description, and prompt.
-- For each mandatory hook, output the command, actually invoke it, and wait for its result before proceeding.
-- If no hooks are registered or `.specify/extensions.yml` does not exist, skip silently.
 
 ## Outline
 
@@ -45,49 +28,35 @@ Generate the specification draft. Formal requirement questions are owned by the 
    - Preserve technical terms and acronyms.
    - Keep the name concise but descriptive.
 
-2. **Branch creation** (optional, via hook):
+2. **Locate the feature directory** from the current branch:
 
-   If a `before_specify` hook ran successfully, note its `BRANCH_NAME` and `FEATURE_NUM`. The branch name does not dictate the spec directory name. If the user explicitly provided `GIT_BRANCH_NAME`, pass it through to the hook.
+   ```sh
+   git branch --show-current
+   ```
+
+   Take the part after the last `/`; it MUST match `^[0-9]{3}-`. The feature directory is
+   `specs/<that part>/`. When the branch does not match, stop and tell the user to run
+   `/speckit-worktree-create` first. Work in a feature worktree, never in the primary checkout.
 
 3. **Create the spec feature directory**:
 
-   Specs live under `specs/` unless the user explicitly provides `SPECIFY_FEATURE_DIRECTORY`.
+   Read `.specify/templates/spec-template.md` as the spec template.
 
-   Resolution order:
-
-   1. Use an explicitly provided `SPECIFY_FEATURE_DIRECTORY`.
-   2. Otherwise read `.specify/init-options.json` for `feature_numbering`, with `branch_numbering` accepted only as a deprecated fallback:
-      - `timestamp`: prefix the short name with `YYYYMMDD-HHMMSS` using the current timestamp.
-      - `sequential` or absent: scan existing directories under `specs/`, select the next sequential three-digit feature number, and prefix the short name with it.
-      - When only deprecated `branch_numbering` is used, warn: "`branch_numbering` in init-options.json is deprecated. Rename to `feature_numbering`."
-   3. Construct `SPECIFY_FEATURE_DIRECTORY` as `specs/<prefix>-<short-name>`.
-
-   Create the directory and initial spec:
-
-   - Run `.specify/scripts/bash/resolve-template.sh spec-template --json` from the repository root and parse `TEMPLATE_CONTENT` as the active spec template.
-   - If the resolver fails, stop and report the resolution error. Do not continue with only one contributing template layer.
-   - If `SPECIFY_FEATURE_DIRECTORY/spec.md` exists, update it in place:
+   - If `<feature directory>/spec.md` exists, update it in place:
      - Read the current file and keep every section this change does not touch, including `Open Decisions`, `Clarifications`, and `Review Record`.
      - Rewrite the affected user stories, functional requirements, success criteria, and edge cases.
      - Append new requirements with fresh `FR-###` numbers and keep existing numbers stable.
      - Set the document status to `Draft`.
      - Record the source issue id and the affected sections in `Clarifications`.
      - Keep still-valid technical decisions and completed task records when plan or tasks are regenerated.
-   - Otherwise create the feature directory and write `TEMPLATE_CONTENT` to `SPECIFY_FEATURE_DIRECTORY/spec.md`.
-   - Set `SPEC_FILE` to `SPECIFY_FEATURE_DIRECTORY/spec.md`.
-   - Persist the actual resolved directory path to `.specify/feature.json`:
+   - Otherwise create the feature directory and write a spec following the template to `<feature directory>/spec.md`.
+   - Set `SPEC_FILE` to `<feature directory>/spec.md`.
 
-     ```json
-     {
-       "feature_directory": "<resolved feature dir>"
-     }
-     ```
+   Create only one feature per invocation.
 
-   Create only one feature per invocation. The spec directory and file are created by this command, never by a hook.
+4. Use the spec template to understand required sections, including `Open Decisions`, `Clarifications`, and `Review Record`.
 
-4. Use `TEMPLATE_CONTENT` to understand required sections, including `Open Decisions`, `Clarifications`, and `Review Record`.
-
-5. **IF EXISTS**: Load `.specify/memory/constitution.md` for project principles and governance constraints.
+5. **IF EXISTS**: Load `.specify/constitution.md` for project principles and governance constraints.
 
 6. Build the draft:
 
@@ -102,23 +71,17 @@ Generate the specification draft. Formal requirement questions are owned by the 
 
 8. **Specification Quality Validation**:
 
-   1. Create `SPECIFY_FEATURE_DIRECTORY/checklists/requirements.md` from the active checklist template.
+   1. Create `<feature directory>/checklists/requirements.md` using `.specify/templates/checklist-template.md` as the structure.
    2. Validate the draft against every checklist item.
    3. If quality items fail, revise the draft until they pass or the remaining ambiguity is represented as an open decision.
    4. Unanswered requirements do not block draft completion; they remain visible in `Open Decisions` and block planning until mandatory clarification resolves or explicitly waives them.
    5. Update the checklist with current pass/fail status after each revision.
 
-## Mandatory Post-Execution Hooks
-
-You MUST complete this section before reporting completion.
-
-Check `.specify/extensions.yml` for enabled `hooks.after_specify` entries. Report executable optional hooks. For each mandatory hook, output the command, actually invoke it, and wait for its result. A parser error must be reported and must not be treated as an empty hook list.
-
 ## Completion Report
 
 Report:
 
-- `SPECIFY_FEATURE_DIRECTORY`
+- `FEATURE_DIR`
 - `SPEC_FILE`
 - Checklist results
 - Open decision count
@@ -147,5 +110,4 @@ Do not proceed to `/speckit-plan` from this command.
 - [ ] Specification draft is written to `SPEC_FILE`.
 - [ ] Material gaps are recorded in `Open Decisions`.
 - [ ] The requirements checklist is created and validated.
-- [ ] Extension hooks are dispatched or skipped.
 - [ ] Completion report points to mandatory `speckit-clarify`.

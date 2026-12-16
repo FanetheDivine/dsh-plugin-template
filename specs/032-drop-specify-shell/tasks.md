@@ -22,10 +22,10 @@
 
 **Independent Test**: quickstart 第 3、6 步。
 
-- [ ] T008 [P] [US1] 更新 `.dsh/skills/speckit-worktree-create/SKILL.md`：front matter 按 P-003；脚本路径改为 `.specify/scripts/`；删除 `before_specify` 文案；交接段改为切换到 `WORKTREE_PATH` 后执行 `/speckit-specify`
-- [ ] T009 [P] [US1] 更新 `.dsh/skills/speckit-worktree-finish/SKILL.md`：front matter 按 P-003；脚本路径改为 `.specify/scripts/`；宪章路径改为 `.specify/constitution.md`；删除 `after_implement` 文案
-- [ ] T010 [P] [US1] 重写 `.dsh/skills/speckit-specify/SKILL.md` 的定位与创建步骤：删除 hook 段、编号解析、`init-options.json` 与 `feature.json`；按 P-001 定位并要求在特性 worktree 中执行；直接读取 `.specify/templates/spec-template.md` 与 `checklist-template.md`；宪章路径改为 `.specify/constitution.md`；front matter 按 P-003
-- [ ] T011 [US1] 更新 `AGENTS.md`：主流程表步骤 1 为 `speckit-worktree-create`，其余顺延为 2–8，`speckit-intake` 保留无编号行；节首句入口改为 `speckit-worktree-create`；文档索引中 development.md 的说明改为「worktree 脚本维护」
+- [x] T008 [P] [US1] 更新 `.dsh/skills/speckit-worktree-create/SKILL.md`：front matter 按 P-003；脚本路径改为 `.specify/scripts/`；删除 `before_specify` 文案；交接段改为切换到 `WORKTREE_PATH` 后执行 `/speckit-specify`
+- [x] T009 [P] [US1] 更新 `.dsh/skills/speckit-worktree-finish/SKILL.md`：front matter 按 P-003；脚本路径改为 `.specify/scripts/`；宪章路径改为 `.specify/constitution.md`；删除 `after_implement` 文案
+- [x] T010 [P] [US1] 重写 `.dsh/skills/speckit-specify/SKILL.md` 的定位与创建步骤：删除 hook 段、编号解析、`init-options.json` 与 `feature.json`；按 P-001 定位并要求在特性 worktree 中执行；直接读取 `.specify/templates/spec-template.md` 与 `checklist-template.md`；宪章路径改为 `.specify/constitution.md`；front matter 按 P-003
+- [x] T011 [US1] 更新 `AGENTS.md`：主流程表步骤 1 为 `speckit-worktree-create`，其余顺延为 2–8，`speckit-intake` 保留无编号行；节首句入口改为 `speckit-worktree-create`；文档索引中 development.md 的说明改为「worktree 脚本维护」
 
 ## Phase 3: User Story 2 - 各 skill 直接定位与读取 (P1)
 
