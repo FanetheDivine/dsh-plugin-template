@@ -114,6 +114,21 @@ description: "Task list for 031-phase-commit-rules implementation"
 
 ---
 
+## Phase 8: 显式编排 worktree-create 并彻底移除 extension hooks（I-004）
+
+**Goal**: 在 `AGENTS.md` 与 `docs/development.md` 显式编排步骤 1 `speckit-worktree-create`，删除 `.specify/extensions.yml` 与 `extension.yml` 中的 `hooks`，清理 worktree 命令/skill 的 hook 文案。
+
+**Independent Test**: 核对 `AGENTS.md`、`docs/development.md`、worktree 源码与渲染 skill 不再残留无效 hook 引用，且 `pnpm format && pnpm check` 与 `speckit-analyze` 通过。
+
+- [ ] T021 [P] [US5] 更新 `AGENTS.md`：将 `speckit-worktree-create` 作为步骤 1 显式加入 `## 主流程` 表（步骤 1–8 及末行 `speckit-intake`），同步更新 `# 开发流程` 首句入口（I-004）
+- [ ] T022 [P] [US5] 删除 `.specify/extensions.yml`，并移除 `.specify/extensions/worktree/extension.yml` 中的 `hooks` 节（I-004）
+- [ ] T023 [P] [US5] 更新 `.specify/extensions/worktree/commands/speckit.worktree.{create,finish}.md` 并同步 `.dsh/skills/speckit-worktree-{create,finish}/SKILL.md`（保留 front matter），清理 `before_specify` 与 `after_implement` hook 文案（I-004）
+- [ ] T024 [US5] 更新 `docs/development.md`（同步步骤 1–8 流程表并从文件地图移除 `extensions.yml`）与 `CHANGELOG.md`，将 `specs/031-phase-commit-rules/issues.md` 中 `I-004` 标为 `Resolved`，执行 `speckit-analyze` 跨产物核对与 `pnpm format && pnpm check`（I-004）
+
+**Checkpoint**: 全流程显式编排完成，无残留无效 hook 配置，质量门禁与一致性校验通过。
+
+---
+
 ## Dependencies & Execution Order
 
 - **Phase 1** → 无前置依赖，优先确立全局规则。
@@ -123,3 +138,4 @@ description: "Task list for 031-phase-commit-rules implementation"
 - **Phase 5** → 依赖 Phase 1–4 冻结完成（`I-001`）；阶段内 `T009`、`T010` 操作不同文件可并行执行，`T011` 收尾验证。
 - **Phase 6** → 依赖 Phase 1–5 冻结完成（`I-002`）；阶段内 `T012`、`T013`、`T014`、`T015` 操作不同文件 MUST 使用子代理并行执行，`T016` 收尾同步与验证。
 - **Phase 7** → 依赖 Phase 1–6 冻结完成（`I-003`）；阶段内 `T017`、`T018`、`T019` 操作不同文件可并行执行，`T020` 收尾同步、`speckit-analyze` 与验证。
+- **Phase 8** → 依赖 Phase 1–7 冻结完成（`I-004`）；阶段内 `T021`、`T022`、`T023` 操作不同文件可并行执行，`T024` 收尾同步、`speckit-analyze` 与验证。
