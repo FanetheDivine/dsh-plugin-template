@@ -33,10 +33,10 @@
 
 **Independent Test**: quickstart 第 2、3、7 步。
 
-- [ ] T012 [P] [US2] 更新 `.dsh/skills/speckit-clarify/SKILL.md` 与 `.dsh/skills/speckit-plan/SKILL.md`：删除 hook 段；按 P-001 定位；plan 缺失时复制 `.specify/templates/plan-template.md`（P-004）；宪章路径；front matter
-- [ ] T013 [P] [US2] 更新 `.dsh/skills/speckit-tasks/SKILL.md` 与 `.dsh/skills/speckit-implement/SKILL.md`：删除 hook 段与 Done When 钩子条目；按 P-001 定位并列出已有设计文档；直接读取 `.specify/templates/tasks-template.md`；implement 的 Completion Report 指向 `/speckit-worktree-finish`（P-006）；宪章路径；front matter
-- [ ] T014 [P] [US2] 更新 `.dsh/skills/speckit-analyze/SKILL.md`、`.dsh/skills/speckit-converge/SKILL.md` 与 `.dsh/skills/speckit-checklist/SKILL.md`：删除 hook 段；按 P-001 定位；checklist 直接读取 `.specify/templates/checklist-template.md`；宪章路径；front matter
-- [ ] T015 [P] [US2] 更新 `.dsh/skills/speckit-intake/SKILL.md` 与 `.dsh/skills/speckit-constitution/SKILL.md`：intake 按 P-001 定位；constitution 读写 `.specify/constitution.md`、直接读取 `.specify/templates/constitution-template.md`、删除 hook 段；front matter
+- [x] T012 [P] [US2] 更新 `.dsh/skills/speckit-clarify/SKILL.md` 与 `.dsh/skills/speckit-plan/SKILL.md`：删除 hook 段；按 P-001 定位；plan 缺失时复制 `.specify/templates/plan-template.md`（P-004）；宪章路径；front matter
+- [x] T013 [P] [US2] 更新 `.dsh/skills/speckit-tasks/SKILL.md` 与 `.dsh/skills/speckit-implement/SKILL.md`：删除 hook 段与 Done When 钩子条目；按 P-001 定位并列出已有设计文档；直接读取 `.specify/templates/tasks-template.md`；implement 的 Completion Report 指向 `/speckit-worktree-finish`（P-006）；宪章路径；front matter
+- [x] T014 [P] [US2] 更新 `.dsh/skills/speckit-analyze/SKILL.md`、`.dsh/skills/speckit-converge/SKILL.md` 与 `.dsh/skills/speckit-checklist/SKILL.md`：删除 hook 段；按 P-001 定位；checklist 直接读取 `.specify/templates/checklist-template.md`；宪章路径；front matter
+- [x] T015 [P] [US2] 更新 `.dsh/skills/speckit-intake/SKILL.md` 与 `.dsh/skills/speckit-constitution/SKILL.md`：intake 按 P-001 定位；constitution 读写 `.specify/constitution.md`、直接读取 `.specify/templates/constitution-template.md`、删除 hook 段；front matter
 
 ## Phase 4: User Story 3 - 文档与变更记录 (P2)
 
