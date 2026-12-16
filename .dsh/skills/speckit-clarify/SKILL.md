@@ -1,10 +1,9 @@
 ---
 name: "speckit-clarify"
 description: "Clarify the active feature spec through exploration-first batch interviews and require full-spec review before planning."
-compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
-  author: "github-spec-kit"
-  source: "templates/commands/clarify.md"
+  author: dsh-plugin-template
+  source: local
 ---
 
 ## User Input
@@ -15,14 +14,6 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
-## Pre-Execution Checks
-
-Check `.specify/extensions.yml` for enabled `hooks.before_clarify` entries.
-
-- A YAML parser error must be reported and cannot be treated as an empty hook list.
-- Hooks without `enabled` are enabled by default; filter only explicit `false`.
-- Do not evaluate `condition` here; non-empty conditions are left to the HookExecutor.
-- Optional hooks are reported. Mandatory hooks must actually be invoked and awaited.
 
 ## Outline
 
@@ -30,10 +21,11 @@ Goal: eliminate material ambiguity before planning, then obtain the user's decis
 
 ### 1. Resolve context
 
-1. Run `.specify/scripts/bash/check-prerequisites.sh --json --paths-only` from the repository root once.
-2. Parse `FEATURE_DIR` and `FEATURE_SPEC`.
-3. If resolution fails, stop and instruct the user to run `/speckit-specify`.
-4. Load the active spec, checklist, and `.specify/memory/constitution.md` when present.
+1. Run `git branch --show-current` in the worktree. Take the part after the last `/`; it MUST
+   match `^[0-9]{3}-`. The feature directory `FEATURE_DIR` is `specs/<that part>/`. When it does
+   not match, stop and tell the user to run `/speckit-worktree-create` first.
+2. Stop when `FEATURE_DIR/spec.md` is missing and instruct the user to run `/speckit-specify`.
+3. Load the active spec, checklist, and `.specify/constitution.md` when present.
 
 ### 2. Complete exploration before questioning
 
@@ -145,9 +137,6 @@ Rules:
 
 Record the decision in `## Review Record` only after the user responds with approval, waiver, or changes. A change request keeps the spec at `Draft`; update it and request another full review.
 
-## Mandatory Post-Execution Hooks
-
-Complete enabled `hooks.after_clarify` entries. Mandatory hooks must be invoked and awaited before reporting.
 
 ## Completion Report
 

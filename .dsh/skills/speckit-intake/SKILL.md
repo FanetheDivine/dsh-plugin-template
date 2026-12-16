@@ -1,7 +1,6 @@
 ---
 name: speckit-intake
 description: Record mid-flow defects, requirement changes, and new requests as tracked issues in issues.md, classify them, and route to speckit-converge or speckit-specify. Use when receiving user reports mid-flow, reclassifying, withdrawing, waiving, or auditing issues before finish.
-compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: dsh-plugin-template
   source: local
@@ -19,7 +18,11 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Prerequisite
 
-Run `.specify/scripts/bash/check-prerequisites.sh --json --paths-only` from the repository root and read `FEATURE_DIR`. The issue log path is `FEATURE_DIR/issues.md`.
+Run `git branch --show-current` in the worktree. Take the part after the last `/`; it MUST
+match `^[0-9]{3}-`. The feature directory `FEATURE_DIR` is `specs/<that part>/`. When it does
+not match, stop and tell the user to run `/speckit-worktree-create` first.
+
+The issue log path is `FEATURE_DIR/issues.md`.
 
 ## Ownership
 
