@@ -81,9 +81,9 @@
 
 **Independent Test**: 改判后编号不变、备注有原判定；撤回后状态为已撤回；关联任务被跳过并报告
 
-- [ ] T015 [US5] 在 `.dsh/skills/speckit-intake/SKILL.md` 写改判步骤：编号不变，重写判定与去向，原判定、日期与理由追加到备注，状态回「待处理」后重新分流（FR-023）
-- [ ] T016 [US5] 在同一 skill 写撤回步骤：状态置「已撤回」，备注写日期与理由，不删行（FR-013）
-- [ ] T017 [US5] 在同一 skill 写已改 spec 的处置：由用户选择保留或再次经 `speckit-specify` 回退，选择与结果写入备注（FR-025）
+- [X] T015 [US5] 在 `.dsh/skills/speckit-intake/SKILL.md` 写改判步骤：编号不变，重写判定与去向，原判定、日期与理由追加到备注，状态回「待处理」后重新分流（FR-023）
+- [X] T016 [US5] 在同一 skill 写撤回步骤：状态置「已撤回」，备注写日期与理由，不删行（FR-013）
+- [X] T017 [US5] 在同一 skill 写已改 spec 的处置：由用户选择保留或再次经 `speckit-specify` 回退，选择与结果写入备注（FR-025）
 
 **Checkpoint**: US5 可独立验收（quickstart 场景 5）
 
