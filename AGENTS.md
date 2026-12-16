@@ -45,15 +45,29 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
 | 1 | `speckit-specify` | 必做。生成规格草稿与待确认决策，固定进入 clarify |
 | 2 | `speckit-clarify` | 必做。先完成代码库与文档探索，再按依赖分批确认全部需求；每批提出当前全部独立问题。写回后由用户审查完整规格，获得 `Approved` 或 `Waived` 才能计划 |
 | 3 | `speckit-plan` | 必做。先核验规格门禁，再完成技术探索并按依赖分批确认全部实现细节；用户审查完整计划并获得 `Approved` 或 `Waived` 才能生成任务。Constitution Check MUST 逐条通过 |
-| 4 | `speckit-tasks` | 必做。先核验规格与计划状态、全部待确认决策，以及 `issues.md` 中的待处理 issue |
+| 4 | `speckit-tasks` | 必做。先核验规格与计划状态、全部待确认决策，以及 `issues.md` 中的待处理 issue；中途重跑时冻结已提交阶段，仅更新待执行阶段并递增任务 ID |
 | 5 | `speckit-analyze` | 按需 |
-| 6 | `speckit-implement` | 必做。实现前复核门禁，并按关联 issue 的最终状态过滤任务：已撤回或改判为无需实现的任务跳过，在报告中列出编号，`tasks.md` 不改写；出现新未决项时暂停受影响工作，返回对应探索、访谈与审查 |
+| 6 | `speckit-implement` | 必做。实现前复核门禁，并按 `issues.md` 的最终状态过滤任务：因撤回或改判失效的追加任务与原始任务跳过，在报告中列出编号，`tasks.md` 保持原样；出现新未决项时暂停受影响工作，返回对应探索、访谈与审查 |
 | 7 | `speckit-worktree-finish` | 用户验收或放弃后执行。收尾前核对 `issues.md`，待处理 issue 先处理或记录豁免 |
 
-实施：
+提交与实施：
 
-- `tasks.md` 的每个阶段 MUST 对应一个 commit。
+- 规划与跟踪文档按三个门禁节点形成独立 commit，范围包含 `spec.md`、`plan.md`、`tasks.md`、`issues.md` 与设计产物：
+  1. 完整规格审查获得 `Approved` 或 `Waived` 后提交一次。
+  2. 完整计划审查通过且 `tasks.md` 就绪后提交一次。
+  3. 中途经 `speckit-intake` 更新文档后、恢复实施前提交一次。
+- `tasks.md` 的每个实施阶段 MUST 对应一个 commit，包含本阶段产出与对应任务的 `[X]` 勾选。
 - 阶段内标记 `[P]` 的任务可交给子代理并行。
+- 已提交的规划与实施 commit 禁止使用 `git reset` 或交互式 rebase 抹除。
+
+废弃或回退任务的处置：
+
+| 任务状态 | 处置方式 |
+| --- | --- |
+| 未执行 | 由 `speckit-implement` 依据 `issues.md` 跳过并在报告中列出编号，`tasks.md` 保持原样 |
+| 已改未提交 | 在工作区撤销该任务改动，本阶段完成时只产生一个实施 commit |
+| 已提交且局部作废 | 经 `speckit-intake` 修订需求或走 `speckit-converge`，由后续新阶段的正向 commit 移除或回改 |
+| 已提交且整阶段作废、无后续依赖 | 使用 `git revert --no-commit <sha>` 保留 `tasks.md` 原已完成阶段勾选与 `issues.md`、`spec.md` 记录后提交独立回退 commit，并在 `issues.md` 留痕 |
 
 # 流程途中收到报告
 

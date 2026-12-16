@@ -23,7 +23,7 @@ description: "Task list for 031-phase-commit-rules implementation"
 
 **Independent Test**: 审读 `AGENTS.md` 的「开发流程」节，确认覆盖 FR-001 至 FR-003、FR-008 至 FR-012 的全局约定，且不与 skill 细则互相复述。
 
-- [ ] T001 [US1] 更新 `AGENTS.md` 的开发流程表与提交/实施规则：明确规划文档在三个门禁节点形成独立 commit、实施阶段每阶段一个 commit（含本阶段 `tasks.md` 的 `[X]` 勾选）、禁止 `git reset` 或 rebase 抹除已提交历史，以及任务废弃/回退的四级处置规则
+- [X] T001 [US1] 更新 `AGENTS.md` 的开发流程表与提交/实施规则：明确规划文档在三个门禁节点形成独立 commit、实施阶段每阶段一个 commit（含本阶段 `tasks.md` 的 `[X]` 勾选）、禁止 `git reset` 或 rebase 抹除已提交历史，以及任务废弃/回退的四级处置规则
 
 **Checkpoint**: `AGENTS.md` 成为全局提交边界与处置总则的单一归属文档。
 
