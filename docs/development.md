@@ -184,8 +184,8 @@ spec 与 plan 模板包含状态、待确认决策、澄清记录和审查记录
 
 - `speckit-specify`：`spec.md` 已存在时就地更新，只改受影响章节。
 - `speckit-plan`：`plan.md` 已存在时就地增量更新，保留有效技术决策与 `Review Record`。
-- `speckit-tasks`：`tasks.md` 已存在时冻结已提交阶段，仅更新待执行阶段并递增任务 ID。
-- `speckit-implement`：只读读取 `issues.md` 过滤失效任务，并按实施阶段提交含 `[X]` 勾选的 commit。
+- `speckit-tasks`：`tasks.md` 已存在时冻结已提交阶段，仅更新待执行阶段并递增任务 ID；生成前核对 `issues.md` 中的 `Open` issue。
+- `speckit-implement`：只读读取 `issues.md` 过滤失效任务，`[P]` 任务使用子代理并行完成，并按实施阶段提交含 `[X]` 勾选的 commit。
 
 ## 维护 worktree 扩展
 

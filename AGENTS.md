@@ -42,15 +42,15 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
 
 ## 主流程
 
-| 步骤 | skill | 要求 |
+| 步骤 | skill | 触发条件 |
 | --- | --- | --- |
-| 1 | `speckit-specify` | 必做。生成规格草稿与待确认决策，随后进入 clarify |
-| 2 | `speckit-clarify` | 必做。先探索代码库与文档，再按依赖分批确认全部需求；完整规格获得 `Approved` 或 `Waived` 后才能计划 |
-| 3 | `speckit-plan` | 必做。核验规格门禁后完成技术探索并分批确认实现细节；Constitution Check 逐条通过且完整计划获得 `Approved` 或 `Waived` 后才能生成任务 |
-| 4 | `speckit-tasks` | 必做。核验规格、计划、全部待确认决策及 `issues.md` 中的 `Open` issue；中途重跑时冻结已提交阶段，仅更新待执行阶段并递增任务 ID |
-| 5 | `speckit-analyze` | 按需。检查跨产物一致性 |
-| 6 | `speckit-implement` | 必做。复核门禁并读取 `issues.md`，跳过状态为 `Withdrawn` 或已改判为无需实现的任务并在报告中列出编号；出现新未决项时暂停受影响工作，返回对应访谈与审查 |
-| 7 | `speckit-worktree-finish` | 用户验收或放弃后执行。收尾前核对 `issues.md`，所有 `Open` issue 须先解决或标记 `Waived` |
+| 1 | `speckit-specify` | 必做 |
+| 2 | `speckit-clarify` | 必做 |
+| 3 | `speckit-plan` | 必做 |
+| 4 | `speckit-tasks` | 必做 |
+| 5 | `speckit-analyze` | 按需；变更涉及广泛或改动较多、用户提出 issue 达到 2 次或 `issues.md` 中 issue 总数大于 10 时必做 |
+| 6 | `speckit-implement` | 必做 |
+| 7 | `speckit-worktree-finish` | 用户验收或放弃后执行 |
 
 ## 中途报告
 
@@ -63,7 +63,7 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
   2. 完整计划获得 `Approved` 或 `Waived` 且 `tasks.md` 就绪后提交一次。
   3. 中途经 `speckit-intake` 更新文档后、恢复实施前提交一次。
 - `tasks.md` 的每个实施阶段 MUST 对应一个 commit，包含本阶段产出与对应任务的 `[X]` 勾选。
-- 阶段内标记 `[P]` 的任务可交给子代理并行。
+- 阶段内标记 `[P]` 的任务 MUST 使用子代理并行完成。
 - 已提交的规划与实施 commit 禁止使用 `git reset` 或交互式 rebase 抹除。
 
 ## 任务废弃与回退

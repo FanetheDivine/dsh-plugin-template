@@ -89,11 +89,11 @@ description: "Task list for 031-phase-commit-rules implementation"
 
 **Independent Test**: 审读 `AGENTS.md`、四份受影响的 skill/扩展源码与 `docs/development.md`，确认无复述、哈希一致且 `pnpm format && pnpm check` 通过。
 
-- [ ] T012 [P] [US5] 精简 `AGENTS.md` 的 `# 开发流程`：主流程表仅保留「步骤 | skill | 触发条件」；明确 `speckit-analyze` 为按需，变更涉及广泛或改动较多、用户提出 issue 达到 2 次或 `issues.md` 中 issue 总数大于 10 时必做；将阶段内 `[P]` 任务改为 MUST 使用子代理并行完成（I-002）
-- [ ] T013 [P] [US2] 更新 `.dsh/skills/speckit-tasks/SKILL.md`：在 `1. Review gate` 补入 `issues.md`（若存在）中 `Open` issue 须先落入任务或标记 `Waived` 的检查门禁（I-002）
-- [ ] T014 [P] [US3] 更新 `.dsh/skills/speckit-implement/SKILL.md`：将执行规则中 `[P]` 任务的并行描述改为 MUST 使用子代理并行完成（I-002）
-- [ ] T015 [P] [US4] 更新 `.specify/extensions/worktree/commands/speckit.worktree.finish.md` 并同步 `.dsh/skills/speckit-worktree-finish/SKILL.md`（保留 front matter）：在 Deliver 模式的 `Preconditions` 中补入 `issues.md`（若存在）核对门禁，要求全部 `Open` issue 先解决或标记 `Waived`（I-002）
-- [ ] T016 [US5] 更新 `docs/development.md` 的核心 skill 本地补丁登记，同步 `.specify/integrations/dsh.manifest.json` 哈希，更新 `CHANGELOG.md` 与 `specs/031-phase-commit-rules/issues.md`（`I-002` 标为 `Resolved`），运行 `pnpm format && pnpm check` 验证门禁（I-002）
+- [X] T012 [P] [US5] 精简 `AGENTS.md` 的 `# 开发流程`：主流程表仅保留「步骤 | skill | 触发条件」；明确 `speckit-analyze` 为按需，变更涉及广泛或改动较多、用户提出 issue 达到 2 次或 `issues.md` 中 issue 总数大于 10 时必做；将阶段内 `[P]` 任务改为 MUST 使用子代理并行完成（I-002）
+- [X] T013 [P] [US2] 更新 `.dsh/skills/speckit-tasks/SKILL.md`：在 `1. Review gate` 补入 `issues.md`（若存在）中 `Open` issue 须先落入任务或标记 `Waived` 的检查门禁（I-002）
+- [X] T014 [P] [US3] 更新 `.dsh/skills/speckit-implement/SKILL.md`：将执行规则中 `[P]` 任务的并行描述改为 MUST 使用子代理并行完成（I-002）
+- [X] T015 [P] [US4] 更新 `.specify/extensions/worktree/commands/speckit.worktree.finish.md` 并同步 `.dsh/skills/speckit-worktree-finish/SKILL.md`（保留 front matter）：在 Deliver 模式的 `Preconditions` 中补入 `issues.md`（若存在）核对门禁，要求全部 `Open` issue 先解决或标记 `Waived`（I-002）
+- [X] T016 [US5] 更新 `docs/development.md` 的核心 skill 本地补丁登记，同步 `.specify/integrations/dsh.manifest.json` 哈希，更新 `CHANGELOG.md` 与 `specs/031-phase-commit-rules/issues.md`（`I-002` 标为 `Resolved`），运行 `pnpm format && pnpm check` 验证门禁（I-002）
 
 **Checkpoint**: 门禁归属对应 skill，`AGENTS.md` 零复述，新规则全面闭环。
 

@@ -59,6 +59,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - Both documents MUST have status `Approved` or `Waived` for their current complete versions.
    - Every item in both `Open Decisions` sections MUST be answered or explicitly waived by the user, with unresolved items and risks recorded.
    - Partial approval, missing review records, or substantive changes after review keep the corresponding document at `Draft`.
+   - If `issues.md` exists in the active feature directory, inspect it (read-only): every `Open` issue affecting this feature MUST be accounted for in the generated tasks or explicitly marked `Waived` by the user before task generation proceeds.
    - If the spec gate fails, return to `/speckit-clarify`. If the plan gate fails, return to `/speckit-plan` for implementation clarification and full-plan review.
    - Do not run `setup-tasks.sh` when either gate fails.
 
