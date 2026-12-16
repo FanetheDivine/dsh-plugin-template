@@ -18,10 +18,12 @@
 - [P-002] Q: 哪些核心 skill 需要加本地补丁？ -> A: `speckit-plan`、`speckit-tasks`、`speckit-implement` 三处加最小化本地补丁并更新 `.specify/integrations/dsh.manifest.json`；`speckit-converge` 已有 append-only 约束无需改动；`speckit-intake` 为本地手写 skill 直接更新。
 - [P-003] Q: `speckit-tasks` 如何区分已冻结阶段与待执行阶段？ -> A: 以 `tasks.md` 中已完成并已形成实施 commit 的阶段（全部任务 `[X]` 或已提交的既有阶段）作为冻结边界，只读保留；尚未提交的待执行阶段允许就地更新或替换，且所有新任务 ID 严格大于历史最大值。
 - [P-004] Q: 本次变更如何执行自身提交？ -> A: 自本计划起严格执行新规：规划文档（plan、research、quickstart、tasks）形成独立规划 commit；随后 4 个实施阶段各形成 1 个实施 commit（包含对应 `[X]` 勾选）。
+- [P-005] Q: `I-001` 重写 `speckit-intake/SKILL.md` 的英文枚举与 `AGENTS.md` 的章节结构如何设计？ -> A: `issues.md` 列名采用 `ID | Date | Phase | Observed | Expected | Classification | Route | Target | Status | Notes | Artifacts`；Classification 取 `Implementation Gap`、`Spec Mismatch`、`New Requirement`、`Out of Scope`、`Pending`；Status 取 `Open`、`Routed`、`Resolved`、`Waived`、`Withdrawn`；`AGENTS.md` 在 `# 开发流程` 下按步骤表、中途报告、提交规则、废弃或回退处置分节平铺，同步更新 `docs/development.md` 链接到 `#中途报告`。
 
 ## Review Record
 
 - 2026-12-17 | Decision: Waived | Scope: current full document（用户批准完整规格时明确授权「后续自行实现即可」） | Open items: none | Risks: 受管核心 skill 本地补丁增至 4 个（specify、plan、tasks、implement），上游 Spec Kit 刷新时需对照 `docs/development.md` 登记表逐条复核并重应用
+- 2026-12-17 | Decision: Waived | Scope: current full document（增量纳入 I-001 与 P-005，保留 Phase 1–4 冻结并追加 Phase 5） | Open items: none | Risks: `speckit-intake` 改为英文枚举后与旧中文 `issues.md` 格式不同，新 feature 统一按英文格式创建
 
 ## Summary
 

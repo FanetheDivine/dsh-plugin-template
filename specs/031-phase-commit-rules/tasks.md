@@ -69,9 +69,24 @@ description: "Task list for 031-phase-commit-rules implementation"
 
 ---
 
+## Phase 5: 重写 speckit-intake 英文规范与整合 AGENTS.md 开发流程（US5, I-001）
+
+**Goal**: 将 `.dsh/skills/speckit-intake/SKILL.md` 重写为结构清晰的英文 skill（含英文分类与状态枚举），将 `AGENTS.md` 的「流程途中收到报告」整合进 `# 开发流程` 并优化语言结构，同步修复文档锚点并验证门禁。
+
+**Independent Test**: 审读重写后的 `speckit-intake/SKILL.md`、`AGENTS.md` 与 `docs/development.md`，确认全部英文枚举一致、锚点有效且 `pnpm format && pnpm check` 通过。
+
+- [ ] T009 [P] [US5] 重写 `.dsh/skills/speckit-intake/SKILL.md` 为英文：统一 front matter、`issues.md` 表头、Classification 与 Status 枚举（`Open`、`Routed`、`Resolved`、`Waived`、`Withdrawn`），梳理清晰分节与规则，保留全部既有行为（I-001）
+- [ ] T010 [P] [US5] 重写 `AGENTS.md` 的 `# 开发流程` 节并将 `# 流程途中收到报告` 并入其中，优化语言与结构，与英文 `issues.md` 状态值对齐（I-001）
+- [ ] T011 [US5] 更新 `docs/development.md` 中指向 `AGENTS.md` 的锚点链接，补充 `CHANGELOG.md`，更新 `specs/031-phase-commit-rules/issues.md` 中 `I-001` 状态为 `Resolved`，运行 `pnpm format && pnpm check`（I-001）
+
+**Checkpoint**: `speckit-intake`、`AGENTS.md` 与 `docs/development.md` 风格统一、结构清晰、门禁通过。
+
+---
+
 ## Dependencies & Execution Order
 
 - **Phase 1** → 无前置依赖，优先确立全局规则。
 - **Phase 2** → 依赖 Phase 1；阶段内 `T002`、`T003` 操作不同文件，可并行执行。
 - **Phase 3** → 依赖 Phase 1；阶段内 `T004`、`T005` 操作不同文件，可并行执行。
 - **Phase 4** → 依赖 Phase 2 与 Phase 3 完成（`T007` 须在所有核心 skill 编辑完成后计算哈希；`T008` 为最终门禁验收）。
+- **Phase 5** → 依赖 Phase 1–4 冻结完成（`I-001`）；阶段内 `T009`、`T010` 操作不同文件可并行执行，`T011` 收尾验证。

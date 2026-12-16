@@ -30,10 +30,12 @@ Record each undecided question with a stable id and its dependencies.
 - [D-002] Q: 实施阶段完成时，`tasks.md` 中对应任务的 `[X]` 勾选更新归属哪个 commit？ -> A: 随对应实施阶段的 commit 一并提交。
 - [D-003] Q: 中途改 spec 后重跑 `speckit-tasks` 时，尚未执行且尚未 commit 的旧阶段如何处理？ -> A: 仅冻结已 commit 的阶段；尚未执行且未 commit 的旧阶段可就地更新或替换为新的待执行阶段，任务 ID 严格只增不减。
 - [D-004] Q: 极少数整阶段彻底作废且无后续依赖、允许执行 `git revert` 时，如何记录与同步产物？ -> A: 执行 `git revert` 生成一条独立回退 commit，在 `issues.md` 记录原 commit 与回退 commit，`tasks.md` 原已完成阶段保留历史记录。
+- [I-001] 来源 issue `I-001`（需求新增）：新增 US5 与 FR-015 至 FR-017；重写 `.dsh/skills/speckit-intake/SKILL.md` 为英文并统一英文分类与状态值（`Open`、`Routed`、`Resolved`、`Waived`、`Withdrawn`），并将 `AGENTS.md` 的「流程途中收到报告」合并入「开发流程」节且精简语言与结构，同步修正 `docs/development.md` 锚点。
 
 ## Review Record
 
 - 2026-12-17 | Decision: Approved | Scope: current full document | Open items: none | Risks: 受管核心 skill 新增本地补丁后，上游 Spec Kit 刷新时需对照 `docs/development.md` 登记表手动复核并重应用
+- 2026-12-17 | Decision: Waived | Scope: current full document（含 I-001、US5 与 FR-015 至 FR-017，沿用用户本次直接重写指令，待最终交付一并验收） | Open items: none | Risks: `issues.md` 状态与列名改为英文后，下游若沿用旧中文表头需兼容识别
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -103,6 +105,22 @@ Record each undecided question with a stable id and its dependencies.
 
 ---
 
+### User Story 5 - 统一 speckit-intake 英文规范与精简开发流程结构 (Priority: P2)
+
+维护者与 Agent 查阅 `.dsh/skills/speckit-intake/SKILL.md` 与 `AGENTS.md` 的开发流程说明。`speckit-intake` 使用与其他 `speckit-*` skill 一致的英文与英文状态值；`AGENTS.md` 将中途报告整合进「开发流程」节，结构清晰且语言简明。
+
+**Why this priority**: 所有 Spec Kit skill 使用统一的英文术语与状态枚举，可消除中英文混用带来的理解成本；中途报告本属开发流程，合并后结构更紧凑。
+
+**Independent Test**: 审读重写后的 `speckit-intake/SKILL.md` 与 `AGENTS.md`，确认全部 skill 正文与状态枚举均为英文，`AGENTS.md` 不再独立保留 `# 流程途中收到报告` 一级标题，且仓库内无失效锚点链接。
+
+**Acceptance Scenarios**:
+
+1. **Given** 重写后的 `.dsh/skills/speckit-intake/SKILL.md`，**When** 查阅其结构、列名、判定取值与状态枚举，**Then** 全部为简明英文，与其他 `speckit-*` skill 风格一致。
+2. **Given** 重写后的 `AGENTS.md`，**When** 阅读 `# 开发流程` 节，**Then** 流程入口、步骤表、中途报告处理、提交规则与废弃回退处置组织在同一章节下，逻辑层次清晰。
+3. **Given** 仓库文档中的交叉引用，**When** 检查 `docs/development.md`，**Then** 指向 `AGENTS.md` 的锚点链接全部有效。
+
+---
+
 ### Edge Cases
 
 - **历史不可改写**：已提交的规划 commit 与实施阶段 commit 禁止使用 `git reset --hard` 或交互式 rebase 抹除。
@@ -132,6 +150,9 @@ Record each undecided question with a stable id and its dependencies.
 - **FR-012**: `speckit-intake` 记录导致既有未执行任务失效的 issue 时，落点 MUST 包含受影响的原始任务编号；`speckit-implement` 执行前 MUST 同时过滤因 issue 撤回或改判而失效的追加任务与原始任务，跳过并在报告中列出编号。
 - **FR-013**: 规则落地 MUST 遵守[宪章](../../.specify/memory/constitution.md)原则 III 的单一归属：`AGENTS.md` 写全局提交规则与流程门禁，`docs/development.md` 写命令与维护说明，具体执行步骤归属对应 `speckit-*` skill，文档间仅放链接。
 - **FR-014**: 修改受管的核心 `.dsh/skills/speckit-*/SKILL.md` 后，MUST 同步更新 `.specify/integrations/dsh.manifest.json` 中对应条目的 SHA-256，并在 `docs/development.md` 登记本地补丁以便上游同步时保留。
+- **FR-015**: `.dsh/skills/speckit-intake/SKILL.md` MUST 使用简明英文重写，与其他 `speckit-*` skill 保持一致，包括 `issues.md` 表格列名、Classification 取值与 Status 取值（`Open`、`Routed`、`Resolved`、`Waived`、`Withdrawn`）。
+- **FR-016**: `AGENTS.md` MUST 将「流程途中收到报告」并入 `# 开发流程` 节，并优化语言与结构使其逻辑清晰简明。
+- **FR-017**: `docs/development.md` 中指向原 `#流程途中收到报告` 的链接 MUST 同步更新为有效锚点。
 
 ### Key Entities
 
