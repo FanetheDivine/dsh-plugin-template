@@ -45,15 +45,19 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
 | 1 | `speckit-specify` | 必做。生成规格草稿与待确认决策，固定进入 clarify |
 | 2 | `speckit-clarify` | 必做。先完成代码库与文档探索，再按依赖分批确认全部需求；每批提出当前全部独立问题。写回后由用户审查完整规格，获得 `Approved` 或 `Waived` 才能计划 |
 | 3 | `speckit-plan` | 必做。先核验规格门禁，再完成技术探索并按依赖分批确认全部实现细节；用户审查完整计划并获得 `Approved` 或 `Waived` 才能生成任务。Constitution Check MUST 逐条通过 |
-| 4 | `speckit-tasks` | 必做。先核验规格与计划状态，以及全部待确认决策 |
+| 4 | `speckit-tasks` | 必做。先核验规格与计划状态、全部待确认决策，以及 `issues.md` 中的待处理 issue |
 | 5 | `speckit-analyze` | 按需 |
-| 6 | `speckit-implement` | 必做。实现前复核门禁；出现新未决项时暂停受影响工作，返回对应探索、访谈与审查 |
-| 7 | `speckit-worktree-finish` | 用户验收或放弃后执行 |
+| 6 | `speckit-implement` | 必做。实现前复核门禁，并按关联 issue 的最终状态过滤任务：已撤回或改判为无需实现的任务跳过，在报告中列出编号，`tasks.md` 不改写；出现新未决项时暂停受影响工作，返回对应探索、访谈与审查 |
+| 7 | `speckit-worktree-finish` | 用户验收或放弃后执行。收尾前核对 `issues.md`，待处理 issue 先处理或记录豁免 |
 
 实施：
 
 - `tasks.md` 的每个阶段 MUST 对应一个 commit。
 - 阶段内标记 `[P]` 的任务可交给子代理并行。
+
+# 流程途中收到报告
+
+用户提出缺陷、新需求或需求更正时，先执行 skill `speckit-intake`，由它记录 issue 并判定去向。判定规则与记录格式写在该 skill 里。
 
 # 写作规范
 
