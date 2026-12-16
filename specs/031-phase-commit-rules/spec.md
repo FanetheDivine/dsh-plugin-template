@@ -31,11 +31,13 @@ Record each undecided question with a stable id and its dependencies.
 - [D-003] Q: 中途改 spec 后重跑 `speckit-tasks` 时，尚未执行且尚未 commit 的旧阶段如何处理？ -> A: 仅冻结已 commit 的阶段；尚未执行且未 commit 的旧阶段可就地更新或替换为新的待执行阶段，任务 ID 严格只增不减。
 - [D-004] Q: 极少数整阶段彻底作废且无后续依赖、允许执行 `git revert` 时，如何记录与同步产物？ -> A: 执行 `git revert` 生成一条独立回退 commit，在 `issues.md` 记录原 commit 与回退 commit，`tasks.md` 原已完成阶段保留历史记录。
 - [I-001] 来源 issue `I-001`（需求新增）：新增 US5 与 FR-015 至 FR-017；重写 `.dsh/skills/speckit-intake/SKILL.md` 为英文并统一英文分类与状态值（`Open`、`Routed`、`Resolved`、`Waived`、`Withdrawn`），并将 `AGENTS.md` 的「流程途中收到报告」合并入「开发流程」节且精简语言与结构，同步修正 `docs/development.md` 锚点。
+- [I-002] 来源 issue `I-002`（需求新增）：新增 FR-018 至 FR-021；精简 `AGENTS.md` 主流程表至仅保留触发条件，将 `issues.md` 的 `Open` 门禁下沉到 `speckit-tasks` 与 `speckit-worktree-finish`，明确 `speckit-analyze` 必做触发阈值（涉及广泛/改动较多、用户提出 issue 达到 2 次或 issue 总数大于 10），并将阶段内 `[P]` 任务改为 MUST 使用子代理并行完成。
 
 ## Review Record
 
 - 2026-12-17 | Decision: Approved | Scope: current full document | Open items: none | Risks: 受管核心 skill 新增本地补丁后，上游 Spec Kit 刷新时需对照 `docs/development.md` 登记表手动复核并重应用
 - 2026-12-17 | Decision: Waived | Scope: current full document（含 I-001、US5 与 FR-015 至 FR-017，沿用用户本次直接重写指令，待最终交付一并验收） | Open items: none | Risks: `issues.md` 状态与列名改为英文后，下游若沿用旧中文表头需兼容识别
+- 2026-12-17 | Decision: Waived | Scope: current full document（含 I-002 与 FR-018 至 FR-021，用户已确认推荐下沉方案并明确追加要求，待最终交付一并验收） | Open items: none | Risks: `speckit-tasks` 本地补丁增加 `issues.md` 检查，需在 `docs/development.md` 与 `dsh.manifest.json` 保持同步
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -153,6 +155,10 @@ Record each undecided question with a stable id and its dependencies.
 - **FR-015**: `.dsh/skills/speckit-intake/SKILL.md` MUST 使用简明英文重写，与其他 `speckit-*` skill 保持一致，包括 `issues.md` 表格列名、Classification 取值与 Status 取值（`Open`、`Routed`、`Resolved`、`Waived`、`Withdrawn`）。
 - **FR-016**: `AGENTS.md` MUST 将「流程途中收到报告」并入 `# 开发流程` 节，并优化语言与结构使其逻辑清晰简明。
 - **FR-017**: `docs/development.md` 中指向原 `#流程途中收到报告` 的链接 MUST 同步更新为有效锚点。
+- **FR-018**: `AGENTS.md` 的主流程表 MUST 仅保留步骤、skill 与触发条件，删除已在对应 skill 内定义的单步执行细则复述。
+- **FR-019**: `issues.md` 中的 `Open` issue 门禁 MUST 直接写入 `.dsh/skills/speckit-tasks/SKILL.md` 的 `Review gate` 与 `speckit-worktree-finish`（含扩展源码 `.specify/extensions/worktree/commands/speckit.worktree.finish.md` 与渲染文件 `.dsh/skills/speckit-worktree-finish/SKILL.md`）的 Deliver 模式 `Preconditions`。
+- **FR-020**: `AGENTS.md` 主流程表 MUST 明确 `speckit-analyze` 为按需执行，并在以下任一情形满足时必做：变更涉及广泛或改动较多、用户提出 issue 达到 2 次、`issues.md` 中 issue 总数大于 10。
+- **FR-021**: `AGENTS.md` 与 `.dsh/skills/speckit-implement/SKILL.md` MUST 明确阶段内标记 `[P]` 的任务 MUST 使用子代理并行完成。
 
 ### Key Entities
 

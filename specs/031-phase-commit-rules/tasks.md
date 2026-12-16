@@ -83,6 +83,22 @@ description: "Task list for 031-phase-commit-rules implementation"
 
 ---
 
+## Phase 6: 下沉门禁到 skill、精简主流程表与明确并行/分析触发规则（I-002）
+
+**Goal**: 消除 `AGENTS.md` 主流程表对单个 skill 细则的复述，将两处 `Open` issue 门禁直接写入 `speckit-tasks` 与 `speckit-worktree-finish`，明确 `speckit-analyze` 必做条件并将 `[P]` 任务子代理并行由可选改为 MUST。
+
+**Independent Test**: 审读 `AGENTS.md`、四份受影响的 skill/扩展源码与 `docs/development.md`，确认无复述、哈希一致且 `pnpm format && pnpm check` 通过。
+
+- [ ] T012 [P] [US5] 精简 `AGENTS.md` 的 `# 开发流程`：主流程表仅保留「步骤 | skill | 触发条件」；明确 `speckit-analyze` 为按需，变更涉及广泛或改动较多、用户提出 issue 达到 2 次或 `issues.md` 中 issue 总数大于 10 时必做；将阶段内 `[P]` 任务改为 MUST 使用子代理并行完成（I-002）
+- [ ] T013 [P] [US2] 更新 `.dsh/skills/speckit-tasks/SKILL.md`：在 `1. Review gate` 补入 `issues.md`（若存在）中 `Open` issue 须先落入任务或标记 `Waived` 的检查门禁（I-002）
+- [ ] T014 [P] [US3] 更新 `.dsh/skills/speckit-implement/SKILL.md`：将执行规则中 `[P]` 任务的并行描述改为 MUST 使用子代理并行完成（I-002）
+- [ ] T015 [P] [US4] 更新 `.specify/extensions/worktree/commands/speckit.worktree.finish.md` 并同步 `.dsh/skills/speckit-worktree-finish/SKILL.md`（保留 front matter）：在 Deliver 模式的 `Preconditions` 中补入 `issues.md`（若存在）核对门禁，要求全部 `Open` issue 先解决或标记 `Waived`（I-002）
+- [ ] T016 [US5] 更新 `docs/development.md` 的核心 skill 本地补丁登记，同步 `.specify/integrations/dsh.manifest.json` 哈希，更新 `CHANGELOG.md` 与 `specs/031-phase-commit-rules/issues.md`（`I-002` 标为 `Resolved`），运行 `pnpm format && pnpm check` 验证门禁（I-002）
+
+**Checkpoint**: 门禁归属对应 skill，`AGENTS.md` 零复述，新规则全面闭环。
+
+---
+
 ## Dependencies & Execution Order
 
 - **Phase 1** → 无前置依赖，优先确立全局规则。
@@ -90,3 +106,4 @@ description: "Task list for 031-phase-commit-rules implementation"
 - **Phase 3** → 依赖 Phase 1；阶段内 `T004`、`T005` 操作不同文件，可并行执行。
 - **Phase 4** → 依赖 Phase 2 与 Phase 3 完成（`T007` 须在所有核心 skill 编辑完成后计算哈希；`T008` 为最终门禁验收）。
 - **Phase 5** → 依赖 Phase 1–4 冻结完成（`I-001`）；阶段内 `T009`、`T010` 操作不同文件可并行执行，`T011` 收尾验证。
+- **Phase 6** → 依赖 Phase 1–5 冻结完成（`I-002`）；阶段内 `T012`、`T013`、`T014`、`T015` 操作不同文件 MUST 使用子代理并行执行，`T016` 收尾同步与验证。
