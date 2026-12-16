@@ -16,7 +16,7 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 新建 `.dsh/skills/speckit-intake/SKILL.md`，写 front matter（name、description、metadata.author、metadata.source 标明本仓库维护）与步骤骨架
+- [X] T001 新建 `.dsh/skills/speckit-intake/SKILL.md`，写 front matter（name、description、metadata.author、metadata.source 标明本仓库维护）与步骤骨架
 
 ---
 
@@ -24,10 +24,10 @@
 
 **Purpose**: 触发与门禁。没有这一段，后续 skill 内容不会被调用
 
-- [ ] T002 在 `AGENTS.md` 的开发流程节新增「流程途中收到报告」小节：用户提出缺陷、新需求或需求更正时先执行 `speckit-intake`；只写触发与指向，不复制判定规则（FR-015）
-- [ ] T003 在 `AGENTS.md` 开发流程表第 4 步补「生成任务前核对待处理 issue，落进任务或记录豁免」（FR-018）
-- [ ] T004 在 `AGENTS.md` 开发流程表第 6 步补「执行前读取关联 issue 的最终状态，跳过已撤回或改判为无需实现的任务并在报告列出，不改写 `tasks.md`」（FR-024）
-- [ ] T005 在 `AGENTS.md` 开发流程表第 7 步补「收尾前核对 `issues.md`，待处理项先处理或记录豁免」（FR-014）
+- [X] T002 在 `AGENTS.md` 的开发流程节新增「流程途中收到报告」小节：用户提出缺陷、新需求或需求更正时先执行 `speckit-intake`；只写触发与指向，不复制判定规则（FR-015）
+- [X] T003 在 `AGENTS.md` 开发流程表第 4 步补「生成任务前核对待处理 issue，落进任务或记录豁免」（FR-018）
+- [X] T004 在 `AGENTS.md` 开发流程表第 6 步补「执行前读取关联 issue 的最终状态，跳过已撤回或改判为无需实现的任务并在报告列出，不改写 `tasks.md`」（FR-024）
+- [X] T005 在 `AGENTS.md` 开发流程表第 7 步补「收尾前核对 `issues.md`，待处理项先处理或记录豁免」（FR-014）
 
 **Checkpoint**: 触发与门禁就位
 
@@ -39,10 +39,10 @@
 
 **Independent Test**: 在 `implement` 阶段报告一处缺陷，`issues.md` 出现一条 issue，判定唯一，随后执行 `speckit-converge` 且任务引用编号
 
-- [ ] T006 [US1] 在 `.dsh/skills/speckit-intake/SKILL.md` 写记录步骤：`specs/<NNN>-<name>/issues.md` 首次出现时创建；表格列含编号、日期、来源阶段、现象、期望、判定、去向、落点、状态、备注、关联产物；编号 `I-001` 只增不减；一条报告含两类时拆成两条；同一现象与落点重复上报时合并并更新日期，保留编号；正文只引用仓库内相对路径与公网 URL（FR-001 至 FR-003、FR-012、FR-016、FR-021、FR-022）
-- [ ] T007 [US1] 在同一 skill 写判定步骤：四个判定取值与「待确认」；缺陷只在「实现不符合 spec」与「spec 不符合预期」之间取值，依据是行为与 spec 文字是否一致；判不出来时提问（FR-004 至 FR-006）
-- [ ] T008 [US1] 在同一 skill 写路由步骤：判定为实现不符合 spec 时执行 `speckit-converge`，把落点（FR、SC、US-AC 或任务编号）作为输入，追加任务描述引用 issue 编号；判定为范围外时记录归属与处理意向，排期由用户当次决定（FR-007、FR-010）
-- [ ] T009 [US1] 在同一 skill 写明写入边界：`issues.md` 只由本 skill 写入，其他命令只读；记录先于路由，路由失败或暂缓时状态停在待处理（FR-011、FR-017）
+- [X] T006 [US1] 在 `.dsh/skills/speckit-intake/SKILL.md` 写记录步骤：`specs/<NNN>-<name>/issues.md` 首次出现时创建；表格列含编号、日期、来源阶段、现象、期望、判定、去向、落点、状态、备注、关联产物；编号 `I-001` 只增不减；一条报告含两类时拆成两条；同一现象与落点重复上报时合并并更新日期，保留编号；正文只引用仓库内相对路径与公网 URL（FR-001 至 FR-003、FR-012、FR-016、FR-021、FR-022）
+- [X] T007 [US1] 在同一 skill 写判定步骤：四个判定取值与「待确认」；缺陷只在「实现不符合 spec」与「spec 不符合预期」之间取值，依据是行为与 spec 文字是否一致；判不出来时提问（FR-004 至 FR-006）
+- [X] T008 [US1] 在同一 skill 写路由步骤：判定为实现不符合 spec 时执行 `speckit-converge`，把落点（FR、SC、US-AC 或任务编号）作为输入，追加任务描述引用 issue 编号；判定为范围外时记录归属与处理意向，排期由用户当次决定（FR-007、FR-010）
+- [X] T009 [US1] 在同一 skill 写明写入边界：`issues.md` 只由本 skill 写入，其他命令只读；记录先于路由，路由失败或暂缓时状态停在待处理（FR-011、FR-017）
 
 **Checkpoint**: US1 可独立验收（quickstart 场景 1）
 
