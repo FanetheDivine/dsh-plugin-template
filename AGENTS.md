@@ -56,9 +56,15 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
 
 ## 关于 `issue` 的说明
 
-`issue` 指主流程执行过程中的缺陷、新需求或需求更正，来源包括用户、子代理汇报与 Agent 自行发现等。
+`issue` 指不在主流程预期中的缺陷、新需求或需求更正等，包括但不限于以下情形：
 
-`issue` 记录在 `issues.md`，仅通过 skill `speckit-intake` 维护。
+- 自测发现了缺陷
+- 用户或子代理提出缺陷
+- 用户希望调整需求或增加需求
+
+处理 `issue` 时 MUST 遵循 `speckit-intake` 的流程。
+
+`issue` 会被记录在 `issues.md`。
 
 ## 提交规则
 
