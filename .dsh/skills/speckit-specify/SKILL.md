@@ -2,8 +2,8 @@
 name: "speckit-specify"
 description: "Create or update the feature specification from a natural language feature description."
 metadata:
-  author: "dsh-plugin-template"
-  source: "local"
+  author: dsh-plugin-template
+  source: local
 ---
 
 ## User Input
@@ -34,9 +34,10 @@ Generate the specification draft. Formal requirement questions are owned by the 
    git branch --show-current
    ```
 
-   Take the part after the last `/`; it MUST match `^[0-9]{3}-`. The feature directory is
-   `specs/<that part>/`. When the branch does not match, stop and tell the user to run
-   `/speckit-worktree-create` first. Work in a feature worktree, never in the primary checkout.
+   The branch MUST have the form `<type>/<NNN>-<name>`; take the part after the last `/`; it MUST
+   match `^[0-9]{3,}-`. The feature directory `FEATURE_DIR` is `specs/<that part>/`. When the
+   branch does not match, stop and tell the user to run `/speckit-worktree-create` first. Work in
+   a feature worktree, never in the primary checkout.
 
 3. **Create the spec feature directory**:
 

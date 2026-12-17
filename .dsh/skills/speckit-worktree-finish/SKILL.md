@@ -29,12 +29,15 @@ You **MUST** consider the user input before proceeding (if not empty). Input con
   (`git rev-parse --abbrev-ref HEAD`) and `MAIN_WORKTREE` (first `worktree` line of
   `git worktree list --porcelain`). If `WORKTREE_PATH` equals `MAIN_WORKTREE`, stop: there is no
   feature worktree to finish.
+- Derive `FEATURE_DIR` from `BRANCH_NAME`: the branch MUST have the form `<type>/<NNN>-<name>`;
+  the part after the last `/` MUST match `^[0-9]{3,}-`, and `FEATURE_DIR` is `specs/<that part>/`.
+  When it does not match, stop and report the branch name.
 - **Deliver mode requires explicit user acceptance.** If the user has not accepted the
   implementation in this conversation, show what was built (tasks completed, test results) and
   ask for acceptance before going further. Run this command only with the user's go-ahead.
-- **Deliver mode requires clean issue status.** If `issues.md` exists in the active feature
-  directory, inspect it (read-only) before delivering: every `Open` issue MUST be resolved or
-  explicitly marked `Waived` via `/speckit-intake` before proceeding.
+- **Deliver mode requires clean issue status.** If `FEATURE_DIR/issues.md` exists, inspect it
+  (read-only) before delivering: every `Open` issue MUST be resolved or explicitly marked
+  `Waived` via `/speckit-intake` before proceeding.
 
 ## Deliver mode
 

@@ -29,8 +29,8 @@ Before running setup, read the active spec and its review state.
 
 ### 2. Setup
 
-Run `git branch --show-current` in the worktree. Take the part after the last `/`; it MUST
-match `^[0-9]{3}-`. The feature directory `FEATURE_DIR` is `specs/<that part>/`. When it does
+Run `git branch --show-current` in the worktree. The branch MUST have the form `<type>/<NNN>-<name>`; take the part after the last `/`; it MUST
+match `^[0-9]{3,}-`. The feature directory `FEATURE_DIR` is `specs/<that part>/`. When it does
 not match, stop and tell the user to run `/speckit-worktree-create` first.
 Set `FEATURE_SPEC` to `FEATURE_DIR/spec.md` and `IMPL_PLAN` to `FEATURE_DIR/plan.md`.
 

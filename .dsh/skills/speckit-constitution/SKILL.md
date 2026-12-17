@@ -43,9 +43,9 @@ Follow this execution flow:
 
 1. Read `.specify/templates/constitution-template.md` as the active template.
    - If `.specify/constitution.md` exists, load it as the source of current project-specific
-     values and amendments. Preserve information that is still applicable when applying the newly
-     resolved scaffold.
-   - If it does not exist, use the resolved template as the initial document.
+     values and amendments. Preserve information that is still applicable when applying the
+     template.
+   - If it does not exist, use the template as the initial document.
    - Do not write back to any versioned template layer.
    - Identify every placeholder token of the form `[ALL_CAPS_IDENTIFIER]`.
    **IMPORTANT**: The user might require less or more principles than the ones used in the template. If a number is specified, respect that - follow the general template. You will update the doc accordingly.

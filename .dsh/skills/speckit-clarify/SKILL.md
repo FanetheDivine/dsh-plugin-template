@@ -21,8 +21,8 @@ Goal: eliminate material ambiguity before planning, then obtain the user's decis
 
 ### 1. Resolve context
 
-1. Run `git branch --show-current` in the worktree. Take the part after the last `/`; it MUST
-   match `^[0-9]{3}-`. The feature directory `FEATURE_DIR` is `specs/<that part>/`. When it does
+1. Run `git branch --show-current` in the worktree. The branch MUST have the form `<type>/<NNN>-<name>`; take the part after the last `/`; it MUST
+   match `^[0-9]{3,}-`. The feature directory `FEATURE_DIR` is `specs/<that part>/`. When it does
    not match, stop and tell the user to run `/speckit-worktree-create` first.
 2. Stop when `FEATURE_DIR/spec.md` is missing and instruct the user to run `/speckit-specify`.
 3. Load the active spec, checklist, and `.specify/constitution.md` when present.

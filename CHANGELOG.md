@@ -8,7 +8,7 @@
 - `.dsh/skills/speckit-*` 删除 extension hook 检查段，改由当前分支定位 `specs/<NNN>-<name>/` 并直接读取模板与宪章；`speckit-specify` 要求在特性 worktree 中执行
 - `AGENTS.md` 主流程以 `speckit-worktree-create` 为步骤 1，原步骤顺延为 2–8
 - 明确规划文档与实施阶段的提交分离规则：规划与跟踪文档在 spec 审查通过、plan/tasks 就绪与中途 intake 更新三处门禁节点形成独立 commit；实施阶段每阶段对应一个 commit（含本阶段 `tasks.md` 的 `[X]` 勾选）
-- `speckit-plan`、`speckit-tasks`、`speckit-implement` 与 `speckit-intake` 协同中途变更：已提交阶段冻结，未执行旧阶段可更新且任务 ID 单调递增，明确废弃或回退任务的四级处置规则并在 `docs/development.md` 登记核心 skill 本地补丁
+- `speckit-plan`、`speckit-tasks`、`speckit-implement` 与 `speckit-intake` 协同中途变更：已提交阶段冻结，未执行旧阶段可更新且任务 ID 单调递增，明确废弃或回退任务的四级处置规则
 - 重写 `speckit-intake` 为英文并统一 `issues.md` 英文分类与状态枚举（`Open`/`Routed`/`Resolved`/`Waived`/`Withdrawn`）；精简 `AGENTS.md` 开发流程并把 `Open` issue 门禁、任务废弃回退与 `[P]` 子代理并行规则下沉到对应 skill，明确 `speckit-analyze` 触发阈值
 - 宪章升到 v2.2.0：新增原则 VI（前端 UI 风格），要求涉及前端 UI 的变更符合 DSH 原生视觉与交互风格，优先在原有组件上微调并引用 DSH 自带前端组件与 CSS，偏离时在 Complexity Tracking 记录；`docs/development.md` 的「前端构建」增加原则 VI 链接
 - 新增 `/speckit-intake`：把流程途中提出的缺陷与新需求记为 `issues.md` 中的 issue，缺陷按「实现不符合 spec」与「spec 不符合预期」分流，并支持改判、撤回与豁免

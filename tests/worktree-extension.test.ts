@@ -112,7 +112,7 @@ function json(res: RunResult): Record<string, string | boolean> {
   return JSON.parse(res.stdout.trim().split('\n').pop() ?? '{}');
 }
 
-describe('worktree 扩展脚本', { timeout: 30_000 }, () => {
+describe('worktree 脚本', { timeout: 30_000 }, () => {
   let base: string;
   let repo: string;
 

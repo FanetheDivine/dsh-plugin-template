@@ -32,8 +32,8 @@ Identify inconsistencies, duplications, ambiguities, and underspecified items ac
 
 Locate the feature directory:
 
-Run `git branch --show-current` in the worktree. Take the part after the last `/`; it MUST
-match `^[0-9]{3}-`. The feature directory `FEATURE_DIR` is `specs/<that part>/`. When it does
+Run `git branch --show-current` in the worktree. The branch MUST have the form `<type>/<NNN>-<name>`; take the part after the last `/`; it MUST
+match `^[0-9]{3,}-`. The feature directory `FEATURE_DIR` is `specs/<that part>/`. When it does
 not match, stop and tell the user to run `/speckit-worktree-create` first.
 - Stop when `FEATURE_DIR/spec.md` or `FEATURE_DIR/tasks.md` is missing and point to the previous stage.
 

@@ -101,7 +101,7 @@
 | `tests/metadata.test.ts` | 插件元数据的结构、键集、禁用字符与清单声明 |
 | `tests/dependency-versions.test.ts` | `dsh-*` 依赖版本一致，并以同版本列入 `minimumReleaseAgeExclude` |
 | `tests/dist-freshness.test.ts` | 产物新鲜度判定的三种状态 |
-| `tests/worktree-extension.test.ts` | worktree 扩展的创建、复用与清理 |
+| `tests/worktree-extension.test.ts` | worktree 脚本的创建、复用与清理 |
 | `tests/sync-main.test.ts` | 主工作区 `main` 快进到 `origin/main`；`--prepare` 整理其他分支、未提交变更、未推送提交与 detached HEAD |
 | `tests/tool-schema.test.ts` | 全部已注册工具的声明为无损 JSON；手写声明与 zod 投影一致 |
 | `tests/helpers.ts` | 模拟宿主与客户端 `ctx`，记录注册、事件监听与日志 |
