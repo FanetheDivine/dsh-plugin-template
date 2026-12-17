@@ -4,6 +4,7 @@
 
 ### Changed
 
+- `AGENTS.md` 主流程新增「关于 `speckit-intake` 的说明」，intake 触发覆盖用户、子代理汇报与自行发现并说明 `issues.md`；`speckit-analyze` 触发条件删除 issue 次数与 `issues.md` 总数阈值，只保留用户要求与变更范围广两条
 - 精简 `.specify/`：只保留宪章、5 个产物模板、6 个 worktree 脚本与 `worktree-config.yml`，布局改为 `constitution.md`、`worktree-config.yml`、`templates/`、`scripts/`；删除 hook 配置、上游 bash 脚本、integration 清单、workflow 与 `init-options.json`
 - `.dsh/skills/speckit-*` 删除 extension hook 检查段，改由当前分支定位 `specs/<NNN>-<name>/` 并直接读取模板与宪章；`speckit-specify` 要求在特性 worktree 中执行
 - `AGENTS.md` 主流程以 `speckit-worktree-create` 为步骤 1，原步骤顺延为 2–8

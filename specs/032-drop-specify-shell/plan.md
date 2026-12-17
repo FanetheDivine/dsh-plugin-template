@@ -23,6 +23,7 @@
 - [P-005] Q: `docs/development.md` 的「核心 skill 本地补丁」清单如何处理？ -> A: 删除。skill 不再从上游刷新，行为只由 `SKILL.md` 自身描述。该节改为「维护 Spec Kit 流程」，只保留维护规则与各 skill 的职责链接。
 - [P-006] Q: `speckit-implement` 删除 `after_implement` 钩子后如何指向收尾？ -> A: Completion Report 提示用户验收后执行 `/speckit-worktree-finish`。
 - [P-007] Q: Phase 3 的 9 个 skill 如何执行？ -> A: 分给子代理并行修改，统一使用 P-001 与 P-003 的文本；主代理审查合并后的 diff。
+- [P-008] Q: 中途 intake 的两条报告如何落地？ -> A: 追加 Phase 6：更新 `AGENTS.md`（intake 行、说明节、analyze 两条条件）、`speckit-intake` 描述、`docs/development.md` 流程表与 CHANGELOG，完成后把 I-001、I-002 标为 Resolved。
 
 ## Review Record
 

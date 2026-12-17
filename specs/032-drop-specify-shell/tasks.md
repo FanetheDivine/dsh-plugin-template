@@ -53,6 +53,19 @@
 - [x] T019 按 `quickstart.md` 第 1–4 步搜索与核对，修正遗漏
 - [x] T020 运行 `pnpm format && pnpm full-check`，退出码为 0
 
+## Phase 6: Intake I-001 与 I-002
+
+**Goal**: 任意来源的问题先走 `speckit-intake`；`speckit-analyze` 只保留两条触发条件。
+
+**Independent Test**: 阅读 `AGENTS.md` 主流程、说明节与 `speckit-intake` skill。
+
+- [x] T021 [US4] 更新 `AGENTS.md`：intake 行覆盖任意来源；主流程表下新增 `## 关于 speckit-intake 的说明`，写明 `specs/<NNN>-<name>/issues.md` 与维护方；`speckit-analyze` 说明节删除后两条阈值
+- [x] T022 [P] [US4] 更新 `.dsh/skills/speckit-intake/SKILL.md`：description 与 Workflow 覆盖用户、子代理汇报与自行发现
+- [x] T023 [P] [US4] 更新 `docs/development.md` 流程表 intake 行覆盖任意来源
+- [x] T024 [P] [US4] 更新 `CHANGELOG.md` 增加本次条目
+- [x] T025 运行 `pnpm format && pnpm check`，并把 `issues.md` 中 I-001、I-002 标为 `Resolved`
+
+
 ## Dependencies
 
 - Phase 1 先行：后续 skill 与文档引用的新路径由它产生。

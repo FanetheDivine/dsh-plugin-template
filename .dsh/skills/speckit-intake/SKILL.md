@@ -1,6 +1,6 @@
 ---
 name: speckit-intake
-description: Record mid-flow defects, requirement changes, and new requests as tracked issues in issues.md, classify them, and route to speckit-converge or speckit-specify. Use when receiving user reports mid-flow, reclassifying, withdrawing, waiving, or auditing issues before finish.
+description: Record mid-flow defects, requirement changes, and new requests from the user, subagent reports, or self-discovery as tracked issues in issues.md, classify them, and route to speckit-converge or speckit-specify. Use when receiving reports mid-flow, reclassifying, withdrawing, waiving, or auditing issues before finish.
 metadata:
   author: dsh-plugin-template
   source: local
@@ -76,7 +76,7 @@ Use one of these exact `Status` values:
 
 ## Workflow
 
-1. **Split**: Separate defects and new requirements. When a message contains both, create two issues with distinct IDs.
+1. **Split**: Separate defects and new requirements. When a message contains both, create two issues with distinct IDs. Accept reports from any source: the user, subagent reports, and defects the Agent discovers itself.
 2. **Record**: Append or merge rows in `FEATURE_DIR/issues.md` with initial status `Open`.
 3. **Target**: Fill `Target` with affected `FR-###`, `SC-###`, `US/AC`, or task IDs. When a report invalidates unexecuted original tasks in `tasks.md`, `Target` MUST include those task IDs. If no target can be identified, re-evaluate the classification.
 4. **Classify & Route**: Set `Classification` and `Route`, invoke the target command with the issue `ID` and `Target`, and update `Status` to `Routed`. Update `Status` to `Resolved` once the remediation task completes or the spec revision passes review.

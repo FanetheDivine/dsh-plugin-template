@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-17
 
-**Status**: Draft
+**Status**: Approved
 
 **Input**: User description: "移除 `.specify/` 中的上游外壳：hook 机制、上游 bash 脚本、integration 账本、双份渲染源与 workflow；保留宪章、5 个产物模板、6 个 worktree 脚本与配置；精简 `.dsh/skills/` 中的工作流 skill；`AGENTS.md` 主流程显式列出 `speckit-worktree-create`；同步文档与测试。决策变更：保留 `.specify/` 目录，保留的文件放在其中，删除该删的文件，并把各文件的层级打薄。"
 
@@ -35,11 +35,12 @@ Record each undecided question with a stable id and its dependencies.
 - [假设] Q: 编号方式、`feature.json` 与 `speckit-specify` 的入口约束是否按默认？ -> A: 按默认：三位顺序号；移除 `feature.json`；不在特性 worktree 时停止并指引执行 `speckit-worktree-create`。
 - [I-001] Q: 流程途中，子代理汇报与 Agent 自行发现的缺陷是否也先走 `speckit-intake`？ -> A: 是。任意来源的缺陷、新需求与需求更正都先进入 `speckit-intake`，`AGENTS.md` 主流程的触发描述 MUST 覆盖这些来源。
 - [I-002] Q: `AGENTS.md` 的 `speckit-analyze` 触发条件如何调整？ -> A: 只保留「用户要求进行此流程」与「本次变更涉及范围广，或改动较多」两条；删除「用户提出 issue 达到 3 次」与「`issues.md` 中 issue 总数大于 10」。
+- [I-001 补充] Q: 如何避免下方提及 issue 与 `issues.md` 时困惑？ -> A: 在 `AGENTS.md` 主流程表下方新增 `## 关于 speckit-intake 的说明`，写明触发来源、issue 记录在 `specs/<NNN>-<name>/issues.md` 及由 `speckit-intake` 维护。
 
 ## Review Record
 
 - 2026-12-17 | Decision: Approved | Scope: current full document | Open items: none | Risks: 基于旧布局的 worktree 合并 main 后改用新路径；编号方式固定为三位顺序号
-- 2026-12-17 | Decision: Draft | Scope: current full document（含 I-001、I-002） | Open items: none | Risks: 待用户审查新增的 intake 触发范围与 analyze 两条触发条件
+- 2026-12-17 | Decision: Approved | Scope: current full document（含 I-001、I-002 与 intake 说明节） | Open items: none | Risks: 无新增风险；`speckit-analyze` 仅由用户要求与变更规模触发
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -100,6 +101,7 @@ Agent 在流程途中收到用户报告、子代理汇报或自行发现的缺�
 
 1. **Given** 子代理汇报或 Agent 自行发现一处缺陷，**When** 流程处于任意阶段，**Then** 先执行 `speckit-intake` 记录为 issue 再分流。
 2. **Given** `AGENTS.md` 的 `speckit-analyze` 说明节，**When** 读取触发条件，**Then** 只有用户要求与变更范围广两条，没有 issue 次数或 `issues.md` 总数的阈值。
+3. **Given** `AGENTS.md` 主流程表下方，**When** 读取 `## 关于 speckit-intake 的说明`，**Then** 能确认 issue 记录在 `specs/<NNN>-<name>/issues.md` 且由 `speckit-intake` 维护。
 
 ### Edge Cases
 
@@ -133,7 +135,7 @@ Agent 在流程途中收到用户报告、子代理汇报或自行发现的缺�
 - **FR-018**: `CHANGELOG.md` MUST 增加本次变更条目，并把 `Unreleased` 中的旧 `.specify/` 路径改写为新路径；`changelogs/` 归档保持原样。
 - **FR-019**: 工作流 skill MUST 保留 `speckit-*` 命名，文档继续称「Spec Kit 流程」。
 - **FR-020**: 宪章版本号 MUST 保持 2.2.0。
-- **FR-021**: `AGENTS.md` 主流程的 `speckit-intake` 触发条件 MUST 覆盖任意来源的缺陷、新需求与需求更正，包括子代理汇报与 Agent 自行发现；`speckit-intake` skill 的描述同步覆盖这些来源。
+- **FR-021**: `AGENTS.md` 主流程的 `speckit-intake` 触发条件 MUST 覆盖任意来源的缺陷、新需求与需求更正，包括子代理汇报与 Agent 自行发现；主流程表下方 MUST 新增 `## 关于 speckit-intake 的说明` 节，写明 issue 记录在 `specs/<NNN>-<name>/issues.md` 且由 `speckit-intake` 维护；`speckit-intake` skill 的描述同步覆盖这些来源。
 - **FR-022**: `AGENTS.md` 的 `speckit-analyze` 说明节 MUST 只保留「用户要求进行此流程」与「本次变更涉及范围广，或改动较多」两条触发条件，删除 issue 次数与 `issues.md` 总数阈值。
 
 ### Key Entities
@@ -153,7 +155,7 @@ Agent 在流程途中收到用户报告、子代理汇报或自行发现的缺�
 - **SC-004**: `pnpm format && pnpm full-check` 退出码为 0，worktree 与 sync-main 测试全部通过。
 - **SC-005**: `git diff main -- src/` 输出为空。
 - **SC-006**: `demo_echo` 示例与 README 保持可用；全部新增与修改的路径符合宪章原则 V；技术文档符合原则 III 的单一归属。
-- **SC-007**: `AGENTS.md` 主流程的 `speckit-intake` 行写明任意来源（含子代理汇报与自行发现）；`speckit-analyze` 说明节只有两条触发条件，搜索「达到 3 次」与「大于 10」结果为 0 处。
+- **SC-007**: `AGENTS.md` 主流程的 `speckit-intake` 行写明任意来源（含子代理汇报与自行发现）；主流程表下方有 `## 关于 speckit-intake 的说明` 节并提及 `issues.md`；`speckit-analyze` 说明节只有两条触发条件，搜索「达到 3 次」与「大于 10」结果为 0 处。
 
 ## Assumptions
 
