@@ -49,21 +49,16 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
 | 3 | `speckit-clarify` | 必做 |
 | 4 | `speckit-plan` | 必做 |
 | 5 | `speckit-tasks` | 必做 |
-| 6 | `speckit-analyze` | 按需 |
+| 6 | `speckit-analyze` | 按需；变更涉及范围广或改动较多时改为必做 |
 | 7 | `speckit-implement` | 必做 |
 | 8 | `speckit-worktree-finish` | 用户验收或放弃后执行 |
-| — | `speckit-intake` | 流程任意阶段收到缺陷、新需求或需求更正时，来源含用户、子代理汇报与自行发现 |
+| — | `speckit-intake` | 处理 `issue` 时 |
 
-## 关于 `speckit-intake` 的说明
+## 关于 `issue` 的说明
 
-流程任意阶段收到缺陷、新需求或需求更正时执行，来源包括用户、子代理汇报与 Agent 自行发现。issue 记录在 `specs/<NNN>-<name>/issues.md`，由 `speckit-intake` 维护，其他 skill 只读；判定与去向见该 skill。
+`issue` 指主流程执行过程中的缺陷、新需求或需求更正，来源包括用户、子代理汇报与 Agent 自行发现等。
 
-## 关于 `speckit-analyze` 的说明
-
-这是一个可选流程，但在以下情况应当执行：
-
-- 用户要求进行此流程
-- 本次变更涉及范围广，或改动较多
+`issue` 记录在 `issues.md`，仅通过 skill `speckit-intake` 维护。
 
 ## 提交规则
 
