@@ -27,7 +27,7 @@
    - 更新项目名、包名、README 与 `cordis.patch.yml`。
    - 宪章版本号按语义化规则递增，并记录修订理由。
 2. 发布设置之前，向用户确认是否把依赖对齐到 npm 上最新的 `@deepseek-ai/dsh`：
-   - 用户确认：按[宪章](../.specify/memory/constitution.md)原则 I 升级全部 `@deepseek-ai/*` 依赖并同步 `minimumReleaseAgeExclude`，按原则 II 提醒实机测试。
+   - 用户确认：按[宪章](../.specify/constitution.md)原则 I 升级全部 `@deepseek-ai/*` 依赖并同步 `minimumReleaseAgeExclude`，按原则 II 提醒实机测试。
    - 用户拒绝：依赖版本保持不变。
 3. 发布设置：
    1. 清空 `package.json` 的 `version`，由具体插件填入自己的首个版本号。

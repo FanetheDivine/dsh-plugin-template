@@ -1,10 +1,9 @@
 ---
 name: "speckit-plan"
 description: "Execute implementation planning, exploration-first batch interviews, and full-plan review before task generation."
-compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
-  author: "github-spec-kit"
-  source: "templates/commands/plan.md"
+  author: dsh-plugin-template
+  source: local
 ---
 
 ## User Input
@@ -15,14 +14,6 @@ $ARGUMENTS
 
 You **MUST** consider the user input before proceeding (if not empty).
 
-## Pre-Execution Checks
-
-Check `.specify/extensions.yml` for enabled `hooks.before_plan` entries.
-
-- A YAML parser error must be reported and cannot be treated as an empty hook list.
-- Hooks without `enabled` are enabled by default; filter only explicit `false`.
-- Do not evaluate `condition` here; non-empty conditions are left to the HookExecutor.
-- Optional hooks are reported. Mandatory hooks must actually be invoked and awaited.
 
 ## Outline
 
@@ -34,17 +25,21 @@ Before running setup, read the active spec and its review state.
 - Every item in `Open Decisions` MUST be answered or covered by an explicit user waiver.
 - The latest `Review Record` MUST apply to the current complete spec.
 - Partial approval, a missing decision, or substantive changes after review keep the spec at `Draft`.
-- When this gate fails, stop and return to `/speckit-clarify` without running `setup-plan.sh`.
+- When this gate fails, stop and return to `/speckit-clarify`.
 
 ### 2. Setup
 
-Run `.specify/scripts/bash/setup-plan.sh --json` from the repository root and parse `FEATURE_SPEC`, `IMPL_PLAN`, `FEATURE_DIR`, and `BRANCH`.
+Run `git branch --show-current` in the worktree. The branch MUST have the form `<type>/<NNN>-<name>`; take the part after the last `/`; it MUST
+match `^[0-9]{3,}-`. The feature directory `FEATURE_DIR` is `specs/<that part>/`. When it does
+not match, stop and tell the user to run `/speckit-worktree-create` first.
+Set `FEATURE_SPEC` to `FEATURE_DIR/spec.md` and `IMPL_PLAN` to `FEATURE_DIR/plan.md`.
 
-For single quotes in arguments, use valid shell escaping or double quotes.
+When `IMPL_PLAN` is missing, create it by copying `.specify/templates/plan-template.md`.
+When `FEATURE_SPEC` is missing, stop and instruct the user to run `/speckit-specify`.
 
 ### 3. Load context
 
-Read `FEATURE_SPEC`, `.specify/memory/constitution.md`, and `IMPL_PLAN`. The plan template includes `Open Decisions`, `Clarifications`, and `Review Record` sections that must be populated.
+Read `FEATURE_SPEC`, `.specify/constitution.md`, and `IMPL_PLAN`. The plan template includes `Open Decisions`, `Clarifications`, and `Review Record` sections that must be populated.
 
 - If `IMPL_PLAN` already exists, update it in place: keep still-valid technical decisions, unaffected sections, and prior `Review Record` entries; revise only the affected design details, set the document status back to `Draft`, and complete full-plan review again.
 
@@ -151,9 +146,6 @@ Prerequisite: research is complete enough to distinguish repository facts from u
 4. Reference contracts and data model details instead of duplicating them.
 5. Keep implementation code and complete task lists out of this phase.
 
-## Mandatory Post-Execution Hooks
-
-Complete enabled `hooks.after_plan` entries after the user approves or explicitly waives the current complete plan. Mandatory hooks must be invoked and awaited before reporting.
 
 ## Completion Report
 
@@ -181,5 +173,4 @@ Report:
 - [ ] Every implementation decision is answered or explicitly waived.
 - [ ] The user approved or explicitly waived review of the current complete plan.
 - [ ] Constitution Check passes after all updates.
-- [ ] Extension hooks are dispatched or skipped.
 - [ ] Completion report points to `speckit-tasks` only after approval or waiver.

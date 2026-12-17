@@ -11,7 +11,7 @@
 pnpm 的 minimum release age 策略会拒绝发布时间过短的包。
 
 - `@deepseek-ai/dsh-*` 依赖未列入 `minimumReleaseAgeExclude` 时，`pnpm install` 失败。
-- 列入规则见[宪章](../.specify/memory/constitution.md)原则 I。
+- 列入规则见[宪章](../.specify/constitution.md)原则 I。
 
 ## 共享宿主实例
 

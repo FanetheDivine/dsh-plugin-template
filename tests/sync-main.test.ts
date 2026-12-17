@@ -1,5 +1,5 @@
 // sync-main.sh 测试：在临时 git 仓库（含 bare origin）里运行
-// .specify/extensions/worktree/scripts/bash/sync-main.sh，
+// .specify/scripts/sync-main.sh，
 // 断言主工作区快进到 origin/main，以及不满足约束时保持原样。
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,15 +10,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 /** 仓库根目录（tests/ 的上一级）。 */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SCRIPT = path.join(
-  ROOT,
-  '.specify',
-  'extensions',
-  'worktree',
-  'scripts',
-  'bash',
-  'sync-main.sh',
-);
+const SCRIPT = path.join(ROOT, '.specify', 'scripts', 'sync-main.sh');
 
 const GIT_ENV = {
   ...process.env,

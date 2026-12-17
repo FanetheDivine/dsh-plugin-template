@@ -10,7 +10,7 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
 - [README.md](./README.md)：插件简介与功能。
 - [how-it-works.md](./docs/how-it-works.md)：插件的构造方式与运行流程。
 - [known-risks.md](./docs/known-risks.md)：已知风险与宿主限制。
-- [development.md](./docs/development.md)：本地开发、命令、测试、Spec Kit 命令一览、worktree 扩展维护与文件地图。
+- [development.md](./docs/development.md)：本地开发、命令、测试、Spec Kit 命令一览、worktree 脚本维护与文件地图。
 - [i18n.md](./docs/i18n.md)：插件元数据与前端字典的国际化规范。
 - [template-conversion.md](./docs/template-conversion.md)：变更类别、模板变更要求与模板转化步骤。
 
@@ -38,29 +38,27 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
 
 # 开发流程
 
-收到需求、缺陷或其他变更要求时，立刻加载 `speckit-specify` 并按下列步骤推进。
+收到需求、缺陷或其他变更要求时，立刻加载 `speckit-worktree-create` 并按下列步骤推进。
 
 ## 主流程
 
 | 步骤 | skill | 触发条件 |
 | --- | --- | --- |
-| 1 | `speckit-specify` | 必做 |
-| 2 | `speckit-clarify` | 必做 |
-| 3 | `speckit-plan` | 必做 |
-| 4 | `speckit-tasks` | 必做 |
-| 5 | `speckit-analyze` | 按需 |
-| 6 | `speckit-implement` | 必做 |
-| 7 | `speckit-worktree-finish` | 用户验收或放弃后执行 |
-| — | `speckit-intake` | 流程任意阶段收到缺陷、新需求或需求更正时 |
+| 1 | `speckit-worktree-create` | 必做 |
+| 2 | `speckit-specify` | 必做 |
+| 3 | `speckit-clarify` | 必做 |
+| 4 | `speckit-plan` | 必做 |
+| 5 | `speckit-tasks` | 必做 |
+| 6 | `speckit-analyze` | 按需；变更涉及范围广或改动较多时改为必做 |
+| 7 | `speckit-implement` | 必做 |
+| 8 | `speckit-worktree-finish` | 用户验收或放弃后执行 |
+| — | `speckit-intake` | 处理 `issue` 时 |
 
-## 关于 `speckit-analyze` 的说明
+## 关于 `issue` 的说明
 
-这是一个可选流程，但在以下情况应当执行：
+`issue` 指主流程执行过程中的缺陷、新需求或需求更正，来源包括用户、子代理汇报与 Agent 自行发现等。
 
-- 用户要求进行此流程
-- 本次变更涉及范围广，或改动较多
-- 本次变更中，用户提出 issue 达到 3 次
-- 本次变更中，`issues.md` 中 issue 总数大于 10
+`issue` 记录在 `issues.md`，仅通过 skill `speckit-intake` 维护。
 
 ## 提交规则
 

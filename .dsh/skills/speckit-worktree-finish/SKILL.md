@@ -1,10 +1,9 @@
 ---
 name: speckit-worktree-finish
 description: Push the feature branch, open a PR, wait for CI, reviews and the merge without deadlines, then clean up
-compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: dsh-plugin-template
-  source: worktree:commands/speckit.worktree.finish.md
+  source: local
 ---
 
 # Finish Feature Worktree
@@ -30,26 +29,28 @@ You **MUST** consider the user input before proceeding (if not empty). Input con
   (`git rev-parse --abbrev-ref HEAD`) and `MAIN_WORKTREE` (first `worktree` line of
   `git worktree list --porcelain`). If `WORKTREE_PATH` equals `MAIN_WORKTREE`, stop: there is no
   feature worktree to finish.
+- Derive `FEATURE_DIR` from `BRANCH_NAME`: the branch MUST have the form `<type>/<NNN>-<name>`;
+  the part after the last `/` MUST match `^[0-9]{3,}-`, and `FEATURE_DIR` is `specs/<that part>/`.
+  When it does not match, stop and report the branch name.
 - **Deliver mode requires explicit user acceptance.** If the user has not accepted the
   implementation in this conversation, show what was built (tasks completed, test results) and
-  ask for acceptance before going further. When invoked as the optional `after_implement` hook,
-  only offer this command — do not run it without the user's go-ahead.
-- **Deliver mode requires clean issue status.** If `issues.md` exists in the active feature
-  directory, inspect it (read-only) before delivering: every `Open` issue MUST be resolved or
-  explicitly marked `Waived` via `/speckit-intake` before proceeding.
+  ask for acceptance before going further. Run this command only with the user's go-ahead.
+- **Deliver mode requires clean issue status.** If `FEATURE_DIR/issues.md` exists, inspect it
+  (read-only) before delivering: every `Open` issue MUST be resolved or explicitly marked
+  `Waived` via `/speckit-intake` before proceeding.
 
 ## Deliver mode
 
 Run inside `WORKTREE_PATH`:
 
 1. Quality gates: `pnpm format && pnpm check` (typecheck → lint → test → build). Fix failures before continuing.
-2. CHANGELOG: per principle III of `.specify/memory/constitution.md`, branches other than `main`
+2. CHANGELOG: per principle III of `.specify/constitution.md`, branches other than `main`
    add their `CHANGELOG.md` entry when pushing. Add an entry under `## Unreleased` describing the
    feature, if not already present.
 3. Sync the base branch:
 
    ```bash
-   .specify/extensions/worktree/scripts/bash/sync-baseline.sh --json
+   .specify/scripts/sync-baseline.sh --json
    ```
 
    The script fetches `origin`, merges `origin/main` into the current branch and runs `pnpm install`.
@@ -69,7 +70,7 @@ Run inside `WORKTREE_PATH`:
 5. Verify the spec number is unique:
 
    ```bash
-   .specify/extensions/worktree/scripts/bash/check-spec-number.sh --json
+   .specify/scripts/check-spec-number.sh --json
    ```
 
    - Exit 0: the number is unique; continue.
@@ -160,7 +161,7 @@ Both modes run these steps in this order.
 2. Sync `main`:
 
    ```bash
-   .specify/extensions/worktree/scripts/bash/sync-main.sh --json --prepare
+   .specify/scripts/sync-main.sh --json --prepare
    ```
 
    The script stashes uncommitted changes, switches another branch back to `main`, saves `main`
@@ -175,8 +176,8 @@ Both modes run these steps in this order.
 3. Remove the worktree and branches:
 
    ```bash
-   .specify/extensions/worktree/scripts/bash/finish-worktree.sh --json --merged --path "<WORKTREE_PATH>"   # deliver, after the PR merged
-   .specify/extensions/worktree/scripts/bash/finish-worktree.sh --json --abandon --path "<WORKTREE_PATH>"  # abandon
+   .specify/scripts/finish-worktree.sh --json --merged --path "<WORKTREE_PATH>"   # deliver, after the PR merged
+   .specify/scripts/finish-worktree.sh --json --abandon --path "<WORKTREE_PATH>"  # abandon
    ```
 
 4. If the script refuses (missing `--merged`, uncommitted changes, unpushed commits), report the
