@@ -37,9 +37,9 @@ description: "Task list for 033-gui-port-fallback implementation"
 
 **Independent Test**: 审读 `.dsh/skills/real-device-test/SKILL.md`，确认端口说明与导出的实际端口一致。
 
-- [ ] T004 更新 `.dsh/skills/real-device-test/SKILL.md`：环境变量表 `RDT_GUI_PORT` 说明改为期望端口与占用回退，实际端口以导出值为准；阶段 3 说明占用时使用系统分配端口；阶段 2 迭代与阶段 5 清理按导出的 `RDT_GUI_PORT` 定位 GUI 进程号
-- [ ] T005 在 `CHANGELOG.md` 补充本次变更条目
-- [ ] T006 运行 `pnpm format && pnpm check`，确认门禁通过
+- [X] T004 更新 `.dsh/skills/real-device-test/SKILL.md`：环境变量表 `RDT_GUI_PORT` 说明改为期望端口与占用回退，实际端口以导出值为准；阶段 3 说明占用时使用系统分配端口；阶段 2 迭代与阶段 5 清理按导出的 `RDT_GUI_PORT` 定位 GUI 进程号
+- [X] T005 在 `CHANGELOG.md` 补充本次变更条目
+- [X] T006 运行 `pnpm format && pnpm check`，确认门禁通过
 
 **Checkpoint**: 文档与脚本一致，门禁通过；本阶段形成 1 个实施 commit。
 
