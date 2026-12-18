@@ -89,7 +89,7 @@ pnpm build        # 或 pnpm dev，持续监听 src
 
 验证一次热更新：
 
-1. 记录 GUI 进程号：`netstat -ano | grep ":<端口> " | grep LISTENING`。
+1. 记录 GUI 进程号：`netstat -ano | grep ":$RDT_GUI_PORT " | grep LISTENING`。
 2. 修改 `src/demo-tool.ts` 的工具说明文本。
 3. 运行 `pnpm build`，等宿主替换完成。
 4. 在 GUI 里发送 `ECHO_CASE:hot`，展开工具卡片。
@@ -104,6 +104,8 @@ pnpm build        # 或 pnpm dev，持续监听 src
    ```sh
    eval $(bash .dsh/skills/real-device-test/scripts/gui-up.sh <profile名>)
    ```
+
+   期望端口被占用时，宿主改由系统分配空闲端口，占用进程保持运行；实际端口以导出的 `$RDT_GUI_PORT` 为准。
 
 2. 在仓库内运行浏览器驱动，它用无头 Chrome 打开 `$RDT_GUI_URL`：
 
@@ -141,7 +143,7 @@ pnpm build        # 或 pnpm dev，持续监听 src
 ## 阶段 5：报告与清理
 
 1. 按 [cases.md](references/cases.md) 末尾的结构写报告，保存截图与结果文件。
-2. 结束 GUI 进程：用 `netstat -ano` 找到 GUI 端口的 PID，再 `taskkill //F //T //PID <pid>`。
+2. 结束 GUI 进程：用 `netstat -ano` 找到 `$RDT_GUI_PORT` 的 PID，再 `taskkill //F //T //PID <pid>`。
 3. 浏览器驱动会自行关闭浏览器，无需清理页面。
 4. 删除 profile：`rm -rf <profile目录>`。下一轮重新搭建。
 
@@ -156,7 +158,7 @@ pnpm build        # 或 pnpm dev，持续监听 src
 | `RDT_PROFILE` | profile 目录名 | profile 名 |
 | `RDT_DSH_PKG` | 全局宿主 | 宿主 `package.json` 路径 |
 | `RDT_DSH_VERSION` | `dsh-agent` 的版本 | 指定宿主版本 |
-| `RDT_GUI_PORT` | `3210` | GUI 端口 |
+| `RDT_GUI_PORT` | `3210` | 期望 GUI 端口；被占用时由系统分配，`gui-up.sh` 导出实际端口 |
 | `RDT_GUI_WAIT` | `90` | 等待 GUI 启动的秒数 |
 | `RDT_GUI_URL` | 无，`browser-test.mjs` 必填 | `gui-up.sh` 导出的带 token 地址 |
 | `RDT_SHOTS` | `<profile目录>/shots` | 截图目录 |
