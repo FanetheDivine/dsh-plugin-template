@@ -1,27 +1,24 @@
 ---
 name: "speckit-clarify"
-description: "Identify underspecified areas in the current feature spec by asking up to 5 highly targeted clarification questions and encoding answers back into the spec."
+description: "Shared questioning rules referenced by speckit-specify and speckit-plan to resolve ambiguities with the user."
 ---
 
-# Clarify Specification
+# Clarification Rules
 
-Detect and resolve material ambiguities in `specs/<NNN>-<name>/spec.md`, updating the spec in place.
+Shared questioning protocol referenced by `/speckit-specify` (requirement, scope, and UX boundaries) and `/speckit-plan` (architecture, interface, dependency, and technical tradeoffs).
 
-## Steps
+## Rules
 
-1. Derive `FEATURE_DIR=specs/<NNN>-<name>/` and `FEATURE_SPEC=FEATURE_DIR/spec.md` from the current branch `<type>/<NNN>-<name>`.
+1. **Explore first**: before asking, inspect the codebase, project docs, `research.md`, and cached `references/`; adopt locally confirmed facts directly without asking.
 
-2. Read `FEATURE_SPEC` and `.specify/constitution.md`. Scan for high-impact ambiguities across functional scope, data model, interaction/UX, edge cases, non-functional constraints, external integrations, terminology, and acceptance criteria.
+2. **Ask freely, without dependency chains**:
+   - Ask whenever a material decision cannot be confirmed locally—no limit on total questions or questions per turn.
+   - Ask independent questions together in one batch, numbered (`Q1`, `Q2`, ...).
+   - **Never ask conditional or dependent questions** (e.g., "If you chose X for Q1, then ..."). Wait until prerequisite questions are answered before asking questions that depend on them.
 
-3. Build an internal prioritized queue of up to 5 questions (highest `Impact × Uncertainty` first). Exclude already-answered items, stylistic preferences, and pure implementation or task-breakdown details. If no material ambiguities exist, report that and finish.
-
-4. Ask questions one at a time (never reveal upcoming questions):
+3. **Question format**:
    - Start with `**Question:** <full interrogative>?` (optional trailing `(FR-xxx)`), followed by one plain-language sentence explaining why it matters. Do not use labels or IDs as the question.
    - Multiple choice (2–5 mutually exclusive options): render the `| Option | Description |` table first (add a `Short` row only when free-form <=5-word input fits), then place `**Recommended:** Option [X] - <reasoning>` below the table.
    - Short answer (when discrete options do not fit): specify `<=5 words` and provide `**Suggested:** <answer> - <reasoning>`.
-   - After each accepted answer, immediately append `- Q: <question> → A: <final answer>` under `## Clarifications` → `### Session YYYY-MM-DD`, update the affected spec sections, remove superseded or contradictory statements, and save `FEATURE_SPEC`.
-   - Stop when all material ambiguities are resolved, the user ends early, or 5 questions have been asked.
 
-5. If `FEATURE_DIR/checklists/requirements.md` exists, re-evaluate it against the updated `FEATURE_SPEC` and toggle only checkboxes whose status changed.
-
-6. Report `FEATURE_SPEC`, questions answered, sections updated, and any deferred high-impact items.
+4. **Apply immediately**: after each answered question or batch, record `- Q: <question> → A: <final answer>` under `## Clarifications` → `### Session YYYY-MM-DD` in the active artifact (`spec.md` or `plan.md`), update affected sections (and `research.md` when applicable), remove contradictory statements, and save.

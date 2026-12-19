@@ -46,12 +46,14 @@
 
 ```text
 specs/[###-feature]/
+├── spec.md              # Feature specification (/speckit-specify)
+├── research.md          # Exploration & technical research (/speckit-specify, /speckit-plan)
+├── references/          # Cached external docs & UI assets (when applicable)
 ├── plan.md              # This file (/speckit-plan command output)
-├── research.md          # Phase 0 output (/speckit-plan command)
 ├── data-model.md        # Phase 1 output (/speckit-plan command)
 ├── quickstart.md        # Phase 1 output (/speckit-plan command)
 ├── contracts/           # Phase 1 output (/speckit-plan command)
-└── tasks.md             # Phase 2 output (/speckit-tasks command - NOT created by /speckit-plan)
+└── tasks.md             # Task breakdown (/speckit-tasks command)
 ```
 
 ### Source Code (repository root)

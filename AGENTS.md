@@ -46,17 +46,16 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
 | --- | --- | --- |
 | 1 | `speckit-worktree-create` |  |
 | 2 | `speckit-specify` |  |
-| 3 | `speckit-clarify` |  |
-| 4 | `speckit-plan` |  |
-| 5 | `speckit-tasks` |  |
-| 6 | `speckit-analyze` | 按需；变更涉及范围广或改动较多时改为必做 |
-| 7 | `speckit-implement` | |
-| 8 | `speckit-worktree-finish` | 用户验收或放弃后执行 |
+| 3 | `speckit-plan` |  |
+| 4 | `speckit-tasks` |  |
+| 5 | `speckit-analyze` | 按需；变更涉及范围广或改动较多时改为必做 |
+| 6 | `speckit-implement` |  |
+| 7 | `speckit-worktree-finish` | 用户验收或放弃后执行 |
 
 ## 检查点与交互
 
-- 在两处暂停等待用户确认：`speckit-specify` 完成后确认规格，以及 `speckit-implement` 完成后验收交付。
-- 向用户提问前先查阅代码库与项目文档，能直接确认的事实直接采用。
+- 在三处暂停等待用户确认：`speckit-specify` 完成后确认规格、`speckit-plan` 完成后确认方案，以及 `speckit-implement` 完成后验收交付。
+- 向用户提问时遵循 `speckit-clarify` 的规则。
 
 ## 关于 `issue` 的说明
 
