@@ -35,9 +35,6 @@ You **MUST** consider the user input before proceeding (if not empty). Input con
 - **Deliver mode requires explicit user acceptance.** If the user has not accepted the
   implementation in this conversation, show what was built (tasks completed, test results) and
   ask for acceptance before going further. Run this command only with the user's go-ahead.
-- **Deliver mode requires clean issue status.** If `FEATURE_DIR/issues.md` exists, inspect it
-  (read-only) before delivering: every `Open` issue MUST be resolved or explicitly marked
-  `Waived` via `/speckit-intake` before proceeding.
 
 ## Deliver mode
 

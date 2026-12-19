@@ -56,8 +56,8 @@ description: "Task list for aligning Spec Kit main flow to official 1.5.2.dev0 a
 
 **Independent Test**: 检索除 `speckit-intake/SKILL.md` 外的其余 11 个 skill，确认 `issues.md` 与 `speckit-intake` 匹配数为 0，且 `speckit-intake/SKILL.md` 仅包含 7 列 4 状态表与分流规则
 
-- [ ] T011 [P] [US2] 精简重写 `.dsh/skills/speckit-intake/SKILL.md`（分支定位、7 列 `issues.md` 表、4 状态 `Open`/`Routed`/`Resolved`/`Deferred`、按 `Implementation Gap` → `/speckit-converge` 与 `Spec Mismatch`/`New Requirement` → `/speckit-specify` 与 `Out of Scope` 延后分流）
-- [ ] T012 [P] [US2] 移除 `.dsh/skills/speckit-worktree-finish/SKILL.md` 中关于 `FEATURE_DIR/issues.md` 与 `/speckit-intake` 的前置检查条目
+- [X] T011 [P] [US2] 精简重写 `.dsh/skills/speckit-intake/SKILL.md`（分支定位、7 列 `issues.md` 表、4 状态 `Open`/`Routed`/`Resolved`/`Deferred`、按 `Implementation Gap` → `/speckit-converge` 与 `Spec Mismatch`/`New Requirement` → `/speckit-specify` 与 `Out of Scope` 延后分流）
+- [X] T012 [P] [US2] 移除 `.dsh/skills/speckit-worktree-finish/SKILL.md` 中关于 `FEATURE_DIR/issues.md` 与 `/speckit-intake` 的前置检查条目
 
 **Checkpoint**: `speckit-intake` 轻量化完成且与其他 11 个 skill 零耦合
 
