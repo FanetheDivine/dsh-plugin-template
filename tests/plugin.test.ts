@@ -7,7 +7,21 @@ import { Config, readConfig, resolveConfig } from '../src/config.ts';
 import { DEMO_TOOL_NAME, PLUGIN_LABEL } from '../src/constants.ts';
 import { buildDemoTool, parseEchoArgs } from '../src/demo-tool.ts';
 import { apply, inject, name } from '../src/index.ts';
+import { isRecord } from '../src/utils.ts';
 import { makeCtx, volatile } from './helpers.ts';
+
+describe('工具函数 isRecord', () => {
+  it('区分普通对象与原始值、null、数组', () => {
+    expect(isRecord({})).toBe(true);
+    expect(isRecord({ a: 1 })).toBe(true);
+    expect(isRecord(null)).toBe(false);
+    expect(isRecord(undefined)).toBe(false);
+    expect(isRecord([])).toBe(false);
+    expect(isRecord('text')).toBe(false);
+    expect(isRecord(123)).toBe(false);
+    expect(isRecord(true)).toBe(false);
+  });
+});
 
 describe('模块契约', () => {
   it('插件入口导出 name / inject / apply', () => {
@@ -138,10 +152,11 @@ describe('demo 工具 parseEchoArgs / buildDemoTool', () => {
     expect(tool.output.render({ text: 'x' }, 'out')).toEqual([{ type: 'text', text: 'out' }]);
   });
 
-  it('execute：合法参数回显带前缀与 session id，非法参数返回提示', async () => {
+  it('execute：合法参数回显带前缀与 session id，缺失 agent 回落 unknown，非法参数返回提示', async () => {
     const tool = buildDemoTool('demo');
     const exec = { agent: { id: 'a1' } };
     await expect(tool.execute({ text: 'hi' }, exec)).resolves.toBe('[demo] (session a1) hi');
+    await expect(tool.execute({ text: 'hi' }, {})).resolves.toBe('[demo] (session unknown) hi');
     await expect(tool.execute({}, exec)).resolves.toContain('参数不合法');
   });
 });

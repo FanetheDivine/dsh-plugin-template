@@ -30,15 +30,15 @@
 
 **Independent Test**: 运行 `pnpm format && pnpm run full-check`，确认仅剩 6 个 `test:code` 文件与 1 个 `test:dist` 文件且全量通过。
 
-- [ ] T004 [P] [US1] 删除 7 个废弃测试文件：`tests/gui-up.test.ts`、`tests/sync-main.test.ts`、`tests/worktree-extension.test.ts`、`tests/release-archive.test.mjs`、`tests/metadata.test.ts`、`tests/client-bundle.test.ts`、`tests/client.test.ts`
-- [ ] T005 [P] [US1] 精简 `tests/helpers.ts`：删除 `makeClientCtx`、`ClientLocaleRegistration`、`ClientSlotRegistration`、`ClientServiceName`、`ClientMockState`、`makeMessage`、`textBlock`，保留最小后端 `makeCtx`（支持逆序 `_dispose` 与真注销）、`volatile` 与 `makeConfigFormScope`
-- [ ] T006 [P] [US1] 精简 `tests/support/primitives.ts`：仅保留 `SettingsFormModel` 及 `src/client/config-form.ts` 所需的类型导出，删除未再引用的 React 组件导出
-- [ ] T007 [US1] 重构 `tests/support/dist-freshness.ts`：从 `tsdown.config.ts` 的 `HOST_ENTRIES`/`CLIENT_BUNDLE_FILES` 与 `package.json` `exports` 动态派生 `expectedBuildProducts(root)` 并导出 `BUILD_INPUT_FILES`、`exportDistTargets()`
-- [ ] T008 [P] [US1] 重构 `tests/package-pack.test.ts`：使用 `expectedBuildProducts(ROOT)` 与 `package.json` `exports` 动态校验 tarball 进出包边界（含禁止 `src/`、`tests/`、`scripts/`、`specs/`、`.specify/`、`.dsh/`），移除 `dist/client.js` 源码字符串断言
-- [ ] T009 [P] [US1] 重构 `tests/dependency-versions.test.ts`：改用 `yaml` 解析 `pnpm-workspace.yaml` 与 `pnpm-lock.yaml`，校验 `@deepseek-ai/dsh-*` 直接依赖锁定同一确切版本、`minimumReleaseAgeExclude` 无缺失与陈旧项，并在 `peerDependencies` 声明 `@deepseek-ai/dsh-*` 时校验其下界为 `>=<锁定版本>`
-- [ ] T010 [P] [US1] 重构并补强 `tests/dist-freshness.test.ts`：复用 `expectedBuildProducts` 与 `exportDistTargets`，补充 `exportDistTargets` 边界、嵌套源码文件过期、配置文件过期与缺失单产物边界用例
-- [ ] T011 [P] [US1] 补强 `tests/pack-report.test.ts`：补充空数组、空对象、多包合并、非法元素过滤与非法根输入边界用例
-- [ ] T012 [P] [US1] 补强 `tests/plugin.test.ts` 与 `tests/config-form.test.ts`：补充 `isRecord` 边界、`buildDemoTool` 缺失 `exec.agent` 回退、`PluginConfigForm` 非法布尔草稿、保存失败状态与多字段编辑边界用例
+- [X] T004 [P] [US1] 删除 7 个废弃测试文件：`tests/gui-up.test.ts`、`tests/sync-main.test.ts`、`tests/worktree-extension.test.ts`、`tests/release-archive.test.mjs`、`tests/metadata.test.ts`、`tests/client-bundle.test.ts`、`tests/client.test.ts`
+- [X] T005 [P] [US1] 精简 `tests/helpers.ts`：删除 `makeClientCtx`、`ClientLocaleRegistration`、`ClientSlotRegistration`、`ClientServiceName`、`ClientMockState`、`makeMessage`、`textBlock`，保留最小后端 `makeCtx`（支持逆序 `_dispose` 与真注销）、`volatile` 与 `makeConfigFormScope`
+- [X] T006 [P] [US1] 精简 `tests/support/primitives.ts`：仅保留 `SettingsFormModel` 及 `src/client/config-form.ts` 所需的类型导出，删除未再引用的 React 组件导出
+- [X] T007 [US1] 重构 `tests/support/dist-freshness.ts`：从 `tsdown.config.ts` 的 `HOST_ENTRIES`/`CLIENT_BUNDLE_FILES` 与 `package.json` `exports` 动态派生 `expectedBuildProducts(root)` 并导出 `BUILD_INPUT_FILES`、`exportDistTargets()`
+- [X] T008 [P] [US1] 重构 `tests/package-pack.test.ts`：使用 `expectedBuildProducts(ROOT)` 与 `package.json` `exports` 动态校验 tarball 进出包边界（含禁止 `src/`、`tests/`、`scripts/`、`specs/`、`.specify/`、`.dsh/`），移除 `dist/client.js` 源码字符串断言
+- [X] T009 [P] [US1] 重构 `tests/dependency-versions.test.ts`：改用 `yaml` 解析 `pnpm-workspace.yaml` 与 `pnpm-lock.yaml`，校验 `@deepseek-ai/dsh-*` 直接依赖锁定同一确切版本、`minimumReleaseAgeExclude` 无缺失与陈旧项，并在 `peerDependencies` 声明 `@deepseek-ai/dsh-*` 时校验其下界为 `>=<锁定版本>`
+- [X] T010 [P] [US1] 重构并补强 `tests/dist-freshness.test.ts`：复用 `expectedBuildProducts` 与 `exportDistTargets`，补充 `exportDistTargets` 边界、嵌套源码文件过期、配置文件过期与缺失单产物边界用例
+- [X] T011 [P] [US1] 补强 `tests/pack-report.test.ts`：补充空数组、空对象、多包合并、非法元素过滤与非法根输入边界用例
+- [X] T012 [P] [US1] 补强 `tests/plugin.test.ts` 与 `tests/config-form.test.ts`：补充 `isRecord` 边界、`buildDemoTool` 缺失 `exec.agent` 回退、`PluginConfigForm` 非法布尔草稿、保存失败状态与多字段编辑边界用例
 
 **Checkpoint**: `pnpm format && pnpm run full-check` 退出码为 0。
 

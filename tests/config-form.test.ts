@@ -100,6 +100,16 @@ describe('配置页保存', () => {
     expect(state().prefix.text).toBe('demo');
   });
 
+  it('非法布尔草稿被拒绝且保存不提交写入', async () => {
+    const { fake, form, state } = setup();
+    form.inject().edit('demoEnabled', 'maybe');
+    expect(state().demoEnabled.invalid).toBe(true);
+    expect(state().invalid).toBe(true);
+
+    await form.inject().save();
+    expect(fake.writes).toEqual([]);
+  });
+
   it('只读部署不写入', async () => {
     const fake = makeConfigFormScope<ConfigFields>({
       value: { demoEnabled: true, prefix: 'demo' },
@@ -111,6 +121,24 @@ describe('配置页保存', () => {
 
     await actions.save();
     expect(fake.writes).toEqual([]);
+  });
+
+  it('宿主拒绝写入时保留草稿并标记 failed', async () => {
+    const fake = makeConfigFormScope<ConfigFields>({
+      value: { demoEnabled: true, prefix: 'demo' },
+      base: { demoEnabled: true, prefix: 'demo' },
+      mutateResult: false,
+    });
+    const form = new PluginConfigForm(fake.scope);
+    const actions = form.inject();
+    actions.edit('prefix', 'acme');
+
+    await actions.save();
+    expect(fake.writes).toEqual([[{ op: 'set', path: ['prefix'], value: 'acme' }]]);
+    const current = actions.hooks.configForm.getSnapshot();
+    expect(current.failed).toBe(true);
+    expect(current.dirty).toBe(true);
+    expect(current.prefix.text).toBe('acme');
   });
 });
 
