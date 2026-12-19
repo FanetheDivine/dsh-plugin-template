@@ -67,3 +67,40 @@
 ### 5. 现有其他工作区状态观察
 
 - 主仓库存在未提交的旧 worktree `worktrees/035-template-test-quality`（分支 `test/035-template-test-quality`），本次新建独立 worktree `worktrees/036-tests-and-scripts`（分支 `refactor/036-tests-and-scripts`），不影响该旧 worktree。
+
+## Phase 0 Technical Decisions
+
+### Decision 1: 轮询脚本 JSON 解析与 `gh` 退出码处理
+
+- **Decision**: `.specify/scripts/wait-pr-checks.sh`、`wait-pr-merge.sh` 与 `wait-ci-run.sh` 统一调用 `gh ... --json ...` 并通过 `node` 解析 JSON；通过 `WORKTREE_GH` 环境变量允许测试或调用方覆盖 `gh` 可执行文件；`wait-pr-checks.sh` 专门识别 stderr 含 `no checks reported` 的初始窗口与 `gh` 退出码 `0`/`8`，其余异常按连续失败上限（默认 5 次）容错重试后退出 1。
+- **Rationale**: 实测 `gh 2.97.0` 在 PR 尚无检查时 `gh pr checks --json` 返回退出码 1 且 stderr 为 `no checks reported on the '...' branch`；同时本仓库要求 Node.js >= 24.9，使用 `node` 解析 JSON 跨 Windows Git Bash / Linux / macOS 零额外依赖（不依赖外部 `jq`）。
+- **Alternatives considered**: 使用 `--jq` 或 Go `--template` 拼接管道分隔字符串（字段含 `|` 或空数组时脆弱，且难以在单次调用内计算去重签名与汇总计数）。
+
+### Decision 2: 脚本输出克制协议（宪章原则 VII）
+
+- **Decision**: 轮询脚本遵循「三点输出」契约：
+  1. 启动时输出 1 行开始等待提示（含目标编号与轮询间隔）。
+  2. 每轮计算状态签名（各检查 `name=bucket` 排序串 / PR 状态元组 / run `status`）；签名与上一轮相同时输出 0 行，签名变化时输出 1 行紧凑状态摘要。
+  3. 到达终态或连续错误超限时输出 1 行（或每个失败检查 1 行）带关键详情与链接的最终结果并按语义退出。
+  非轮询脚本（含 `setup-env.sh`）将冗长子命令输出（`npm i`、`dsh plugin add`）写入隔离日志文件，正常时仅输出简明阶段行，失败时才回显日志尾部。
+- **Rationale**: 彻底杜绝非 TTY 下的 `Refreshing ... Press Ctrl+C to quit.` 刷屏与上百行依赖安装噪音，同时保证使用者随时看到当前处于哪一阶段、状态是否推进以及失败根因。
+- **Alternatives considered**: 完全静默只在结束时输出（长耗时任务中无法判断是否卡住或已进入哪个检查）；固定间隔打印心跳（在 30 分钟等待中仍产生大量无信息增量行）。
+
+### Decision 3: 单一事实源派生构建产物清单
+
+- **Decision**: `tsdown.config.ts` 导出 `HOST_ENTRIES`（`{ index: 'src/index.ts' }`）与 `CLIENT_BUNDLE_FILES`（`['client.js']`）；`tests/support/dist-freshness.ts` 导出 `BUILD_INPUT_FILES`、`exportDistTargets()` 与 `expectedBuildProducts(root)`，综合 `HOST_ENTRIES` 对应的 `.mjs`/`.d.ts`、`CLIENT_BUNDLE_FILES` 与 `package.json` `exports` 中全部非通配 `dist/` 路径；`tests/package-pack.test.ts` 与 `tests/dist-freshness.test.ts` 均从该单一事实源消费。
+- **Rationale**: 模板被转化为多入口或多前端分包插件时，只需维护 `tsdown.config.ts` 与 `package.json` `exports`，产物新鲜度与打包防线自动覆盖新增产物，零双写漏检。
+- **Alternatives considered**: 在 `dist-freshness.ts` 与 `package-pack.test.ts` 中分别硬编码产物列表（新增入口或分包时极易遗漏）。
+
+### Decision 4: `tests/support/primitives.ts` 与 `tests/config-form.test.ts` 边界
+
+- **Decision**: `tests/support/primitives.ts` 仅重导出 `SettingsFormModel` 及 `src/client/config-form.ts` 使用的类型，删除未再被测试引用的 React 渲染组件导出（`Switch`、`SettingsForm`、`SettingsValueField`、`SettingsSecretField` 等）。
+- **Rationale**: `tests/client.test.ts` 删除后，`tests/config-form.test.ts` 是唯一引用 `@deepseek-ai/dsh-client-ui-primitives` 的单测，它只验证 `PluginConfigForm` 纯草稿状态模型（基于 `SettingsFormModel` 源码，不涉及任何 DOM 或 JSX 渲染）。
+- **Alternatives considered**: 全部替换为无操作占位（会破坏 `PluginConfigForm` 对 `SettingsFormModel` 草稿/脏态/校验/提交流程的真实行为验证）。
+
+### Decision 5: `yaml` 开发依赖与 `dependency-versions.test.ts`
+
+- **Decision**: 在 `devDependencies` 中添加 `"yaml": "^2.9.1"`（已发布超过 3 个月，无 `minimumReleaseAge` 阻碍），`tests/dependency-versions.test.ts` 使用 `yaml` 解析 `pnpm-workspace.yaml` 与 `pnpm-lock.yaml`，校验直接 `@deepseek-ai/dsh-*` 依赖锁定同一确切版本、`minimumReleaseAgeExclude` 完整且无陈旧项，并在 `peerDependencies` 存在 `@deepseek-ai/dsh-*` 时校验其值为 `>=<锁定版本>`。
+- **Rationale**: 与 PR #59 对齐，消除手写行正则的脆弱性，并使模板转化为真实插件后对 `peerDependencies` 和传递 `@deepseek-ai/*` 依赖的校验开箱即用。
+- **Alternatives considered**: 保留手写正则解析（不支持多行/注释/复杂 YAML 形态，也无法校验 `pnpm-lock.yaml` 中的传递 `@deepseek-ai/*` 依赖）。
+
