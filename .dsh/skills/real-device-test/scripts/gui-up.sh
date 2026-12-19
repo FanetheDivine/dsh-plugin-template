@@ -1,5 +1,5 @@
 #!/bin/bash
-# 在后台启动隔离 profile 的 GUI，记录独立真实 PID，并从日志提取访问 token 与实际端口。
+# 在后台启动隔离 profile 的 GUI，记录真实 OS PID，并从日志提取访问 token 与实际端口。
 # 用法：eval "$(bash gui-up.sh <profile名> [端口])"
 # 前置：已通过 setup-env.sh 导出隔离 DSH_HOME 与 RDT_DSH_PKG。
 set -euo pipefail
@@ -13,8 +13,8 @@ if [ -z "${DSH_HOME:-}" ] || [ -z "${RDT_DSH_PKG:-}" ]; then
   exit 1
 fi
 
-# 拒绝触碰用户默认 ~/.dsh，并解析隔离 dsh 可执行文件（禁止回退到全局 dsh）
-ISOLATED_DSH_BIN=$(node -e '
+# 拒绝触碰用户默认 ~/.dsh，并解析隔离 @deepseek-ai/dsh 的 JS CLI 入口（禁止回退全局 dsh）
+ISOLATED_DSH_ENTRY=$(node -e '
 const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
@@ -34,22 +34,26 @@ if (!fs.existsSync(dshPkg)) {
   console.error(`错误：隔离宿主包不存在 (${dshPkg})`);
   process.exit(1);
 }
-const hostRoot = path.resolve(path.dirname(dshPkg), "..", "..", "..");
-const binName = process.platform === "win32" ? "dsh.cmd" : "dsh";
-const binPath = path.join(hostRoot, "node_modules", ".bin", binName);
-if (!fs.existsSync(binPath)) {
-  console.error(`错误：隔离宿主可执行文件不存在 (${binPath})`);
+const manifest = JSON.parse(fs.readFileSync(dshPkg, "utf8"));
+const binField = typeof manifest.bin === "string" ? manifest.bin : manifest.bin?.dsh;
+if (!binField) {
+  console.error(`错误：隔离宿主 package.json 缺少 dsh bin 声明 (${dshPkg})`);
   process.exit(1);
 }
-process.stdout.write(binPath.replace(/\\/g, "/"));
+const entryPath = path.resolve(path.dirname(dshPkg), binField);
+if (!fs.existsSync(entryPath)) {
+  console.error(`错误：隔离宿主 CLI 入口不存在 (${entryPath})`);
+  process.exit(1);
+}
+process.stdout.write(entryPath);
 ' "$DSH_HOME" "$RDT_DSH_PKG")
 
 if command -v cygpath >/dev/null 2>&1; then
   PDIR=$(cygpath -u "$DSH_HOME")/profiles/$PROFILE
-  ISOLATED_DSH_U=$(cygpath -u "$ISOLATED_DSH_BIN")
+  PDIR_HOST=$(cygpath -m "$PDIR")
 else
   PDIR="$DSH_HOME/profiles/$PROFILE"
-  ISOLATED_DSH_U="$ISOLATED_DSH_BIN"
+  PDIR_HOST="$PDIR"
 fi
 cd "$PDIR" || exit 1
 
@@ -73,25 +77,46 @@ srv.listen(port, "127.0.0.1");
 fi
 
 rm -f gui-run.log gui.pid
-nohup "$ISOLATED_DSH_U" --profile "$PROFILE" --no-open --port "$PORT" >gui-run.log 2>&1 &
-BASH_BG_PID=$!
+# 直接通过 Node detached 启动隔离 dsh 入口，获取跨平台精确 OS PID，避免 nohup/cmd/MSYS PID 偏差
+GUI_PID=$(node -e '
+const fs = require("node:fs");
+const { spawn } = require("node:child_process");
+const [entry, pdir, logFile, profile, port] = process.argv.slice(1);
+const fd = fs.openSync(logFile, "w");
+const child = spawn(process.execPath, [entry, "--profile", profile, "--no-open", "--port", port], {
+  cwd: pdir,
+  env: process.env,
+  detached: true,
+  stdio: ["ignore", fd, fd],
+});
+child.unref();
+fs.closeSync(fd);
+process.stdout.write(String(child.pid));
+' "$ISOLATED_DSH_ENTRY" "$PDIR_HOST" "$PDIR_HOST/gui-run.log" "$PROFILE" "$PORT")
 
-if [ -r "/proc/$BASH_BG_PID/winpid" ]; then
-  GUI_PID=$(tr -d '\r\n ' <"/proc/$BASH_BG_PID/winpid")
-else
-  GUI_PID=$BASH_BG_PID
-fi
 printf '%s\n' "$GUI_PID" >gui.pid
 
 cleanup_on_fail() {
   bash "$SCRIPTS_DIR/gui-down.sh" "$PROFILE" >&2 || true
 }
 
+is_alive() {
+  node -e '
+const pid = Number(process.argv[1]);
+try {
+  process.kill(pid, 0);
+  process.exit(0);
+} catch {
+  process.exit(1);
+}
+' "$1"
+}
+
 for _ in $(seq 1 "${RDT_GUI_WAIT:-90}"); do
   if grep -qE "http://127\.0\.0\.1:[0-9]+" gui-run.log 2>/dev/null; then
     break
   fi
-  kill -0 "$BASH_BG_PID" 2>/dev/null || break
+  is_alive "$GUI_PID" || break
   sleep 1
 done
 

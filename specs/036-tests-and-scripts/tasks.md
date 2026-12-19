@@ -96,9 +96,17 @@
 
 **Purpose**: 补充 `CHANGELOG.md` 条目，执行全量门禁、轮询脚本非 TTY 模拟验证与四重隔离 DSH 实机端到端验证。
 
-- [ ] T028 更新 `CHANGELOG.md` 在 `## Unreleased` 下补充本次变更条目
-- [ ] T029 运行 `pnpm format && pnpm run full-check`，确认退出码 0，并复核全部保留测试符合宪章原则 II
-- [ ] T030 按 `specs/036-tests-and-scripts/quickstart.md` 第 2 节执行非 TTY 轮询脚本模拟验证，并按第 3 节执行四重隔离 DSH 实机端到端验证，确认全部通过且本机 `~/.dsh` 与项目仓库零污染
+- [X] T028 更新 `CHANGELOG.md` 在 `## Unreleased` 下补充本次变更条目
+- [X] T029 运行 `pnpm format && pnpm run full-check`，确认退出码 0，并复核全部保留测试符合宪章原则 II
+- [X] T030 按 `specs/036-tests-and-scripts/quickstart.md` 第 2 节执行非 TTY 轮询脚本模拟验证，并按第 3 节执行四重隔离 DSH 实机端到端验证，确认全部通过且本机 `~/.dsh` 与项目仓库零污染
+
+---
+
+## Phase 7: Remediation（问题 I-001 修复与复验）
+
+**Purpose**: 修复 `I-001`：Windows Git Bash 下 `gui-up.sh` 使用 Node `child_process.spawn` 直接启动隔离 `@deepseek-ai/dsh` CLI 入口并记录真实 `IsolatedRun.guiPid`，`gui-down.sh` 通过 `process.kill(pid, 0)` 校验进程彻底退出。
+
+- [X] T031 [US3] 修复 `.dsh/skills/real-device-test/scripts/gui-up.sh` 与 `.dsh/skills/real-device-test/scripts/gui-down.sh`（来源 `I-001`）：遵循 `data-model.md` 的 `IsolatedRun.guiPid` 约束，以 Node `spawn(..., { detached: true })` 直接启动隔离 `@deepseek-ai/dsh` 入口并记录精确 OS PID，复验 `gui-down.sh` 停止后无残留进程且 `$RDT_RUN_ROOT` 可立即删除
 
 ---
 

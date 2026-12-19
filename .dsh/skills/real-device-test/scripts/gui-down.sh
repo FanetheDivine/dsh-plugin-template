@@ -43,26 +43,37 @@ if ! printf '%s' "$PID" | grep -qE '^[1-9][0-9]*$'; then
   exit 1
 fi
 
-if command -v taskkill >/dev/null 2>&1; then
-  if MSYS_NO_PATHCONV=1 tasklist /FI "PID eq $PID" /NH 2>/dev/null | grep -qE "[[:space:]]$PID[[:space:]]"; then
-    MSYS_NO_PATHCONV=1 taskkill /F /T /PID "$PID" >/dev/null
-  fi
-  if MSYS_NO_PATHCONV=1 tasklist /FI "PID eq $PID" /NH 2>/dev/null | grep -qE "[[:space:]]$PID[[:space:]]"; then
-    echo "错误：未能停止隔离测试 GUI 进程 $PID" >&2
-    exit 1
-  fi
-else
-  if kill -0 "$PID" 2>/dev/null; then
+is_alive() {
+  node -e '
+const pid = Number(process.argv[1]);
+try {
+  process.kill(pid, 0);
+  process.exit(0);
+} catch {
+  process.exit(1);
+}
+' "$1"
+}
+
+if is_alive "$PID"; then
+  if command -v taskkill >/dev/null 2>&1; then
+    MSYS_NO_PATHCONV=1 taskkill /F /T /PID "$PID" >/dev/null 2>&1 || true
+  else
     kill "$PID" 2>/dev/null || true
-    for _ in 1 2 3 4 5; do
-      kill -0 "$PID" 2>/dev/null || break
-      sleep 1
-    done
-    if kill -0 "$PID" 2>/dev/null; then
+  fi
+  for _ in 1 2 3 4 5; do
+    is_alive "$PID" || break
+    sleep 1
+  done
+  if is_alive "$PID"; then
+    if command -v taskkill >/dev/null 2>&1; then
+      MSYS_NO_PATHCONV=1 taskkill /F /T /PID "$PID" >/dev/null 2>&1 || true
+    else
       kill -9 "$PID" 2>/dev/null || true
     fi
+    sleep 1
   fi
-  if kill -0 "$PID" 2>/dev/null; then
+  if is_alive "$PID"; then
     echo "错误：未能停止隔离测试 GUI 进程 $PID" >&2
     exit 1
   fi
