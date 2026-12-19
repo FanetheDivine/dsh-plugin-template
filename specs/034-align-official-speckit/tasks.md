@@ -69,10 +69,10 @@ description: "Task list for aligning Spec Kit main flow to official 1.5.2.dev0 a
 
 **Independent Test**: 核对 `AGENTS.md`、`docs/development.md` 与 12 个 skill 及 5 个模板零矛盾，且 `pnpm format && pnpm check && pnpm build` 退出码为 0
 
-- [ ] T013 [P] [US3] 更新 `AGENTS.md` 的「开发流程」节（标明两处检查点、`clarify` 必做、提问前先查代码库习惯、轻量 `speckit-intake` 说明及精简后的实施阶段提交规则）
-- [ ] T014 [P] [US3] 更新 `docs/development.md` 的「Spec Kit 流程」「维护 Spec Kit 流程」与「文件地图」节，与更新后的模板、skill 与 `AGENTS.md` 保持一致且遵守文档单一归属规则
-- [ ] T015 按 `specs/034-align-official-speckit/quickstart.md` 执行逐文件官方 diff 核对、零耦合与无残留检索以及公开引用核对
-- [ ] T016 运行 `pnpm format && pnpm check && pnpm build`，确认所有检查、源码测试与产物测试退出码均为 0
+- [X] T013 [P] [US3] 更新 `AGENTS.md` 的「开发流程」节（标明两处检查点、`clarify` 必做、提问前先查代码库习惯、轻量 `speckit-intake` 说明及精简后的实施阶段提交规则）
+- [X] T014 [P] [US3] 更新 `docs/development.md` 的「Spec Kit 流程」「维护 Spec Kit 流程」与「文件地图」节，与更新后的模板、skill 与 `AGENTS.md` 保持一致且遵守文档单一归属规则
+- [X] T015 按 `specs/034-align-official-speckit/quickstart.md` 执行逐文件官方 diff 核对、零耦合与无残留检索以及公开引用核对
+- [X] T016 运行 `pnpm format && pnpm check && pnpm build`，确认所有检查、源码测试与产物测试退出码均为 0
 
 **Checkpoint**: 文档一致、专项验收与质量门禁全部通过，可向用户汇报验收
 
