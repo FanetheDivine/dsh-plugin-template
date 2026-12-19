@@ -1,23 +1,58 @@
-// 实机测试后端驱动：在真实宿主中加载已安装的插件与 mock provider，逐条运行用例。
-// 用法：在 profile 目录运行 node run-test.mjs；RDT_KEEPALIVE=1 时结束后保留运行时。
-// env：RDT_REPO 必填；RDT_PROFILE_DIR 默认脚本所在目录；RDT_PROFILE 默认目录名；RDT_DSH_PKG 默认全局宿主。
+// 实机测试后端驱动：在隔离真实宿主中加载已安装的插件与 mock provider，逐条运行用例。
+// 用法：在隔离 profile 目录运行 node run-test.mjs；RDT_KEEPALIVE=1 时结束后保留运行时。
+// env：DSH_HOME、RDT_REPO、RDT_WORKSPACE、RDT_DSH_PKG 必填（由 setup-env.sh --export 导出）。
 // 结果写入 results.json，全部通过时退出码为 0。
 import assert from 'node:assert/strict';
-import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { basename, dirname, join } from 'node:path';
+import { homedir } from 'node:os';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { plain, TOOL_NAME } from './mock-provider.mjs';
 
 const root = process.env.RDT_PROFILE_DIR ?? dirname(fileURLToPath(import.meta.url));
 const REPO = process.env.RDT_REPO;
-if (!REPO) throw new Error('RDT_REPO 必填：插件仓库绝对路径，例如 <drive>:/path/to/<repo>');
-const PLUGIN = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8')).name;
-const dshPkg =
-  process.env.RDT_DSH_PKG ??
-  join(execSync('npm root -g', { encoding: 'utf8' }).trim(), '@deepseek-ai', 'dsh', 'package.json');
+const WORKSPACE = process.env.RDT_WORKSPACE;
+const DSH_HOME = process.env.DSH_HOME;
+const dshPkg = process.env.RDT_DSH_PKG;
+if (!REPO) throw new Error('RDT_REPO 必填：插件仓库绝对路径');
+if (!WORKSPACE) throw new Error('RDT_WORKSPACE 必填：独立测试工作区路径（禁止指向插件仓库）');
+if (!DSH_HOME) throw new Error('DSH_HOME 必填：隔离 DSH_HOME 路径（禁止使用用户 ~/.dsh）');
+if (!dshPkg) throw new Error('RDT_DSH_PKG 必填：隔离宿主 package.json 路径');
+
+/** 规范化路径用于重叠比较。 */
+function normalizePath(target) {
+  const normalized = resolve(target).replace(/\\+/g, '/').replace(/\/+$/, '');
+  return process.platform === 'win32' ? normalized.toLowerCase() : normalized;
+}
+
+/** 判断两个目录是否存在包含或相等关系。 */
+function overlaps(a, b) {
+  return a === b || a.startsWith(`${b}/`) || b.startsWith(`${a}/`);
+}
+
+const userDsh = normalizePath(join(homedir(), '.dsh'));
+const repoNorm = normalizePath(REPO);
+const wsNorm = normalizePath(WORKSPACE);
+const homeNorm = normalizePath(DSH_HOME);
+if (overlaps(homeNorm, userDsh)) {
+  throw new Error(`隔离校验失败：DSH_HOME (${DSH_HOME}) 不得与用户目录 (${userDsh}) 重叠`);
+}
+if (overlaps(wsNorm, repoNorm)) {
+  throw new Error(`隔离校验失败：RDT_WORKSPACE (${WORKSPACE}) 严禁与插件仓库 (${REPO}) 重叠`);
+}
+
+const repoManifest = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8'));
+const PLUGIN = repoManifest.name;
+const lockedDshVersions = new Set();
+for (const field of ['dependencies', 'devDependencies', 'optionalDependencies']) {
+  for (const [dep, ver] of Object.entries(repoManifest[field] ?? {})) {
+    if (dep.startsWith('@deepseek-ai/dsh-')) lockedDshVersions.add(String(ver));
+  }
+}
+const expectedDshVersion = [...lockedDshVersions][0];
+const actualDshVersion = JSON.parse(readFileSync(dshPkg, 'utf8')).version;
 
 // 清理上一轮残留，固定的 sessionId 会与落盘会话冲突
 for (const f of ['test-sessions', 'requests.jsonl', 'results.json', 'fatal.txt'])
@@ -70,11 +105,11 @@ async function config(patch = {}) {
   await app.loader.await();
 }
 
-/** 用 mock 模型创建会话。 */
+/** 用 mock 模型在独立隔离工作区创建会话。 */
 async function create(id) {
   const h = await app.agents.create({
     sessionId: id,
-    meta: { cwd: REPO },
+    meta: { cwd: WORKSPACE },
     agentOptions: { provider: 'mock', model: 'mock-model' },
   });
   handles.push(h);
@@ -132,7 +167,9 @@ async function check(label, fn) {
 }
 
 try {
-  await check('A1 插件装载且与仓库 dist 一致', async () => {
+  await check('A1 隔离环境、版本对齐、插件装载与仓库 dist 一致', async () => {
+    assert.equal(lockedDshVersions.size, 1, 'package.json 中 @deepseek-ai/dsh-* 版本必须唯一');
+    assert.equal(actualDshVersion, expectedDshVersion, '隔离宿主版本与插件锁定版本不一致');
     assert(adapter, 'mock provider 未加载');
     assert(entry, `loader 中找不到 ${PLUGIN}`);
     assert.equal(entry.fiber.state, FIBER_ACTIVE, '插件未激活');
@@ -147,7 +184,7 @@ try {
     const hash = (f) => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 12);
     const sha = hash(join(installed, 'dist', 'index.mjs'));
     assert.equal(sha, hash(join(REPO, 'dist', 'index.mjs')), '加载产物与仓库 dist 不一致');
-    return { version: version(installed), sha };
+    return { dshVersion: actualDshVersion, version: version(installed), sha };
   });
   if (results.at(-1)?.status !== 'PASS') throw new Error('装载失败，中止后续用例');
 
@@ -186,7 +223,6 @@ try {
   });
 
   await check('B4 未知配置键使插件加载失败，恢复后重新激活', async () => {
-    // 新版宿主把 apply 异常记在 fiber.state，旧版直接在 update 时抛出
     let rejected = false;
     try {
       await config({ unknownKey: 1 });
@@ -239,30 +275,13 @@ try {
 } catch (e) {
   console.error(e);
   writeFileSync(join(root, 'fatal.txt'), e?.stack ?? String(e));
-  await check('B5 热重载不重启：工具随配置重新注册', async () => {
-    await config({ prefix: 'rdt', demoEnabled: true });
-    const uid = entry.fiber?.uid;
-    assert(uid, '插件未激活');
-    const description = () => app.tools.get(TOOL_NAME)?.description ?? '';
-
-    await config({ demoEnabled: true, prefix: 'live' });
-    assert.equal(entry.fiber?.uid, uid, '改 prefix 后插件被重新挂载');
-    assert(description().includes('live'), `工具说明未使用新前缀：${description()}`);
-
-    await config({ demoEnabled: false, prefix: 'live' });
-    assert.equal(entry.fiber?.uid, uid, '注销工具时插件被重新挂载');
-    assert.equal(app.tools.get(TOOL_NAME), undefined, '关闭后工具仍然注册');
-
-    await config({ demoEnabled: true, prefix: 'back' });
-    assert.equal(entry.fiber?.uid, uid, '注册工具时插件被重新挂载');
-    assert(description().includes('back'), `工具未按新前缀重新注册：${description()}`);
-
-    const a = await create('rdt-hot');
-    await turn(a, 'ECHO_CASE:hot');
-    assert.equal(toolResults(a)[0], `[back] (session ${a.id}) hot`);
-    return { uid, prefix: 'back' };
-  });
-
   writeFileSync(join(root, 'results.json'), JSON.stringify(results, null, 2));
+  for (const h of handles.reverse()) {
+    try {
+      await h.dispose();
+    } catch {
+      // 忽略清理异常
+    }
+  }
   await runtime.shutdown.shutdown(1);
 }

@@ -54,7 +54,7 @@
     "build": "tsdown && tsc -p tsconfig.build.json && pnpm run test:dist --reporter=minimal --silent=passed-only",
     "check": "pnpm run typecheck && pnpm run lint --diagnostic-level=error && pnpm run test:code --reporter=minimal --silent=passed-only",
     "full-check": "pnpm run check && pnpm run build",
-    "release": "pnpm check && pnpm format && npm version patch && node scripts/release-archive.mjs && git push && git push --tags",
+    "release": "pnpm format && pnpm run full-check && npm version patch && node scripts/release-archive.mjs && git push && git push --tags",
     "typecheck": "tsc --noEmit",
     "test:code": "vitest run --project code",
     "test:dist": "vitest run --project dist",
@@ -89,6 +89,7 @@
     "tsdown": "^0.22.14",
     "typescript": "^6.0.3",
     "vitest": "^4.1.10",
+    "yaml": "^2.9.1",
     "zod": "4.6.6",
     "zustand": "^5.1.0"
   }

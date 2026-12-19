@@ -1,18 +1,42 @@
-// 实机测试浏览器驱动：用 Playwright 驱动无头 Chrome 打开 GUI，执行对话、插件页与配置页流程。
-// 用法：在 profile 目录运行 node browser-test.mjs；RDT_REPO 必填，RDT_GUI_URL 由 gui-up.sh 导出。
-// env：RDT_HEADLESS=0 显示浏览器；RDT_SHOTS 截图目录，默认 profile 目录下的 shots。
+// 实机测试浏览器驱动：用 Playwright 驱动无头 Chrome 打开隔离 GUI，执行对话、插件页、配置页与控制台零报错检查。
+// 用法：在插件仓库运行 node .dsh/skills/real-device-test/scripts/browser-test.mjs
+// env：DSH_HOME、RDT_REPO、RDT_WORKSPACE、RDT_PROFILE_DIR、RDT_GUI_URL 必填（由 setup-env.sh 与 gui-up.sh 导出）。
 // 结果写入 browser-results.json，全部通过时退出码为 0。
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { homedir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const root = process.env.RDT_PROFILE_DIR ?? dirname(fileURLToPath(import.meta.url));
 const url = process.env.RDT_GUI_URL;
-if (!url) throw new Error('RDT_GUI_URL 必填：先 eval $(bash gui-up.sh <profile名>)');
+if (!url) throw new Error('RDT_GUI_URL 必填：先 eval "$(bash gui-up.sh <profile名>)"');
 const REPO = process.env.RDT_REPO;
 if (!REPO) throw new Error('RDT_REPO 必填：插件仓库绝对路径');
+const WORKSPACE = process.env.RDT_WORKSPACE;
+if (!WORKSPACE) throw new Error('RDT_WORKSPACE 必填：独立测试工作区路径（禁止指向插件仓库）');
+const DSH_HOME = process.env.DSH_HOME;
+if (!DSH_HOME) throw new Error('DSH_HOME 必填：隔离 DSH_HOME 路径');
+
+/** 规范化路径用于重叠比较。 */
+function normalizePath(target) {
+  const normalized = resolve(target).replace(/\\+/g, '/').replace(/\/+$/, '');
+  return process.platform === 'win32' ? normalized.toLowerCase() : normalized;
+}
+
+/** 判断两个目录是否存在包含或相等关系。 */
+function overlaps(a, b) {
+  return a === b || a.startsWith(`${b}/`) || b.startsWith(`${a}/`);
+}
+
+if (overlaps(normalizePath(DSH_HOME), normalizePath(join(homedir(), '.dsh')))) {
+  throw new Error(`隔离校验失败：DSH_HOME (${DSH_HOME}) 不得与用户 ~/.dsh 重叠`);
+}
+if (overlaps(normalizePath(WORKSPACE), normalizePath(REPO))) {
+  throw new Error(`隔离校验失败：RDT_WORKSPACE (${WORKSPACE}) 严禁与插件仓库 (${REPO}) 重叠`);
+}
+
 const PLUGIN = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8')).name;
 /** 插件在界面上的显示名：宿主优先显示元数据标题，缺失时回落包名。 */
 const DISPLAY_NAMES = [
@@ -55,6 +79,8 @@ const LABELS = {
 };
 
 const results = [];
+const consoleErrors = [];
+const pageErrors = [];
 
 /** 运行一条用例并记录结果。 */
 async function check(label, fn) {
@@ -149,6 +175,12 @@ const browser = await chromium.launch({
 const context = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
 const page = await context.newPage();
 page.setDefaultTimeout(20000);
+page.on('console', (msg) => {
+  if (msg.type() === 'error') consoleErrors.push(msg.text());
+});
+page.on('pageerror', (err) => {
+  pageErrors.push(err?.stack ?? String(err));
+});
 
 try {
   const resp = await page.goto(url, { waitUntil: 'domcontentloaded' });
@@ -158,10 +190,9 @@ try {
   console.log('GUI 已加载', JSON.stringify({ welcome: dismissed }));
 
   await check('C1 对话冒烟：工具卡片与回复', async () => {
-    // 工作区未就绪时先选择测试仓库
     const placeholder = await composer(page).getAttribute('placeholder');
     if (placeholder && /选择.*工作区|Choose a workspace/.test(placeholder)) {
-      await page.getByRole('button', { name: LABELS.workspace[0] }).first().click();
+      await clickLabel(page, LABELS.workspace, false);
       await page.waitForTimeout(1500);
       await page.getByRole('treeitem').first().click();
       await page.waitForTimeout(2000);
@@ -170,14 +201,12 @@ try {
     await box.click();
     await box.fill('ECHO_CASE:gui');
     await clickLabel(page, LABELS.send, false);
-    // 前缀由持久化配置决定，只断言回显形状
     await page
       .getByText(/mock：工具返回 \[[^\]]+\]/)
       .first()
       .waitFor({ timeout: 60000 });
     await page.screenshot({ path: join(shots, 'c1-reply.png'), fullPage: true });
 
-    // 展开本轮，读取工具卡片
     const turn = page.getByText(LABELS.turn).last();
     if (await turn.count()) {
       await turn.click();
@@ -212,12 +241,9 @@ try {
 
   await check('C2 插件页：被测插件已安装且启用', async () => {
     await openPluginsPage(page);
-    // 插件清单首次加载要读取整个宿主包树，可能超过 10 秒；等到已安装区出现再断言
     await page.getByText(LABELS.installed[0], { exact: false }).first().waitFor({ timeout: 60000 });
-    // 插件卡片以包名标记，显示名随语言与元数据变化
     const card = page.locator(`[data-plugin-package="${PLUGIN}"]`);
     await card.waitFor({ state: 'visible', timeout: 60000 });
-    // 宿主用 role=switch 的控件承载启用状态，aria-label 为「启用 <显示名>」
     const toggle = card.getByRole('switch');
     if (!(await toggle.count())) throw new Error(`${PLUGIN} 没有启用开关`);
     const enabled = (await toggle.first().getAttribute('aria-checked')) === 'true';
@@ -232,14 +258,12 @@ try {
     if ((await toggle.getAttribute('aria-checked')) !== 'true')
       throw new Error('demo 开关初始应为开');
     const prefix = await configControl(page, LABELS.prefixLabel);
-    // 取一个与当前值不同的前缀，重复运行也能观察到变化
     const current = await prefix.inputValue();
     const next = current === 'gui' ? 'gui2' : 'gui';
     await prefix.fill(next);
     const save = await configControl(page, LABELS.save, 'button');
     if (await save.isDisabled()) throw new Error('改前缀后保存按钮应可用');
     await save.click();
-    // 宿主异步写盘，最多轮询 15 秒
     let patch = '';
     for (let waited = 0; waited < 15000; waited += 500) {
       await page.waitForTimeout(500);
@@ -249,14 +273,12 @@ try {
     if (!patch.includes(`prefix: ${next}`)) throw new Error(`cordis.patch.yml 未写入 ${next}`);
     await page.screenshot({ path: join(shots, 'c4-config.png'), fullPage: true });
 
-    // 不重启 GUI：新会话的工具回显已使用新前缀
     await sendEcho(page, next);
     await page.screenshot({ path: join(shots, 'c4-echo.png'), fullPage: true });
     return { prefix: next, patch: 'cordis.patch.yml' };
   });
 
   await check('C5 空白前缀被拒绝，无效草稿不写入', async () => {
-    /** profile 补丁里写入的前缀。 */
     const storedPrefix = () => {
       const patch = readFileSync(join(root, 'cordis.patch.yml'), 'utf8');
       return /^\s*prefix:\s*(.*)$/m.exec(patch)?.[1] ?? '';
@@ -275,11 +297,22 @@ try {
       throw new Error(`空白草稿改变了配置：${before} -> ${storedPrefix()}`);
     await page.screenshot({ path: join(shots, 'c5-invalid.png'), fullPage: true });
 
-    // 保存合法前缀，保证重复运行时的初始状态稳定
     await prefix.fill('rdt');
     await save.click();
     await page.waitForTimeout(2500);
     return { invalidRejected: true, restored: 'rdt' };
+  });
+
+  await check('C6 浏览器控制台与页面零报错', async () => {
+    if (consoleErrors.length > 0 || pageErrors.length > 0) {
+      throw new Error(
+        `控制台报错 ${consoleErrors.length} 条，pageerror ${pageErrors.length} 条：${[
+          ...consoleErrors,
+          ...pageErrors,
+        ].join(' | ')}`,
+      );
+    }
+    return { consoleErrors: 0, pageErrors: 0 };
   });
 } catch (e) {
   console.error(e);

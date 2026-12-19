@@ -6,13 +6,15 @@
 
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
+| `setup-env.sh` 报版本锁定错误 | `package.json` 的 `@deepseek-ai/dsh-*` 版本不唯一，或 `RDT_DSH_VERSION` 与其不一致 | 确保 `package.json` 全部 `@deepseek-ai/dsh-*` 锁定同一确切版本，并移除不匹配的 `RDT_DSH_VERSION` |
+| `setup-env.sh` 或 `register-workspace.mjs` 报隔离校验失败 | `DSH_HOME` 指向 `~/.dsh`，或测试工作区与插件仓库/worktree 重叠 | 使用 `setup-env.sh --export` 生成的默认临时目录，勿将仓库目录作为工作区 |
 | 本地宿主启动报 `user patch-layer watching requires the Cordis HMR service` | 旧版宿主的依赖按 caret 范围解析到之后发布的不兼容版本 | `setup-env.sh` 用 `npm i --before=<宿主发布时间>` 安装。手动安装时同样加这个参数 |
-| 驱动报 `readEnv`、`reading 'session'` 等 TypeError | 加载了全局宿主而非本地宿主 | 先执行 `setup-env.sh` 打印的 `export PATH=... RDT_DSH_PKG=...` |
-| 启动报 `.credentials.yaml must be a string` | 旧版宿主读取了新版宿主写的凭据文件 | 隔离配置把 `credentials.path` 指向 profile 目录 |
+| 驱动报 `RDT_DSH_PKG 必填` 或 TypeError | 未导入隔离环境变量 | 先执行 `eval "$(bash .dsh/skills/real-device-test/scripts/setup-env.sh --export "$(pwd)")"` |
+| 启动报 `.credentials.yaml must be a string` | 旧版宿主读取了新版宿主写的凭据文件 | 隔离配置把 `credentials.path` 指向独立 profile 目录 |
 | 旧版宿主报 `profile does not exist` | 旧版没有 `--from-default-profile` | `setup-env.sh` 按 web 模板写 profile 的 `package.json` |
 | mock provider 加载失败 | 旧版 loader 不接受裸路径 | 插件行的 `name` 用 `file:///` 开头的 URL |
-| GUI 启动报 `EADDRINUSE`，多个插件未激活 | GUI 端口被残留进程占用 | `gui-up.sh` 启动前会结束占用端口的进程 |
-| 安装过程很慢 | 宿主依赖数百个包 | 首次安装需要数十分钟，之后复用 `~/.dsh-local` |
+| GUI 期望端口被占用 | 其他进程正在监听该端口 | `gui-up.sh` 用 Node 检测占用后自动改为 `--port 0`，以导出的 `$RDT_GUI_PORT` 为准 |
+| 首次隔离宿主安装耗时较长 | 宿主依赖数百个包 | 首次在临时缓存目录安装需等待拉取，同版本后续复用 `<RDT_HOST_CACHE>/dsh-<版本>` |
 
 ## 宿主契约
 

@@ -20,7 +20,7 @@ Generate `specs/<NNN>-<name>/tasks.md` organized by phase and user story from th
    - Assign sequential IDs starting at `T001`.
    - Add `[P]` only when tasks touch different files and have all prerequisites satisfied.
    - Add `[USn]` strictly on tasks inside User Story phases.
-   - Place test tasks before their corresponding implementation tasks when the spec or user requests tests.
+   - Place test tasks before their corresponding implementation tasks in accordance with `.specify/constitution.md` Principle II.
    - Cite `data-model.md` and each exact `Entity.field` in at least one implementing task whenever `data-model.md` defines constrained fields. State additional task-specific narrowing only when it extends the canonical rule consistently.
    - Verify every task has an exact file path and every constrained-field citation resolves.
 

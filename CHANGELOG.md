@@ -4,6 +4,10 @@
 
 ### Changed
 
+- 升级项目宪章至 v3.0.0：重定义原则 II（五项测试原则）、原则 IV 交付门禁统一为 `pnpm format && pnpm run full-check`、新增原则 VII（脚本输出克制）并在 Governance 补充 Spec 阶段测试门禁表，同步更新模板、技能与文档
+- 重构测试套件：移除 7 个非插件脚本、静态元数据、前端伪渲染与产物模拟测试文件，精简 `tests/helpers.ts` 与 `tests/support/primitives.ts`，由 `tsdown.config.ts` 与 `package.json` `exports` 单一事实源派生全量构建产物并回归 `package-pack`，`dependency-versions.test.ts` 改用 `yaml` 解析
+- 重构 `.dsh/skills/real-device-test/` 强制四重隔离（同版本独立 `@deepseek-ai/dsh`、独立 `DSH_HOME`、独立 profile 与独立非仓库 `test-workspace`），新增 `gui-down.sh`、补强浏览器控制台零报错断言并修复 `run-test.mjs` 异常分支重复执行缺陷
+- 调整 `package.json` 的 `release` 脚本顺序为先 `pnpm format && pnpm run full-check` 再 `npm version patch`
 - 精简全部 `speckit-*` skill，删除 `speckit-checklist`、`checklist-template.md` 与 `checklists/requirements.md`；将 `speckit-clarify` 改造为通用提问规则（提问前查本地并带行号引用上下文，不限题数与轮次，禁止条件依赖问题，选择题先选项表后推荐），由 `speckit-specify` 与 `speckit-plan` 引用；`speckit-specify` 新增 `research.md` 探索与 `references/` 外部文档/UI 缓存；主流程精简为 7 步，检查点设在 `specify`、`plan` 与 `implement` 完成后，同步更新 `AGENTS.md`、`docs/development.md`、`docs/template-conversion.md` 与 `plan-template.md`
 - 9 个核心 Spec Kit skill 与 5 个产物模板对齐官方 Spec Kit `1.5.2.dev0` 主流程（含 `tasks` / `analyze` 的 `data-model.md` 受约束字段引用与漂移检测及 `plan-template.md` 相对链接），保留去 CLI 外壳、去 hooks 与按分支定位的本地形态；人工检查点收敛为 `speckit-clarify` 完成后与 `speckit-implement` 完成后两处；`speckit-intake` 精简为纯记录与分流 skill 并从其余 11 个 skill 中解耦；同步精简 `AGENTS.md` 与 `docs/development.md`
 - 实机测试 `gui-up.sh` 在期望端口被占用时不再终止占用进程，改为由系统分配空闲端口并从启动日志导出实际端口为 `RDT_GUI_PORT`；新增 `tests/gui-up.test.ts`，同步 `real-device-test` skill 的端口说明
@@ -51,6 +55,8 @@
 
 ### Added
 
+- `.specify/scripts/wait-pr-checks.sh`、`wait-pr-merge.sh`、`wait-ci-run.sh`：非 TTY 安全的克制输出轮询脚本，替代 `gh pr checks --watch` 与 `gh run watch`
+- `.dsh/skills/real-device-test/scripts/gui-down.sh`：按 `gui.pid` 精确停止隔离实机 GUI 进程树
 - `docs/template-conversion.md`：变更类别、模板变更要求与模板转化步骤
 - `tests/dependency-versions.test.ts`：回归 `dsh-*` 依赖版本一致与 `minimumReleaseAgeExclude` 条目
 - `.specify/scripts/sync-main.sh`：检查主工作区并快进 `main` 到 `origin/main`

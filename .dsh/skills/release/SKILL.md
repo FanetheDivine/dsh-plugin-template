@@ -17,7 +17,7 @@ disable-model-invocation: true
 
 2. 确认 `CHANGELOG.md` 的 `## Unreleased` 下有待发布条目。没有条目时停止，请用户补充。
 3. 运行 `pnpm run release`。脚本依次完成：
-   1. `pnpm check` 与 `pnpm format`。
+   1. `pnpm format` 与 `pnpm run full-check`。
    2. `npm version patch`，升级版本并打 tag。
    3. 把 CHANGELOG 归档到 `changelogs/`。
    4. push 分支与 tag。
@@ -25,7 +25,7 @@ disable-model-invocation: true
 
    ```sh
    gh run list --limit 3
-   gh run watch <run-id> --exit-status
+   .specify/scripts/wait-ci-run.sh <run-id>
    ```
 
 5. 确认 npm 上的版本与 `package.json` 一致：
@@ -43,7 +43,7 @@ disable-model-invocation: true
 
 | 现象 | 处理 |
 | --- | --- |
-| `pnpm check` 失败 | 停止发布，报告错误。版本号尚未改动 |
+| `pnpm run full-check` 失败 | 停止发布，报告错误。版本号尚未改动 |
 | push 失败 | 报告错误，请用户确认远程权限后重试 `git push && git push --tags` |
 | CI 的 publish 失败 | 报告日志。常见原因是 npm 的 Trusted Publisher 没有绑定本仓库 |
 | npm 版本未更新 | npm 同步有延迟，等待一分钟后重查 |
