@@ -16,9 +16,9 @@
 
 **Purpose**: 安装 `yaml` 开发依赖、导出 `tsdown.config.ts` 单一事实源并调整 `vitest.config.ts` 与 `package.json` 发版脚本，为全部后续阶段提供基础。
 
-- [ ] T001 更新 `package.json`：在 `devDependencies` 添加 `"yaml": "^2.9.1"`，将 `scripts.release` 调整为 `pnpm format && pnpm run full-check && npm version patch && node scripts/release-archive.mjs && git push && git push --tags`，运行 `pnpm install` 同步 `pnpm-lock.yaml`
-- [ ] T002 [P] 更新 `tsdown.config.ts`：导出 `HOST_ENTRIES`（`{ index: 'src/index.ts' }`）与 `CLIENT_BUNDLE_FILES`（`['client.js']`）作为构建产物单一事实源
-- [ ] T003 [P] 更新 `vitest.config.ts`：`DIST_TESTS` 仅保留 `['tests/package-pack.test.ts']`，在 `test` 中启用 `clearMocks: true` 与 `restoreMocks: true`
+- [X] T001 更新 `package.json`：在 `devDependencies` 添加 `"yaml": "^2.9.1"`，将 `scripts.release` 调整为 `pnpm format && pnpm run full-check && npm version patch && node scripts/release-archive.mjs && git push && git push --tags`，运行 `pnpm install` 同步 `pnpm-lock.yaml`
+- [X] T002 [P] 更新 `tsdown.config.ts`：导出 `HOST_ENTRIES`（`{ index: 'src/index.ts' }`）与 `CLIENT_BUNDLE_FILES`（`['client.js']`）作为构建产物单一事实源
+- [X] T003 [P] 更新 `vitest.config.ts`：`DIST_TESTS` 仅保留 `['tests/package-pack.test.ts']`，在 `test` 中启用 `clearMocks: true` 与 `restoreMocks: true`
 
 **Checkpoint**: 依赖锁文件与构建/测试配置就绪。
 

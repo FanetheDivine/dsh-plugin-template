@@ -6,7 +6,7 @@ import { defineConfig } from 'vitest/config';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 
 /** 读取 dist 的产物测试，由 build 末尾的 test:dist 执行。 */
-const DIST_TESTS = ['tests/client-bundle.test.ts', 'tests/package-pack.test.ts'];
+const DIST_TESTS = ['tests/package-pack.test.ts'];
 
 export default defineConfig({
   resolve: {
@@ -21,6 +21,8 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    clearMocks: true,
+    restoreMocks: true,
     // worktrees/ contains full checkouts; exclude them from test discovery.
     exclude: ['worktrees/**', 'node_modules/**'],
     projects: [
