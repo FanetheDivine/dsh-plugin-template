@@ -4,6 +4,7 @@
 
 ### Changed
 
+- 精简全部 `speckit-*` skill，删除 `speckit-checklist`、`checklist-template.md` 与 `checklists/requirements.md`；将 `speckit-clarify` 改造为通用提问规则（提问前查本地并带行号引用上下文，不限题数与轮次，禁止条件依赖问题，选择题先选项表后推荐），由 `speckit-specify` 与 `speckit-plan` 引用；`speckit-specify` 新增 `research.md` 探索与 `references/` 外部文档/UI 缓存；主流程精简为 7 步，检查点设在 `specify`、`plan` 与 `implement` 完成后，同步更新 `AGENTS.md`、`docs/development.md`、`docs/template-conversion.md` 与 `plan-template.md`
 - 9 个核心 Spec Kit skill 与 5 个产物模板对齐官方 Spec Kit `1.5.2.dev0` 主流程（含 `tasks` / `analyze` 的 `data-model.md` 受约束字段引用与漂移检测及 `plan-template.md` 相对链接），保留去 CLI 外壳、去 hooks 与按分支定位的本地形态；人工检查点收敛为 `speckit-clarify` 完成后与 `speckit-implement` 完成后两处；`speckit-intake` 精简为纯记录与分流 skill 并从其余 11 个 skill 中解耦；同步精简 `AGENTS.md` 与 `docs/development.md`
 - 实机测试 `gui-up.sh` 在期望端口被占用时不再终止占用进程，改为由系统分配空闲端口并从启动日志导出实际端口为 `RDT_GUI_PORT`；新增 `tests/gui-up.test.ts`，同步 `real-device-test` skill 的端口说明
 - `AGENTS.md` 主流程新增「关于 `speckit-intake` 的说明」，intake 触发覆盖用户、子代理汇报与自行发现并说明 `issues.md`；`speckit-analyze` 触发条件删除 issue 次数与 `issues.md` 总数阈值，只保留用户要求与变更范围广两条

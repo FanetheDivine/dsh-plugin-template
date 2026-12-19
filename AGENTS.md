@@ -42,22 +42,15 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
 
 ## 主流程
 
-| 步骤 | skill | 触发条件 |
+| 步骤 | skill | 说明 |
 | --- | --- | --- |
-| 1 | `speckit-worktree-create` | 必做 |
-| 2 | `speckit-specify` | 必做 |
-| 3 | `speckit-clarify` | 必做；完成后等待用户检查规格 |
-| 4 | `speckit-plan` | 必做 |
-| 5 | `speckit-tasks` | 必做 |
-| 6 | `speckit-analyze` | 按需；变更涉及范围广或改动较多时改为必做 |
-| 7 | `speckit-implement` | 必做；完成后等待用户验收 |
-| 8 | `speckit-worktree-finish` | 用户验收或放弃后执行 |
-| — | `speckit-intake` | 处理 `issue` 时 |
-
-## 检查点与交互
-
-- 主流程只在两处暂停等待用户确认：`speckit-clarify` 完成后确认规格，以及 `speckit-implement` 完成后验收交付。
-- 向用户提问前先查阅代码库与项目文档，能直接确认的事实直接采用。
+| 1 | `speckit-worktree-create` |  |
+| 2 | `speckit-specify` |  |
+| 3 | `speckit-plan` |  |
+| 4 | `speckit-tasks` |  |
+| 5 | `speckit-analyze` | 按需；变更涉及范围广或改动较多时改为必做 |
+| 6 | `speckit-implement` |  |
+| 7 | `speckit-worktree-finish` | 用户验收或放弃后执行 |
 
 ## 关于 `issue` 的说明
 
@@ -67,10 +60,11 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
 - 用户或子代理提出缺陷
 - 用户希望调整需求或增加需求
 
-处理 `issue` 时使用 `speckit-intake` 将问题记录在 `issues.md`，并按类型分流到 `speckit-converge` 或 `speckit-specify`。
+处理 `issue` 时 MUST 遵循 `speckit-intake` 的流程。
 
 ## 提交规则
 
+- 主流程的每个步骤结束后 MUST commit。
 - `tasks.md` 的每个实施阶段 MUST 对应一个 commit，包含本阶段产出与对应任务的 `[X]` 勾选。
 - 已提交的 commit 禁止使用 `git reset` 或交互式 rebase 抹除。
 
