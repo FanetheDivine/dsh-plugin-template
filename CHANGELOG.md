@@ -4,6 +4,7 @@
 
 ### Changed
 
+- 9 个核心 Spec Kit skill 与 5 个产物模板对齐官方 Spec Kit `1.5.2.dev0` 主流程（含 `tasks` / `analyze` 的 `data-model.md` 受约束字段引用与漂移检测及 `plan-template.md` 相对链接），保留去 CLI 外壳、去 hooks 与按分支定位的本地形态；人工检查点收敛为 `speckit-clarify` 完成后与 `speckit-implement` 完成后两处；`speckit-intake` 精简为纯记录与分流 skill 并从其余 11 个 skill 中解耦；同步精简 `AGENTS.md` 与 `docs/development.md`
 - 实机测试 `gui-up.sh` 在期望端口被占用时不再终止占用进程，改为由系统分配空闲端口并从启动日志导出实际端口为 `RDT_GUI_PORT`；新增 `tests/gui-up.test.ts`，同步 `real-device-test` skill 的端口说明
 - `AGENTS.md` 主流程新增「关于 `speckit-intake` 的说明」，intake 触发覆盖用户、子代理汇报与自行发现并说明 `issues.md`；`speckit-analyze` 触发条件删除 issue 次数与 `issues.md` 总数阈值，只保留用户要求与变更范围广两条
 - 精简 `.specify/`：只保留宪章、5 个产物模板、6 个 worktree 脚本与 `worktree-config.yml`，布局改为 `constitution.md`、`worktree-config.yml`、`templates/`、`scripts/`；删除 hook 配置、上游 bash 脚本、integration 清单、workflow 与 `init-options.json`
