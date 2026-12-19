@@ -11,13 +11,13 @@ Deliver the accepted feature via PR and clean up the worktree, or discard it in 
 
 Require explicit user acceptance before starting, and run inside `WORKTREE_PATH`:
 
-1. Run `pnpm format && pnpm check` and fix any failures. Add an entry under `## Unreleased` in `CHANGELOG.md` if missing.
+1. Satisfy the delivery gate in `.specify/constitution.md` Principles II and IV (`pnpm format && pnpm run full-check`, plus isolated real-device verification when frontend or host-communication behavior changed) and fix any failures. Add an entry under `## Unreleased` in `CHANGELOG.md` if missing.
 
 2. Sync the base branch:
    ```sh
    .specify/scripts/sync-baseline.sh --json
    ```
-   - `MERGED=true`: re-run `pnpm format && pnpm check`.
+   - `MERGED=true`: re-run `pnpm format && pnpm run full-check`.
    - Exit 3: resolve merge conflicts, commit, and rerun until exit 0.
    - Exit 1: report the error and stop.
 
@@ -38,24 +38,13 @@ Require explicit user acceptance before starting, and run inside `WORKTREE_PATH`
 
 6. Run the CI wait as a background job with no deadline. Keep at most one wait job active at a time:
    ```sh
-   gh pr checks "<PR>" --watch --fail-fast --interval 15
+   .specify/scripts/wait-pr-checks.sh "<PR>"
    ```
-   On non-zero exit, inspect `gh pr checks "<PR>"`, fix the issue, and restart from step 2.
+   On non-zero exit, inspect the failed check output or `gh pr checks "<PR>"`, fix the issue, and restart from step 2.
 
 7. Run the merge and feedback wait as a background job. Leave merging the PR to the reviewer:
    ```sh
-   base=$(gh pr view "<PR>" --json reviews,comments --jq '(.reviews | length) + (.comments | length)')
-   start=$(date +%s)
-   while :; do
-     snapshot=$(gh pr view "<PR>" --json state,mergedAt,mergeable,reviewDecision,reviews,comments --template '{{.state}}|{{if .mergedAt}}{{.mergedAt}}{{else}}none{{end}}|{{.mergeable}}|{{.reviewDecision}}|{{len .reviews}}|{{len .comments}}')
-     IFS='|' read -r state merged_at mergeable review_decision reviews comments <<<"$snapshot"
-     if [[ "$state" == "MERGED" ]]; then echo MERGED; break; fi
-     if [[ "$state" == "CLOSED" ]]; then echo "CLOSED $merged_at"; break; fi
-     if [[ "$mergeable" == "CONFLICTING" ]]; then echo CONFLICTING; break; fi
-     if [[ "$review_decision" == "CHANGES_REQUESTED" ]]; then echo FEEDBACK; break; fi
-     if (( reviews + comments > base )); then echo FEEDBACK; break; fi
-     if (( $(date +%s) - start < 300 )); then sleep 10; else sleep 30; fi
-   done
+   .specify/scripts/wait-pr-merge.sh "<PR>"
    ```
    - `MERGED`: run Cleanup with `--merged`.
    - `CLOSED ...`: report and stop.

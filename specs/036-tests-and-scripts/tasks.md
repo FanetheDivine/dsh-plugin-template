@@ -82,11 +82,11 @@
 
 **Independent Test**: 逐文件核查宪章、模板、技能与文档无冲突、无失效路径引用且无跨文档复述。
 
-- [ ] T023 [US4] 升级 `.specify/constitution.md` 至 v3.0.0：重构原则 II 为「测试原则（不可协商）」五项条款；更新原则 IV 交付门禁为 `pnpm format && pnpm run full-check`；新增原则 VII「脚本输出克制」；在 Governance 增加「Spec 阶段测试门禁」对照表；更新 Sync Impact Report 与版本行
-- [ ] T024 [P] [US4] 更新 `.specify/templates/tasks-template.md` 与 `.dsh/skills/speckit-tasks/SKILL.md`：移除 `Tests are OPTIONAL` 与按需写测试的冲突表述
-- [ ] T025 [P] [US4] 更新 `.dsh/skills/speckit-worktree-finish/SKILL.md` 与 `.dsh/skills/release/SKILL.md`：交付门禁引用 `.specify/constitution.md` 原则 IV 与原则 II，将 CI 等待、合并等待与发版 CI 等待改为调用 `.specify/scripts/wait-pr-checks.sh`、`wait-pr-merge.sh` 与 `wait-ci-run.sh`
-- [ ] T026 [P] [US4] 更新 `.dsh/skills/real-device-test/SKILL.md`、`.dsh/skills/real-device-test/references/cases.md` 与 `.dsh/skills/real-device-test/references/pitfalls.md`：同步四重隔离约束、`--export`、`gui-down.sh` 与排障说明
-- [ ] T027 [P] [US4] 更新 `docs/development.md`、`docs/i18n.md` 与 `docs/known-risks.md`：按 `data-model.md` 第 4 节单一归属映射清除失效测试文件与 `~/.dsh-local` 引用，同步测试分层、命令清单、新增轮询脚本清单与文件地图
+- [X] T023 [US4] 升级 `.specify/constitution.md` 至 v3.0.0：重构原则 II 为「测试原则（不可协商）」五项条款；更新原则 IV 交付门禁为 `pnpm format && pnpm run full-check`；新增原则 VII「脚本输出克制」；在 Governance 增加「Spec 阶段测试门禁」对照表；更新 Sync Impact Report 与版本行
+- [X] T024 [P] [US4] 更新 `.specify/templates/tasks-template.md` 与 `.dsh/skills/speckit-tasks/SKILL.md`：移除 `Tests are OPTIONAL` 与按需写测试的冲突表述
+- [X] T025 [P] [US4] 更新 `.dsh/skills/speckit-worktree-finish/SKILL.md` 与 `.dsh/skills/release/SKILL.md`：交付门禁引用 `.specify/constitution.md` 原则 IV 与原则 II，将 CI 等待、合并等待与发版 CI 等待改为调用 `.specify/scripts/wait-pr-checks.sh`、`wait-pr-merge.sh` 与 `wait-ci-run.sh`
+- [X] T026 [P] [US4] 更新 `.dsh/skills/real-device-test/SKILL.md`、`.dsh/skills/real-device-test/references/cases.md` 与 `.dsh/skills/real-device-test/references/pitfalls.md`：同步四重隔离约束、`--export`、`gui-down.sh` 与排障说明
+- [X] T027 [P] [US4] 更新 `docs/development.md`、`docs/i18n.md` 与 `docs/known-risks.md`：按 `data-model.md` 第 4 节单一归属映射清除失效测试文件与 `~/.dsh-local` 引用，同步测试分层、命令清单、新增轮询脚本清单与文件地图
 
 **Checkpoint**: 全部治理文档与技能口径一致、零失效引用。
 
