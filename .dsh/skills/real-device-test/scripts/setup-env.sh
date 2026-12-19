@@ -1,148 +1,294 @@
 #!/bin/bash
-# 搭建实机测试环境：对齐宿主版本、创建 profile、安装插件、写隔离配置、复制驱动脚本、注册工作区。
-# 用法：bash setup-env.sh <插件仓库绝对路径> [profile名]
-# 前置：仓库已运行 pnpm i && pnpm check，dist/index.mjs 存在。
+# 搭建完全隔离的实机测试环境：
+# 1. 从仓库 package.json 解析锁定的 @deepseek-ai/dsh-* 版本，在隔离临时缓存目录安装同版本 @deepseek-ai/dsh。
+# 2. 在临时目录创建独立 DSH_HOME、独立 profile 与独立 test-workspace，严禁触碰 ~/.dsh 或将仓库作为工作区。
+# 用法：
+#   bash setup-env.sh <插件仓库绝对路径> [profile名]
+#   eval "$(bash setup-env.sh --export <插件仓库绝对路径> [profile名])"
 set -euo pipefail
-REPO_IN=${1:?用法: bash setup-env.sh <插件仓库绝对路径> [profile名]}
-REPO=$(cygpath -m "$REPO_IN")   # D:/... 形式，供 node 与 dsh 使用
-REPO_U=$(cygpath -u "$REPO_IN") # /d/... 形式，供 bash 使用
+
+EXPORT_MODE=0
+if [ "${1:-}" = "--export" ]; then
+  EXPORT_MODE=1
+  shift
+fi
+
+log() {
+  if [ "$EXPORT_MODE" = "1" ]; then
+    printf '%s\n' "$*" >&2
+  else
+    printf '%s\n' "$*"
+  fi
+}
+
+to_host_path() {
+  if command -v cygpath >/dev/null 2>&1; then
+    cygpath -m "$1"
+  else
+    node -e "process.stdout.write(require('node:path').resolve(process.argv[1]))" "$1"
+  fi
+}
+
+to_posix_path() {
+  if command -v cygpath >/dev/null 2>&1; then
+    cygpath -u "$1"
+  else
+    node -e "process.stdout.write(require('node:path').resolve(process.argv[1]))" "$1"
+  fi
+}
+
+REPO_IN=${1:?用法: bash setup-env.sh [--export] <插件仓库绝对路径> [profile名]}
+REPO=$(to_host_path "$REPO_IN")
+REPO_U=$(to_posix_path "$REPO_IN")
 PLUGIN=$(node -p "require(process.argv[1]).name" "$REPO/package.json")
-PROFILE=${2:-rdt-$(date +%Y%m%d)}
-DSH_ROOT=$(cygpath -u "${DSH_HOME:-$HOME/.dsh}")
-PDIR_U="$DSH_ROOT/profiles/$PROFILE"
-PDIR=$(cygpath -m "$PDIR_U")
+PROFILE=${2:-rdt-$(date +%Y%m%d-%H%M%S)}
 SCRIPTS_DIR=$(cd "$(dirname "$0")" && pwd)
 
-echo "== 1/6 对齐宿主版本"
-# 默认取 @deepseek-ai/dsh-agent 的版本，RDT_DSH_VERSION 可指定其他宿主版本
-WANT=${RDT_DSH_VERSION:-$(node -p "require(process.argv[1]).devDependencies['@deepseek-ai/dsh-agent'] ?? ''" "$REPO/package.json")}
-WANT=${WANT#^}
-WANT=${WANT#\~}
-[ -n "$WANT" ] || { echo "package.json 缺少 @deepseek-ai/dsh-agent 依赖"; exit 1; }
-HAVE=$(dsh --version 2>/dev/null || echo "")
-HOST_ENV=""
-if [ "$HAVE" = "$WANT" ]; then
-  echo "使用全局 dsh $HAVE"
-else
-  LOCAL_U="$HOME/.dsh-local/dsh-$WANT"
-  # 依赖按宿主发布时间解析，避免 caret 范围拉到之后发布的不兼容版本；.rdt-pinned 标记已按此方式安装
-  if [ "$("$LOCAL_U/node_modules/.bin/dsh" --version 2>/dev/null)" != "$WANT" ] || [ ! -f "$LOCAL_U/.rdt-pinned" ]; then
-    echo "全局 dsh 为 ${HAVE:-未安装}，插件需要 $WANT，安装到 $LOCAL_U"
-    # 依赖包与本包可能分批发版，留 15 分钟余量，避免 --before 截断稍后发布同版本依赖
-    BEFORE=$(npm view "@deepseek-ai/dsh@$WANT" time --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const at=new Date(JSON.parse(s)[process.argv[1]]);process.stdout.write(new Date(at.getTime()+15*60000).toISOString())})" "$WANT")
-    rm -rf "$LOCAL_U"
-    mkdir -p "$LOCAL_U"
-    (cd "$LOCAL_U" && npm init -y >/dev/null && npm i --no-audit --no-fund --before="$BEFORE" "@deepseek-ai/dsh@$WANT")
-    echo "$BEFORE" >"$LOCAL_U/.rdt-pinned"
-  fi
-  export PATH="$LOCAL_U/node_modules/.bin:$PATH"
-  RDT_DSH_PKG="$(cygpath -m "$LOCAL_U")/node_modules/@deepseek-ai/dsh/package.json"
-  export RDT_DSH_PKG
-  HAVE=$(dsh --version)
-  [ "$HAVE" = "$WANT" ] || { echo "本地宿主版本为 $HAVE，期望 $WANT"; exit 1; }
-  HOST_ENV="export PATH=\"$LOCAL_U/node_modules/.bin:\$PATH\" RDT_DSH_PKG=$RDT_DSH_PKG"
-  echo "使用本地 dsh $HAVE"
+# 若位于 worktree 内，同步解析主仓库根目录一并纳入防重叠校验
+GIT_COMMON=$(git -C "$REPO_U" rev-parse --git-common-dir 2>/dev/null || true)
+PRIMARY_REPO=""
+if [ -n "$GIT_COMMON" ]; then
+  PRIMARY_REPO=$(node -e '
+const path = require("node:path");
+const common = path.resolve(process.argv[1], process.argv[2]);
+process.stdout.write(path.dirname(common));
+' "$REPO" "$GIT_COMMON")
 fi
 
-echo "== 2/6 检查 dist"
-[ -f "$REPO_U/dist/index.mjs" ] || { echo "缺少 dist/index.mjs，先在仓库运行 pnpm check"; exit 1; }
+TMP_HOST=$(node -e "process.stdout.write(require('node:os').tmpdir())")
+TMP_U=$(to_posix_path "$TMP_HOST")
+HOST_CACHE_U=${RDT_HOST_CACHE:+$(to_posix_path "$RDT_HOST_CACHE")}
+HOST_CACHE_U=${HOST_CACHE_U:-"$TMP_U/dsh-rdt-host"}
+RUN_ROOT_U=${RDT_RUN_ROOT:+$(to_posix_path "$RDT_RUN_ROOT")}
+RUN_ROOT_U=${RUN_ROOT_U:-"$TMP_U/dsh-rdt-runs/$PROFILE"}
 
-echo "== 3/6 创建 profile"
+DSH_HOME_U="$RUN_ROOT_U/dsh-home"
+DSH_HOME_HOST=$(to_host_path "$DSH_HOME_U")
+PDIR_U="$DSH_HOME_U/profiles/$PROFILE"
+PDIR=$(to_host_path "$PDIR_U")
+WORKSPACE_U="$RUN_ROOT_U/test-workspace"
+WORKSPACE_HOST=$(to_host_path "$WORKSPACE_U")
+HOST_CACHE_HOST=$(to_host_path "$HOST_CACHE_U")
+
+# 校验四重隔离不变量
+node -e '
+const path = require("node:path");
+const os = require("node:os");
+const norm = (p) => {
+  const r = path.resolve(p).replace(/\\+/g, "/").replace(/\/+$/, "");
+  return process.platform === "win32" ? r.toLowerCase() : r;
+};
+const overlaps = (a, b) => a === b || a.startsWith(b + "/") || b.startsWith(a + "/");
+const userDsh = norm(path.join(os.homedir(), ".dsh"));
+const isoHome = norm(process.argv[1]);
+const repo = norm(process.argv[2]);
+const ws = norm(process.argv[3]);
+const hostCache = norm(process.argv[4]);
+const primaryRepo = process.argv[5] ? norm(process.argv[5]) : "";
+const repoRoots = primaryRepo && primaryRepo !== repo ? [repo, primaryRepo] : [repo];
+
+if (overlaps(isoHome, userDsh)) {
+  console.error(`隔离校验失败：DSH_HOME (${isoHome}) 不得与用户目录 (${userDsh}) 重叠`);
+  process.exit(1);
+}
+if (overlaps(hostCache, userDsh)) {
+  console.error(`隔离校验失败：宿主缓存目录 (${hostCache}) 不得与用户目录 (${userDsh}) 重叠`);
+  process.exit(1);
+}
+for (const root of repoRoots) {
+  if (overlaps(ws, root)) {
+    console.error(`隔离校验失败：测试工作区 (${ws}) 严禁与项目仓库 (${root}) 重叠`);
+    process.exit(1);
+  }
+  if (overlaps(isoHome, root)) {
+    console.error(`隔离校验失败：DSH_HOME (${isoHome}) 严禁与项目仓库 (${root}) 重叠`);
+    process.exit(1);
+  }
+  if (overlaps(hostCache, root)) {
+    console.error(`隔离校验失败：宿主缓存目录 (${hostCache}) 严禁与项目仓库 (${root}) 重叠`);
+    process.exit(1);
+  }
+}
+' "$DSH_HOME_HOST" "$REPO" "$WORKSPACE_HOST" "$HOST_CACHE_HOST" "$PRIMARY_REPO"
+
+log "== 1/6 解析插件锁定 dsh 版本并准备隔离宿主"
+WANT=$(node -e '
+const fs = require("node:fs");
+const pkg = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+const versions = new Set();
+for (const field of ["dependencies", "devDependencies", "optionalDependencies"]) {
+  for (const [name, ver] of Object.entries(pkg[field] ?? {})) {
+    if (name.startsWith("@deepseek-ai/dsh-")) versions.add(String(ver));
+  }
+}
+if (versions.size !== 1) {
+  console.error(`package.json 中 @deepseek-ai/dsh-* 版本不唯一：${[...versions].join(", ")}`);
+  process.exit(1);
+}
+const [ver] = [...versions];
+if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(ver)) {
+  console.error(`@deepseek-ai/dsh-* 必须锁定确切版本，当前为：${ver}`);
+  process.exit(1);
+}
+process.stdout.write(ver);
+' "$REPO/package.json")
+
+if [ -n "${RDT_DSH_VERSION:-}" ] && [ "$RDT_DSH_VERSION" != "$WANT" ]; then
+  log "错误：RDT_DSH_VERSION ($RDT_DSH_VERSION) 与插件锁定版本 ($WANT) 不一致"
+  exit 1
+fi
+
+LOCAL_U="$HOST_CACHE_U/dsh-$WANT"
+LOCAL_HOST=$(to_host_path "$LOCAL_U")
+if [ "$("$LOCAL_U/node_modules/.bin/dsh" --version 2>/dev/null || true)" != "$WANT" ] || [ ! -f "$LOCAL_U/.rdt-pinned" ]; then
+  log "安装隔离宿主 @deepseek-ai/dsh@$WANT 到 $LOCAL_HOST"
+  BEFORE=$(npm view "@deepseek-ai/dsh@$WANT" time --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const at=new Date(JSON.parse(s)[process.argv[1]]);process.stdout.write(new Date(at.getTime()+15*60000).toISOString())})" "$WANT")
+  rm -rf "$LOCAL_U"
+  mkdir -p "$LOCAL_U"
+  INSTALL_LOG="$LOCAL_U/install.log"
+  if ! (cd "$LOCAL_U" && npm init -y >/dev/null && npm i --no-audit --no-fund --loglevel=error --before="$BEFORE" "@deepseek-ai/dsh@$WANT") >"$INSTALL_LOG" 2>&1; then
+    log "隔离宿主安装失败，日志尾部（$INSTALL_LOG）："
+    tail -n 30 "$INSTALL_LOG" >&2 || true
+    exit 1
+  fi
+  printf '%s\n' "$BEFORE" >"$LOCAL_U/.rdt-pinned"
+fi
+
+export PATH="$LOCAL_U/node_modules/.bin:$PATH"
+export DSH_HOME="$DSH_HOME_HOST"
+export RDT_DSH_PKG="$LOCAL_HOST/node_modules/@deepseek-ai/dsh/package.json"
+HAVE=$("$LOCAL_U/node_modules/.bin/dsh" --version)
+[ "$HAVE" = "$WANT" ] || { log "隔离宿主版本为 $HAVE，期望 $WANT"; exit 1; }
+log "隔离宿主就绪：dsh $HAVE（DSH_HOME=$DSH_HOME_HOST）"
+
+log "== 2/6 检查 dist 产物"
+[ -f "$REPO_U/dist/index.mjs" ] || { log "缺少 dist/index.mjs，请先在仓库运行 pnpm build"; exit 1; }
+
+log "== 3/6 创建独立隔离 profile ($PROFILE)"
+mkdir -p "$DSH_HOME_U/profiles"
 if [ -d "$PDIR_U" ]; then
-  echo "复用已有 profile $PROFILE"
-elif ! dsh --profile "$PROFILE" --from-default-profile web --dump-config >/dev/null 2>&1; then
-  # 旧版宿主没有 --from-default-profile，按其内置 web 模板写 profile 清单
-  echo "宿主不支持 --from-default-profile，按 web 模板创建"
-  mkdir -p "$PDIR_U"
-  node -e "require('fs').writeFileSync(process.argv[1], JSON.stringify({
-    name: 'dsh-profile-' + process.argv[2], private: true, dependencies: {},
-    dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app'] } },
-  }, null, 2) + '\n')" "$PDIR/package.json" "$PROFILE"
-fi
-
-echo "== 4/6 安装插件（链接到仓库，构建后热更新）"
-# 链接安装：profile 记录 link: 依赖，node_modules 指向仓库，HMR 监听仓库 dist 即可替换插件
-dsh plugin --profile "$PROFILE" add "$REPO"
-
-echo "== 5/6 写隔离配置并复制驱动脚本"
-# 预先确认宿主的欢迎弹窗：版本号须与宿主内置常量完全一致，旧版宿主没有该常量时跳过
-DSH_PKG=${RDT_DSH_PKG:-$(cygpath -m "$(npm root -g)")/@deepseek-ai/dsh/package.json}
-WELCOME=$(node -e "
-const r = require('module').createRequire(process.argv[1]);
-try {
-  const f = r.resolve('@deepseek-ai/dsh-client-ui-settings-models/package.json').replace(/package\.json$/, 'lib/types/onboarding-copy.d.ts');
-  const m = /WELCOME_NOTICE_VERSION = \"([^\"]+)\"/.exec(require('fs').readFileSync(f, 'utf8'));
-  process.stdout.write(m ? m[1] : '');
-} catch {}" "$DSH_PKG")
-WELCOME_PATCH=""
-[ -n "$WELCOME" ] && WELCOME_PATCH="- id: ui-settings-general
-  config:
-    welcomeNoticeVersion: \"$WELCOME\"
-"
-if grep -q "rdt-mock" "$PDIR_U/cordis.patch.yml" 2>/dev/null; then
-  echo "cordis.patch.yml 已含测试配置，保留"
-  # 补齐 HMR 监听；旧补丁可能只有 [] 占位，追加列表项前先去掉
-  if ! grep -q "id: hmr" "$PDIR_U/cordis.patch.yml"; then
-    grep -v '^\[\]$' "$PDIR_U/cordis.patch.yml" >"$PDIR_U/cordis.patch.yml.tmp"
-    cat >>"$PDIR_U/cordis.patch.yml.tmp" <<EOF
-- id: hmr
-  config:
-    root: ["$REPO/dist"]
-EOF
-    mv "$PDIR_U/cordis.patch.yml.tmp" "$PDIR_U/cordis.patch.yml"
-  fi
+  log "复用已有隔离 profile $PROFILE"
 else
-  cat >"$PDIR_U/cordis.patch.yml" <<EOF
-# 实机测试隔离配置：停用真实模型，会话与存储写入 profile 目录，mock provider 由末尾 insert 加载。
-- id: $PLUGIN
-  config:
-    prefix: rdt
-- id: hmr
-  config:
-    root: ["$REPO/dist"]
-- id: agent-default-model
-  config:
-    provider: mock
-    model: mock-model
-- id: llm-deepseek
-  disabled: true
-- id: llm-deepseek-account
-  disabled: true
-- id: llm-pi-ai
-  disabled: true
-- id: session-title-llm
-  disabled: true
-- id: session-persistence-jsonl
-  config:
-    root: $PDIR/test-sessions
-    compression: none
-- id: storage-json
-  config:
-    root: $PDIR/test-storage
-- id: credentials
-  config:
-    path: $PDIR/test-credentials.yaml
-${WELCOME_PATCH}- insert:
-    - id: rdt-mock
-      name: file:///$PDIR/mock-provider.mjs
-EOF
+  mkdir -p "$PDIR_U"
+  node -e '
+const fs = require("node:fs");
+fs.writeFileSync(process.argv[1], JSON.stringify({
+  name: "dsh-profile-" + process.argv[2],
+  private: true,
+  dependencies: {},
+  dsh: { profile: { bundles: ["@deepseek-ai/dsh-base", "@deepseek-ai/dsh-web-app"] } },
+}, null, 2) + "\n");
+' "$PDIR/package.json" "$PROFILE"
 fi
+
+log "== 4/6 链接安装当前插件仓库到隔离 profile"
+ADD_LOG="$PDIR_U/plugin-add.log"
+if ! "$LOCAL_U/node_modules/.bin/dsh" plugin --profile "$PROFILE" add "$REPO" >"$ADD_LOG" 2>&1; then
+  log "插件安装失败，日志尾部（$ADD_LOG）："
+  tail -n 30 "$ADD_LOG" >&2 || true
+  exit 1
+fi
+
+log "== 5/6 写隔离配置并复制驱动脚本"
+WELCOME=$(node -e '
+const r = require("node:module").createRequire(process.argv[1]);
+try {
+  const f = r.resolve("@deepseek-ai/dsh-client-ui-settings-models/package.json").replace(/package\.json$/, "lib/types/onboarding-copy.d.ts");
+  const m = /WELCOME_NOTICE_VERSION = "([^"]+)"/.exec(require("node:fs").readFileSync(f, "utf8"));
+  process.stdout.write(m ? m[1] : "");
+} catch {}
+' "$RDT_DSH_PKG")
+
+node -e '
+const fs = require("node:fs");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+
+const [patchFile, plugin, repo, pdir, welcome] = process.argv.slice(1);
+const q = (s) => JSON.stringify(s);
+const lines = [
+  "# 实机测试隔离配置：停用真实模型，会话与存储写入独立 profile 目录，mock provider 由末尾 insert 加载。",
+  `- id: ${plugin}`,
+  "  config:",
+  "    prefix: rdt",
+  "- id: hmr",
+  "  config:",
+  `    root: [${q(path.join(repo, "dist").replace(/\\/g, "/"))}]`,
+  "- id: agent-default-model",
+  "  config:",
+  "    provider: mock",
+  "    model: mock-model",
+  "- id: llm-deepseek",
+  "  disabled: true",
+  "- id: llm-deepseek-account",
+  "  disabled: true",
+  "- id: llm-pi-ai",
+  "  disabled: true",
+  "- id: session-title-llm",
+  "  disabled: true",
+  "- id: session-persistence-jsonl",
+  "  config:",
+  `    root: ${q(path.join(pdir, "test-sessions").replace(/\\/g, "/"))}`,
+  "    compression: none",
+  "- id: storage-json",
+  "  config:",
+  `    root: ${q(path.join(pdir, "test-storage").replace(/\\/g, "/"))}`,
+  "- id: credentials",
+  "  config:",
+  `    path: ${q(path.join(pdir, "test-credentials.yaml").replace(/\\/g, "/"))}`,
+];
+if (welcome) {
+  lines.push(
+    "- id: ui-settings-general",
+    "  config:",
+    `    welcomeNoticeVersion: ${q(welcome)}`,
+  );
+}
+const mockUrl = pathToFileURL(path.resolve(pdir, "mock-provider.mjs")).href;
+lines.push(
+  "- insert:",
+  "    - id: rdt-mock",
+  `      name: ${q(mockUrl)}`,
+  "",
+);
+fs.writeFileSync(patchFile, lines.join("\n"), "utf8");
+' "$PDIR/cordis.patch.yml" "$PLUGIN" "$REPO" "$PDIR" "$WELCOME"
+
 mkdir -p "$PDIR_U/test-sessions" "$PDIR_U/test-storage" "$PDIR_U/shots"
 cp "$SCRIPTS_DIR/mock-provider.mjs" "$SCRIPTS_DIR/run-test.mjs" "$PDIR_U/"
 
-echo "== 6/6 注册测试工作区"
-node "$SCRIPTS_DIR/register-workspace.mjs" "$PDIR_U" "$REPO"
+log "== 6/6 创建并注册专用隔离测试工作区"
+rm -rf "$WORKSPACE_U"
+mkdir -p "$WORKSPACE_U/notes"
+cat >"$WORKSPACE_U/README.md" <<'EOF'
+# Real Device Test Workspace
 
-cat <<EOF
-
-环境就绪。依次执行：
-  ${HOST_ENV:-# 全局宿主，无需额外 env}
-  export RDT_PROFILE=$PROFILE RDT_PROFILE_DIR=$PDIR RDT_REPO=$REPO
-  cd $PDIR_U
-  node run-test.mjs                               # 后端用例
-  eval \$(bash $SCRIPTS_DIR/gui-up.sh $PROFILE)   # 启动 GUI 并导出 RDT_GUI_URL
-  cd $REPO_U && node $SCRIPTS_DIR/browser-test.mjs   # 浏览器用例
-browser-test.mjs 依赖仓库的 playwright，因此在仓库内运行。
-迭代：改代码后运行 pnpm build（或 pnpm dev），运行中的实例自动替换插件，无需重装或重启。
-结束：保存报告与截图后删除 profile：rm -rf $PDIR_U
+Isolated sample workspace for template plugin end-to-end verification.
 EOF
+cat >"$WORKSPACE_U/notes/hello.txt" <<'EOF'
+isolated workspace sample text
+EOF
+
+RDT_PRIMARY_REPO="$PRIMARY_REPO" node "$SCRIPTS_DIR/register-workspace.mjs" "$PDIR" "$WORKSPACE_HOST" "$REPO" >&2
+
+EXPORTS=$(cat <<EOF
+export PATH="$LOCAL_U/node_modules/.bin:\$PATH"
+export DSH_HOME="$DSH_HOME_HOST"
+export RDT_DSH_PKG="$RDT_DSH_PKG"
+export RDT_PROFILE="$PROFILE"
+export RDT_PROFILE_DIR="$PDIR"
+export RDT_REPO="$REPO"
+export RDT_WORKSPACE="$WORKSPACE_HOST"
+export RDT_RUN_ROOT="$(to_host_path "$RUN_ROOT_U")"
+EOF
+)
+
+if [ "$EXPORT_MODE" = "1" ]; then
+  printf '%s\n' "$EXPORTS"
+else
+  printf '\n隔离环境就绪。依次执行：\n%s\n' "$EXPORTS"
+  printf '  (cd "%s" && node run-test.mjs)\n' "$PDIR_U"
+  printf '  eval "$(bash "%s/gui-up.sh" "%s")"\n' "$SCRIPTS_DIR" "$PROFILE"
+  printf '  (cd "%s" && node "%s/browser-test.mjs")\n' "$REPO_U" "$SCRIPTS_DIR"
+  printf '  bash "%s/gui-down.sh" "%s"\n' "$SCRIPTS_DIR" "$PROFILE"
+fi
