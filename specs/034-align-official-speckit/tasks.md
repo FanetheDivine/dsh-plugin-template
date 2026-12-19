@@ -38,13 +38,13 @@ description: "Task list for aligning Spec Kit main flow to official 1.5.2.dev0 a
 
 **Independent Test**: 将 9 个核心 skill 与官方 `1.5.2.dev0` 逐文件 diff，确认除固定本地化适配（frontmatter、分支定位、本地模板/宪章路径、去 hooks、`clarify` 末尾检查点提示、`implement` 末尾 `/speckit-worktree-finish` 衔接）外 100% 一致
 
-- [ ] T004 [P] [US1] 按官方 `1.5.2.dev0` 重写 `.dsh/skills/speckit-specify/SKILL.md`（保留 DSH frontmatter、去 hooks、按分支定位与直读 `.specify/templates/spec-template.md` 和 `.specify/constitution.md`）
-- [ ] T005 [P] [US1] 按官方 `1.5.2.dev0` 重写 `.dsh/skills/speckit-clarify/SKILL.md`（保留 DSH frontmatter、去 hooks、按分支定位，并在完成报告与 `Done When` 明确澄清后等待用户在对话中检查规格再进入 `/speckit-plan`）
-- [ ] T006 [P] [US1] 按官方 `1.5.2.dev0` 重写 `.dsh/skills/speckit-plan/SKILL.md`（保留 DSH frontmatter、去 hooks、按分支定位与直读 `.specify/templates/plan-template.md` 和 `.specify/constitution.md`）
-- [ ] T007 [P] [US1] 按官方 `1.5.2.dev0`（含 PR #5458 受约束字段引用与自检）更新 `.dsh/skills/speckit-tasks/SKILL.md`（移除审查门禁、`issues.md` 校验与增量冻结规则，保留分支定位）
-- [ ] T008 [P] [US1] 按官方 `1.5.2.dev0`（含 PR #5458 `data-model.md` 约束覆盖与漂移检测）更新 `.dsh/skills/speckit-analyze/SKILL.md`（保留分支定位与 `.specify/constitution.md`）
-- [ ] T009 [P] [US1] 按官方 `1.5.2.dev0` 更新 `.dsh/skills/speckit-implement/SKILL.md`（移除审查门禁、`issues.md` 过滤、阶段 commit 与回退耦合，保留分支定位与验收后 `/speckit-worktree-finish` 提示）
-- [ ] T010 [P] [US1] 按官方 `1.5.2.dev0`（含 PR #5785）核对并更新 `.dsh/skills/speckit-checklist/SKILL.md`、`.dsh/skills/speckit-constitution/SKILL.md` 与 `.dsh/skills/speckit-converge/SKILL.md`
+- [X] T004 [P] [US1] 按官方 `1.5.2.dev0` 重写 `.dsh/skills/speckit-specify/SKILL.md`（保留 DSH frontmatter、去 hooks、按分支定位与直读 `.specify/templates/spec-template.md` 和 `.specify/constitution.md`）
+- [X] T005 [P] [US1] 按官方 `1.5.2.dev0` 重写 `.dsh/skills/speckit-clarify/SKILL.md`（保留 DSH frontmatter、去 hooks、按分支定位，并在完成报告与 `Done When` 明确澄清后等待用户在对话中检查规格再进入 `/speckit-plan`）
+- [X] T006 [P] [US1] 按官方 `1.5.2.dev0` 重写 `.dsh/skills/speckit-plan/SKILL.md`（保留 DSH frontmatter、去 hooks、按分支定位与直读 `.specify/templates/plan-template.md` 和 `.specify/constitution.md`）
+- [X] T007 [P] [US1] 按官方 `1.5.2.dev0`（含 PR #5458 受约束字段引用与自检）更新 `.dsh/skills/speckit-tasks/SKILL.md`（移除审查门禁、`issues.md` 校验与增量冻结规则，保留分支定位）
+- [X] T008 [P] [US1] 按官方 `1.5.2.dev0`（含 PR #5458 `data-model.md` 约束覆盖与漂移检测）更新 `.dsh/skills/speckit-analyze/SKILL.md`（保留分支定位与 `.specify/constitution.md`）
+- [X] T009 [P] [US1] 按官方 `1.5.2.dev0` 更新 `.dsh/skills/speckit-implement/SKILL.md`（移除审查门禁、`issues.md` 过滤、阶段 commit 与回退耦合，保留分支定位与验收后 `/speckit-worktree-finish` 提示）
+- [X] T010 [P] [US1] 按官方 `1.5.2.dev0`（含 PR #5785）核对并更新 `.dsh/skills/speckit-checklist/SKILL.md`、`.dsh/skills/speckit-constitution/SKILL.md` 与 `.dsh/skills/speckit-converge/SKILL.md`
 
 **Checkpoint**: 9 个核心 skill 全部与官方 `1.5.2.dev0` 主流程对齐且不含旧门禁与 `issues.md` 耦合
 
