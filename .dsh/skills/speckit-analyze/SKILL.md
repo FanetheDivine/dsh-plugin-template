@@ -5,31 +5,32 @@ description: "Perform a non-destructive cross-artifact consistency and quality a
 
 # Analyze Artifacts
 
-Run a **read-only** consistency and quality check across `spec.md`, `plan.md`, `tasks.md`, and optional `data-model.md` before implementation. Do not modify any files.
+Run a read-only consistency and quality check across `spec.md`, `plan.md`, `tasks.md`, and `data-model.md` before implementation. Keep all repository files untouched.
 
 ## Steps
 
 1. Derive `FEATURE_DIR=specs/<NNN>-<name>/` from the current branch `<type>/<NNN>-<name>`.
 
-2. Read `spec.md`, `plan.md`, `tasks.md`, `.specify/constitution.md`, and `data-model.md` (if present).
+2. Read `spec.md`, `plan.md`, `tasks.md`, `.specify/constitution.md`, and `data-model.md` when present.
 
-3. Inspect artifacts for high-signal findings (cap at 50 findings; summarize overflow):
-   - **Duplication**: near-duplicate requirements that should be consolidated.
-   - **Ambiguity**: unquantified adjectives or unresolved placeholders (`TODO`, `???`, etc.).
+3. Collect up to 50 high-signal findings and summarize any overflow:
+   - **Duplication**: near-duplicate requirements needing consolidation.
+   - **Ambiguity**: unquantified adjectives or unresolved placeholders such as `TODO` or `???`.
    - **Underspecification**: requirements missing measurable outcomes, stories lacking acceptance criteria, or tasks referencing undefined components.
-   - **Constitution Alignment**: any conflict with a MUST principle or mandated gate (always **CRITICAL**; never dilute or reinterpret the constitution).
-   - **Coverage Gaps**: requirements or buildable success criteria with zero tasks, unmapped tasks, or (when `data-model.md` defines constrained fields) constrained `Entity.field` items lacking an explicit, resolving `data-model.md` + `Entity.field` citation in at least one implementing task.
-   - **Inconsistency**: terminology drift, entity mismatch across spec/plan, conflicting requirements or task order, or task-stated field constraints contradicting `data-model.md`.
+   - **Constitution Alignment**: conflicts with any MUST principle or mandated gate. Mark every constitution conflict as **CRITICAL**.
+   - **Coverage Gaps**: requirements or buildable success criteria with zero tasks, unmapped tasks, and constrained `Entity.field` entries in `data-model.md` lacking an explicit resolving `data-model.md` plus `Entity.field` citation in at least one implementing task.
+   - **Inconsistency**: terminology drift, entity mismatches across spec and plan, conflicting requirements or task order, and task-stated field constraints contradicting `data-model.md`.
 
 4. Assign severity:
    - **CRITICAL**: constitution MUST violation, missing core artifact, or zero-coverage requirement blocking baseline functionality.
-   - **HIGH**: duplicate/conflicting requirement, ambiguous security/performance requirement, untestable criterion, missing/unresolved constrained-field citation, or contradictory task constraint.
-   - **MEDIUM**: terminology drift, missing non-functional coverage, underspecified edge case.
+   - **HIGH**: duplicate or conflicting requirement, ambiguous security or performance attribute, untestable criterion, missing or unresolved constrained-field citation, or contradictory task constraint.
+   - **MEDIUM**: terminology drift, missing non-functional coverage, or underspecified edge case.
    - **LOW**: wording improvements or minor redundancy.
 
-5. Output a compact Markdown report (no file writes):
+5. Output a compact Markdown report directly in the response:
    - Findings table: `| ID | Category | Severity | Location(s) | Summary | Recommendation |`
-   - Requirement coverage table: `| Requirement Key | Has Task? | Task IDs | Notes |` (plus a constrained-field coverage table when applicable)
-   - Key metrics (total requirements, total tasks, coverage %, critical count) and concise Next Actions.
+   - Requirement coverage table: `| Requirement Key | Has Task? | Task IDs | Notes |`
+   - Constrained-field coverage table when `data-model.md` defines constrained fields.
+   - Key metrics for total requirements, total tasks, coverage percentage, and critical count, followed by concise Next Actions.
 
-6. Ask whether the user wants concrete remediation suggestions; do not apply edits automatically.
+6. Ask whether the user wants concrete remediation suggestions before making any edits.

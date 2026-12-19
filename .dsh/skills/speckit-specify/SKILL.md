@@ -11,18 +11,25 @@ Explore repository context, cache external references, and produce `specs/<NNN>-
 
 1. Derive `FEATURE_DIR=specs/<NNN>-<name>/` and `SPEC_FILE=FEATURE_DIR/spec.md` from the current branch `<type>/<NNN>-<name>`.
 
-2. **Explore & cache**:
-   - Inspect relevant codebase files, project docs, and `.specify/constitution.md`; record findings, constraints, and facts in `FEATURE_DIR/research.md`.
-   - When the user provides external docs or UI sources (e.g., Figma URLs, web docs, screenshots), fetch and cache them under `FEATURE_DIR/references/` and record source URLs and local paths in `FEATURE_DIR/research.md`.
+2. **Explore and cache**:
+   - Inspect relevant source files, project docs, and `.specify/constitution.md`.
+   - Record findings, constraints, and facts in `FEATURE_DIR/research.md`.
+   - Fetch user-provided external docs or UI sources such as Figma URLs, web docs, and screenshots into `FEATURE_DIR/references/`.
+   - Record each source URL and cached local path in `FEATURE_DIR/research.md`.
 
-3. Read `.specify/templates/spec-template.md`, then create or update `SPEC_FILE`:
-   - Preserve template section order and headings; remove inapplicable optional sections.
-   - Focus on WHAT and WHY; omit implementation details.
-   - Keep functional requirements testable, and success criteria measurable and technology-agnostic.
+3. **Write `SPEC_FILE`**:
+   - Read `.specify/templates/spec-template.md` and preserve its section order and headings.
+   - Remove inapplicable optional sections.
+   - Focus on WHAT and WHY at the user and business level.
+   - Write testable functional requirements and measurable, technology-agnostic success criteria.
    - Record reasonable defaults in Assumptions.
 
-4. **Clarify requirements**: whenever material ambiguities arise in scope, behavior, or acceptance boundaries, follow `speckit-clarify` rules to resolve them with the user and update `SPEC_FILE` (and `research.md` when needed).
+4. **Clarify requirements**:
+   - Follow `speckit-clarify` rules whenever material ambiguities arise in scope, behavior, or acceptance boundaries.
+   - Update `SPEC_FILE` and `research.md` with each confirmed decision.
 
-5. Self-check `SPEC_FILE` (no unresolved placeholders or implementation details; testable requirements; measurable success criteria; clear scope and edge cases) and fix issues in place.
+5. **Self-check**:
+   - Verify that `SPEC_FILE` contains testable requirements, measurable success criteria, clear scope, and defined edge cases.
+   - Fix any gaps or unresolved placeholders in place.
 
-6. Report `SPEC_FILE`, then pause and wait for the user to confirm the specification before proceeding to `/speckit-plan`.
+6. Report `SPEC_FILE` and `FEATURE_DIR/research.md`, then pause for user confirmation before proceeding to `/speckit-plan`.

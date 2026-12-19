@@ -11,18 +11,21 @@ Produce `plan.md` and design artifacts under `specs/<NNN>-<name>/` from the conf
 
 1. Derive `FEATURE_DIR=specs/<NNN>-<name>/`, `FEATURE_SPEC=FEATURE_DIR/spec.md`, and `IMPL_PLAN=FEATURE_DIR/plan.md` from the current branch `<type>/<NNN>-<name>`.
 
-2. Read `FEATURE_SPEC`, existing `FEATURE_DIR/research.md` and `FEATURE_DIR/references/` (if present), `.specify/constitution.md`, and `.specify/templates/plan-template.md`, then initialize or update `IMPL_PLAN`:
-   - Fill `Technical Context` (mark unknowns as `NEEDS CLARIFICATION`).
-   - Fill `Constitution Check` and stop if unjustified violations exist.
+2. **Initialize `IMPL_PLAN`**:
+   - Read `FEATURE_SPEC`, `.specify/constitution.md`, `.specify/templates/plan-template.md`, and existing `FEATURE_DIR/research.md` and `FEATURE_DIR/references/`.
+   - Fill `Technical Context` and mark unknowns as `NEEDS CLARIFICATION`.
+   - Fill `Constitution Check`. Stop when unjustified constitution violations exist.
 
-3. **Phase 0 — Research & technical clarification**:
-   - Cache any newly provided external docs or UI sources under `FEATURE_DIR/references/` and index them in `FEATURE_DIR/research.md`.
-   - Resolve technical unknowns, dependencies, and integration questions in `FEATURE_DIR/research.md` (`Decision`, `Rationale`, `Alternatives considered`).
-   - For high-impact technical tradeoffs requiring user input (architecture, interfaces, dependencies, compatibility), follow `speckit-clarify` rules and write decisions back to `IMPL_PLAN` and `research.md`.
+3. **Phase 0: Research and technical clarification**:
+   - Cache newly provided external docs or UI sources under `FEATURE_DIR/references/` and index them in `FEATURE_DIR/research.md`.
+   - Resolve technical unknowns, dependencies, and integration questions in `FEATURE_DIR/research.md` with `Decision`, `Rationale`, and `Alternatives considered`.
+   - Follow `speckit-clarify` rules for high-impact technical tradeoffs in architecture, interfaces, dependencies, or compatibility.
+   - Write confirmed decisions back to `IMPL_PLAN` and `research.md`.
 
-4. **Phase 1 — Design**: generate applicable artifacts under `FEATURE_DIR`, then re-check `Constitution Check`:
-   - `data-model.md`: entities, fields, relationships, validation rules, and state transitions (when data is involved).
-   - `contracts/`: exposed interface contracts (skip for purely internal changes).
-   - `quickstart.md`: runnable end-to-end validation steps, prerequisites, and expected outcomes (omit implementation code).
+4. **Phase 1: Design**:
+   - Create `data-model.md` with entities, fields, relationships, validation rules, and state transitions when data is involved.
+   - Create interface specs under `contracts/` when the feature exposes external interfaces.
+   - Create `quickstart.md` with runnable end-to-end validation steps, prerequisites, and expected outcomes.
+   - Re-check `Constitution Check` after design completes.
 
-5. Report `IMPL_PLAN` and generated design artifacts, then pause and wait for the user to confirm the plan before proceeding to `/speckit-tasks`.
+5. Report `IMPL_PLAN` and generated design artifacts, then pause for user confirmation before proceeding to `/speckit-tasks`.

@@ -11,16 +11,16 @@ Record mid-flow defects, requirement adjustments, and new requests in `specs/<NN
 
 1. Derive `FEATURE_DIR=specs/<NNN>-<name>/` and `FEATURE_DIR/issues.md` from the current branch `<type>/<NNN>-<name>`.
 
-2. Split distinct items and record them in a single Markdown table in `FEATURE_DIR/issues.md` (`| ID | Date | Summary | Classification | Route | Status | Notes |`):
-   - Assign strictly increasing IDs (`I-001`, `I-002`, ...); never reuse IDs.
-   - Deduplicate repeated reports by updating `Date` and `Notes` on the existing row.
-   - Use repository-relative paths and public URLs only.
-   - Valid `Status` values: `Open`, `Routed`, `Resolved`, `Deferred`.
+2. Split distinct items and record them in a single Markdown table in `FEATURE_DIR/issues.md` with columns `| ID | Date | Summary | Classification | Route | Status | Notes |`:
+   - Assign strictly increasing unique IDs starting at `I-001`.
+   - Update `Date` and `Notes` on the existing row when an identical issue is reported again.
+   - Use repository-relative paths and public URLs.
+   - Use `Open`, `Routed`, `Resolved`, or `Deferred` for `Status`.
 
-3. Classify and route each row (ask one brief question if unclear):
-   - `Implementation Gap` (deviates from spec) → `/speckit-converge`
-   - `Spec Mismatch` (spec deviates from user intent) → `/speckit-specify`
-   - `New Requirement` (absent from spec) → `/speckit-specify`
-   - `Out of Scope` (unrelated to this feature) → `Deferred` with follow-up notes
+3. Classify and route each row. Ask one brief question when classification is unclear:
+   - `Implementation Gap`: behavior deviates from the spec. Route to `/speckit-converge`.
+   - `Spec Mismatch`: spec deviates from user intent. Route to `/speckit-specify`.
+   - `New Requirement`: capability is absent from the spec. Route to `/speckit-specify`.
+   - `Out of Scope`: item falls outside this feature. Mark `Deferred` with follow-up notes.
 
-4. Update `Status` to `Resolved` when the routed follow-up finishes, and report each added or updated `ID`, `Classification`, `Status`, and `Route`.
+4. Set `Status` to `Resolved` once the routed follow-up finishes, and report each added or updated `ID`, `Classification`, `Status`, and `Route`.

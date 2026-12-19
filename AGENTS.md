@@ -52,11 +52,6 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
 | 6 | `speckit-implement` |  |
 | 7 | `speckit-worktree-finish` | 用户验收或放弃后执行 |
 
-## 检查点与交互
-
-- 在三处暂停等待用户确认：`speckit-specify` 完成后确认规格、`speckit-plan` 完成后确认方案，以及 `speckit-implement` 完成后验收交付。
-- 向用户提问时遵循 `speckit-clarify` 的规则。
-
 ## 关于 `issue` 的说明
 
 `issue` 指不在主流程预期中的缺陷、新需求或需求更正等，包括但不限于以下情形：

@@ -5,44 +5,44 @@ description: Push the feature branch, open a PR, wait for CI, reviews and the me
 
 # Finish Feature Worktree
 
-Deliver the accepted feature via PR and clean up the worktree, or discard it in **abandon** mode (triggered by `abandon` / `放弃` / `中断`).
+Deliver the accepted feature via PR and clean up the worktree, or discard it in **abandon** mode. Select **abandon** mode when user input contains `abandon`, `放弃`, or `中断`.
 
 ## Deliver Mode
 
-Require explicit user acceptance before starting; run inside `WORKTREE_PATH`:
+Require explicit user acceptance before starting, and run inside `WORKTREE_PATH`:
 
 1. Run `pnpm format && pnpm check` and fix any failures. Add an entry under `## Unreleased` in `CHANGELOG.md` if missing.
 
-2. Sync base:
+2. Sync the base branch:
    ```sh
    .specify/scripts/sync-baseline.sh --json
    ```
    - `MERGED=true`: re-run `pnpm format && pnpm check`.
-   - Exit 3 (merge conflicts): resolve conflicts, commit, and rerun until exit 0.
-   - Exit 1: report error and stop.
+   - Exit 3: resolve merge conflicts, commit, and rerun until exit 0.
+   - Exit 1: report the error and stop.
 
-3. Commit any remaining changes (Conventional Commit message).
+3. Commit remaining changes using a Conventional Commit message.
 
 4. Check spec number uniqueness:
    ```sh
    .specify/scripts/check-spec-number.sh --json
    ```
-   - Exit 4: report `CONFLICTS` and stop without pushing.
-   - Exit 1: report error and stop.
+   - Exit 4: report `CONFLICTS` and stop.
+   - Exit 1: report the error and stop.
 
-5. Push and open PR, recording `<PR>`:
+5. Push the branch, open a PR, and record `<PR>`:
    ```sh
    git push -u origin "<BRANCH_NAME>"
    gh pr create --fill --base main
    ```
 
-6. Run CI wait as a background job (no deadline; run at most one wait job at a time):
+6. Run the CI wait as a background job with no deadline. Keep at most one wait job active at a time:
    ```sh
    gh pr checks "<PR>" --watch --fail-fast --interval 15
    ```
-   On non-zero exit, inspect `gh pr checks "<PR>"`, fix, and restart from step 2.
+   On non-zero exit, inspect `gh pr checks "<PR>"`, fix the issue, and restart from step 2.
 
-7. Run merge/feedback wait as a background job (do not merge the PR yourself):
+7. Run the merge and feedback wait as a background job. Leave merging the PR to the reviewer:
    ```sh
    base=$(gh pr view "<PR>" --json reviews,comments --jq '(.reviews | length) + (.comments | length)')
    start=$(date +%s)
@@ -57,19 +57,19 @@ Require explicit user acceptance before starting; run inside `WORKTREE_PATH`:
      if (( $(date +%s) - start < 300 )); then sleep 10; else sleep 30; fi
    done
    ```
-   - `MERGED`: run Cleanup (`--merged`).
-   - `CLOSED ...`: report and stop without cleanup.
+   - `MERGED`: run Cleanup with `--merged`.
+   - `CLOSED ...`: report and stop.
    - `CONFLICTING`: restart from step 2.
-   - `FEEDBACK`: read `gh pr view "<PR>" --json reviews,comments`; apply fixes/changes, restart from step 2 (or push and restart from step 6).
+   - `FEEDBACK`: inspect `gh pr view "<PR>" --json reviews,comments`, apply changes, and restart from step 2.
 
 ## Abandon Mode
 
-Confirm with the user that uncommitted and unpushed work in `WORKTREE_PATH` will be discarded, then run Cleanup (`--abandon`). On exit 5, report `WARNINGS`.
+Confirm with the user that uncommitted and unpushed work in `WORKTREE_PATH` will be discarded, then run Cleanup with `--abandon`. On exit 5, report `WARNINGS`.
 
 ## Cleanup
 
-1. Switch the session working directory to `MAIN_WORKTREE` (first entry of `git worktree list --porcelain`).
-2. Sync `main` (report stderr if non-zero and continue):
+1. Switch the session working directory to `MAIN_WORKTREE`, which is the first entry of `git worktree list --porcelain`.
+2. Sync `main`. Report stderr on non-zero exit and continue:
    ```sh
    .specify/scripts/sync-main.sh --json --prepare
    ```
@@ -78,4 +78,4 @@ Confirm with the user that uncommitted and unpushed work in `WORKTREE_PATH` will
    .specify/scripts/finish-worktree.sh --json --merged --path "<WORKTREE_PATH>"   # deliver
    .specify/scripts/finish-worktree.sh --json --abandon --path "<WORKTREE_PATH>"  # abandon
    ```
-4. Report the PR URL (or discarded branch) and cleanup status, plus any `STASHED`, `TEMP_BRANCH`, `WARNINGS`, or sync failure.
+4. Report the PR URL or discarded branch, cleanup status, and any `STASHED`, `TEMP_BRANCH`, `WARNINGS`, or sync failure.
