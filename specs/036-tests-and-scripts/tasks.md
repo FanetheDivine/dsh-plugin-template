@@ -50,9 +50,9 @@
 
 **Independent Test**: 在非 TTY 管道下以模拟 `WORKTREE_GH` 验证 3 个脚本在无检查初始窗口、连续重复 pending、状态变化、通过、快速失败与连续错误超限下的输出行数、内容与退出码。
 
-- [ ] T013 [P] [US2] 新建 `.specify/scripts/wait-pr-checks.sh`：遵循 `data-model.md` 的 `PollingScriptConfig.interval`（`>= 1`，默认 `15`）、`PollingScriptConfig.maxErrors`（`>= 1`，默认 `5`）、`PollingScriptConfig.ghBin`（`WORKTREE_GH:-gh`）与 `PollingScriptConfig.signature` 约束；使用 `gh pr checks <PR> --json bucket,name,state,link` 与 `node` 解析，处理 `no checks reported` 初始窗口与 `gh` 退出码 `0`/`8`，实现 fail-fast 与三点克制输出
-- [ ] T014 [P] [US2] 新建 `.specify/scripts/wait-pr-merge.sh`：遵循 `data-model.md` 的 `PollingScriptConfig.interval`（前 300s 为 `10`，之后为 `30`）、`PollingScriptConfig.maxErrors`（默认 `5`）、`PollingScriptConfig.ghBin`（`WORKTREE_GH:-gh`）与 `PollingScriptConfig.signature` 约束；stderr 打印启动与状态变化单行，stdout 仅输出终态令牌 `MERGED` / `CLOSED <mergedAt>` / `CONFLICTING` / `FEEDBACK`
-- [ ] T015 [P] [US2] 新建 `.specify/scripts/wait-ci-run.sh`：遵循 `data-model.md` 的 `PollingScriptConfig.interval`（`>= 1`，默认 `15`）、`PollingScriptConfig.maxErrors`（默认 `5`）、`PollingScriptConfig.ghBin`（`WORKTREE_GH:-gh`）与 `PollingScriptConfig.signature` 约束；使用 `gh run view <run-id> --json status,conclusion,name,url` 与 `node` 解析，实现三点克制输出与按 conclusion 退出
+- [X] T013 [P] [US2] 新建 `.specify/scripts/wait-pr-checks.sh`：遵循 `data-model.md` 的 `PollingScriptConfig.interval`（`>= 1`，默认 `15`）、`PollingScriptConfig.maxErrors`（`>= 1`，默认 `5`）、`PollingScriptConfig.ghBin`（`WORKTREE_GH:-gh`）与 `PollingScriptConfig.signature` 约束；使用 `gh pr checks <PR> --json bucket,name,state,link` 与 `node` 解析，处理 `no checks reported` 初始窗口与 `gh` 退出码 `0`/`8`，实现 fail-fast 与三点克制输出
+- [X] T014 [P] [US2] 新建 `.specify/scripts/wait-pr-merge.sh`：遵循 `data-model.md` 的 `PollingScriptConfig.interval`（前 300s 为 `10`，之后为 `30`）、`PollingScriptConfig.maxErrors`（默认 `5`）、`PollingScriptConfig.ghBin`（`WORKTREE_GH:-gh`）与 `PollingScriptConfig.signature` 约束；stderr 打印启动与状态变化单行，stdout 仅输出终态令牌 `MERGED` / `CLOSED <mergedAt>` / `CONFLICTING` / `FEEDBACK`
+- [X] T015 [P] [US2] 新建 `.specify/scripts/wait-ci-run.sh`：遵循 `data-model.md` 的 `PollingScriptConfig.interval`（`>= 1`，默认 `15`）、`PollingScriptConfig.maxErrors`（默认 `5`）、`PollingScriptConfig.ghBin`（`WORKTREE_GH:-gh`）与 `PollingScriptConfig.signature` 约束；使用 `gh run view <run-id> --json status,conclusion,name,url` 与 `node` 解析，实现三点克制输出与按 conclusion 退出
 
 **Checkpoint**: 3 个轮询脚本在非 TTY 模拟测试中零 `Refreshing` 刷屏且所有分支退出码正确。
 
