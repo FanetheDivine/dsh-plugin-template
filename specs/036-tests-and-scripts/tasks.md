@@ -110,6 +110,14 @@
 
 ---
 
+## Phase 8: Constitution Polish（问题 I-002 写作规范优化）
+
+**Purpose**: 按 `AGENTS.md` 写作规范优化 `.specify/constitution.md`，移除变更过程注释与括号补充，拆分超长句为短句和列表。
+
+- [X] T032 [US4] 按 `AGENTS.md` 写作规范重写 `.specify/constitution.md`（来源 `I-002`）并运行 `pnpm format && pnpm run full-check`
+
+---
+
 ## Dependencies & Execution Order
 
 - **Phase 1（Setup & Foundational）** → 阻塞 Phase 2；Phase 3、4、5 中不依赖 `yaml` 的任务可独立展开，实施时按 Phase 1 → 2 → 3 → 4 → 5 → 6 顺序逐阶段提交。
