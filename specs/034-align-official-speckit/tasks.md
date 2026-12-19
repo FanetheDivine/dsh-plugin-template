@@ -24,9 +24,9 @@ description: "Task list for aligning Spec Kit main flow to official 1.5.2.dev0 a
 
 **Purpose**: 将 `.specify/templates/` 恢复为官方 `1.5.2.dev0` 结构，作为全部核心 skill 的共同基础
 
-- [ ] T001 [P] 将 `.specify/templates/spec-template.md` 对齐官方 `1.5.2.dev0`（移除自定义 `Open Decisions`、`Clarifications`、`Review Record` 区块）
-- [ ] T002 [P] 将 `.specify/templates/plan-template.md` 对齐官方 `1.5.2.dev0`（移除 `Status`、`Open Decisions`、`Clarifications`、`Review Record` 与 `Input` 行，顶部改为 `**Spec**: [spec.md](./spec.md)`）
-- [ ] T003 核对 `.specify/templates/tasks-template.md`、`.specify/templates/checklist-template.md` 与 `.specify/templates/constitution-template.md` 与官方 `1.5.2.dev0` 一致（命令占位符渲染为 `/speckit-*`）
+- [X] T001 [P] 将 `.specify/templates/spec-template.md` 对齐官方 `1.5.2.dev0`（移除自定义 `Open Decisions`、`Clarifications`、`Review Record` 区块）
+- [X] T002 [P] 将 `.specify/templates/plan-template.md` 对齐官方 `1.5.2.dev0`（移除 `Status`、`Open Decisions`、`Clarifications`、`Review Record` 与 `Input` 行，顶部改为 `**Spec**: [spec.md](./spec.md)`）
+- [X] T003 核对 `.specify/templates/tasks-template.md`、`.specify/templates/checklist-template.md` 与 `.specify/templates/constitution-template.md` 与官方 `1.5.2.dev0` 一致（命令占位符渲染为 `/speckit-*`）
 
 **Checkpoint**: 5 个模板文件全部与官方 `1.5.2.dev0` 一致
 
