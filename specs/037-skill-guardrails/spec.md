@@ -72,7 +72,7 @@ Agent 在 `/speckit-specify` 初始化并在 `/speckit-plan` 复用 `research.md
 ### Functional Requirements
 
 - **FR-001**: `.dsh/skills/speckit-worktree-finish/SKILL.md` MUST 在前置校验中要求识别 `WORKTREE_PATH`、`BRANCH_NAME` 与 `MAIN_WORKTREE`，当 `WORKTREE_PATH` 等于 `MAIN_WORKTREE` 或分支末段不匹配 `^[0-9]{3,}-` 时停止执行并报告原因。
-- **FR-002**: `.dsh/skills/speckit-worktree-finish/SKILL.md` MUST 在 Cleanup 步骤明确声明：deliver 模式下当 `finish-worktree.sh --merged` 拒绝移除时，报告拒绝原因并停止，禁止强制删除 worktree。
+- **FR-002**: `.dsh/skills/speckit-worktree-finish/SKILL.md` MUST 在 Cleanup 步骤明确声明：deliver 模式下当 `finish-worktree.sh --merged` 拒绝移除时，报告拒绝原因并停止，禁止强制删除 worktree；并在 Deliver Mode 第 5 步明确仅在当前分支尚无已打开 PR 时执行 `gh pr create --fill --base main`，从第 6、7 步重启回第 2 步后直接 `git push` 并复用已记录的 `<PR>`。
 - **FR-003**: 依赖特性分支的 7 个 skill（`speckit-specify`、`speckit-plan`、`speckit-tasks`、`speckit-analyze`、`speckit-implement`、`speckit-converge`、`speckit-intake`）MUST 明确校验当前分支格式 `<type>/<NNN>-<name>`（末段匹配 `^[0-9]{3,}-`），不匹配时停止并提示先运行 `/speckit-worktree-create`。
 - **FR-004**: 依赖前置产物的 skill MUST 在启动校验中声明必需文件及缺失时的中止提示：
   - `speckit-plan`：`spec.md`（指向 `/speckit-specify`）。

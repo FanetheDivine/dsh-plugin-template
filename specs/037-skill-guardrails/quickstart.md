@@ -26,7 +26,7 @@ git diff --stat main -- .dsh/skills/
 
 逐文件确认：
 
-- `speckit-worktree-finish/SKILL.md`：包含 `WORKTREE_PATH == MAIN_WORKTREE` 停止条件、分支末段 `^[0-9]{3,}-` 校验，以及 deliver 模式下 `finish-worktree.sh --merged` 拒绝移除时停止且禁止强删。
+- `speckit-worktree-finish/SKILL.md`：包含 `WORKTREE_PATH == MAIN_WORKTREE` 停止条件、分支末段 `^[0-9]{3,}-` 校验，deliver 模式下 `finish-worktree.sh --merged` 拒绝移除时停止且禁止强删，以及第 5 步仅在尚无 PR 时执行 `gh pr create`、重启流程复用已有 `<PR>`。
 - `speckit-specify/SKILL.md`、`speckit-intake/SKILL.md`：校验分支末段 `^[0-9]{3,}-`，不匹配时停止并提示 `/speckit-worktree-create`。
 - `speckit-plan/SKILL.md`：校验分支格式及 `spec.md` 存在性。
 - `speckit-tasks/SKILL.md`：校验分支格式及 `spec.md`、`plan.md` 存在性。

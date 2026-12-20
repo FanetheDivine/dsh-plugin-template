@@ -4,7 +4,7 @@
 
 ## Summary
 
-补齐 `1b35c59` 精简后缺失的 6 项 Spec Kit skill 护栏与产物约定：在 8 个依赖特性分支的 skill 中恢复分支格式校验与前置产物缺失中止条件；在 `speckit-worktree-finish` 中恢复主工作区拦截与 deliver 模式禁止强删约束；在 `speckit-implement` 中显式读取 `spec.md`、提醒每阶段按 `AGENTS.md` 提交并禁止提交环境变量与密钥等敏感凭证；在 `speckit-specify` 与 `speckit-plan` 中要求外部缓存遵守宪章原则 V；新增 `.specify/templates/research-template.md` 统一两阶段 `research.md` 结构，并同步 `docs/development.md` 与 `CHANGELOG.md`。
+补齐 `1b35c59` 精简后缺失的 Spec Kit skill 护栏与产物约定：在 8 个依赖特性分支的 skill 中恢复分支格式校验与前置产物缺失中止条件；在 `speckit-worktree-finish` 中恢复主工作区拦截、deliver 模式禁止强删约束，以及交付重启回第 2 步时第 5 步复用已有 PR 避免重复 `gh pr create`；在 `speckit-implement` 中显式读取 `spec.md`、提醒每阶段按 `AGENTS.md` 提交并禁止提交环境变量与密钥等敏感凭证；在 `speckit-specify` 与 `speckit-plan` 中要求外部缓存遵守宪章原则 V；新增 `.specify/templates/research-template.md` 统一两阶段 `research.md` 结构，并同步 `docs/development.md` 与 `CHANGELOG.md`。
 
 ## Technical Context
 
