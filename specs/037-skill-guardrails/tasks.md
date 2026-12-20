@@ -40,7 +40,7 @@ description: "Task list for Spec Kit skill guardrails and research template"
 
 **Independent Test**: 核查 `.dsh/skills/speckit-implement/SKILL.md`，确认 Step 1 校验分支与 `spec.md`/`plan.md`/`tasks.md`、Step 2 显式读取 `spec.md`、Step 3 要求每阶段按 `AGENTS.md` 规则提交且禁止暂存或提交 `.env*`、私钥、API key、token 等敏感凭证。
 
-- [ ] T006 [US2] Add branch and prerequisite guards, explicit `spec.md` read, per-phase commit reminder per `AGENTS.md`, and prohibition on staging/committing `.env*`, private keys, API keys, tokens, or secrets in `.dsh/skills/speckit-implement/SKILL.md`
+- [X] T006 [US2] Add branch and prerequisite guards, explicit `spec.md` read, per-phase commit reminder per `AGENTS.md`, and prohibition on staging/committing `.env*`, private keys, API keys, tokens, or secrets in `.dsh/skills/speckit-implement/SKILL.md`
 
 **Checkpoint**: `speckit-implement` 规格闭环、分阶段提交与防敏感信息入库规则完整生效。
 
