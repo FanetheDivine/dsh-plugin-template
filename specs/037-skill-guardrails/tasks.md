@@ -52,9 +52,9 @@ description: "Task list for Spec Kit skill guardrails and research template"
 
 **Independent Test**: 核查 `.specify/templates/research-template.md`、`.dsh/skills/speckit-specify/SKILL.md` 与 `.dsh/skills/speckit-plan/SKILL.md`，确认三段研究结构清晰、两阶段引用一致、私有外部来源仅保留脱敏摘要且省略私有 URL。
 
-- [ ] T007 [US3] Create `.specify/templates/research-template.md` with optional `External References` (Principle V public-URL rule), `Repository Findings`, and `Technical Decisions` sections
-- [ ] T008 [P] [US3] Add branch format guard, `.specify/templates/research-template.md` initialization, and Constitution Principle V public-reference guard for `references/` and `research.md` in `.dsh/skills/speckit-specify/SKILL.md`
-- [ ] T009 [P] [US3] Add branch and missing `spec.md` guards, `.specify/templates/research-template.md` alignment, and Constitution Principle V public-reference guard for new external caches in `.dsh/skills/speckit-plan/SKILL.md`
+- [X] T007 [US3] Create `.specify/templates/research-template.md` with optional `External References` (Principle V public-URL rule), `Repository Findings`, and `Technical Decisions` sections
+- [X] T008 [P] [US3] Add branch format guard, `.specify/templates/research-template.md` initialization, and Constitution Principle V public-reference guard for `references/` and `research.md` in `.dsh/skills/speckit-specify/SKILL.md`
+- [X] T009 [P] [US3] Add branch and missing `spec.md` guards, `.specify/templates/research-template.md` alignment, and Constitution Principle V public-reference guard for new external caches in `.dsh/skills/speckit-plan/SKILL.md`
 
 **Checkpoint**: 两阶段研究产物模板与公开引用护栏就绪。
 
