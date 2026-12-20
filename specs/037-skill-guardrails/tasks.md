@@ -64,9 +64,9 @@ description: "Task list for Spec Kit skill guardrails and research template"
 
 **Purpose**: 同步开发者文档与变更日志，按 `quickstart.md` 完成人工核查与仓库全量门禁回归。
 
-- [ ] T010 [P] Sync Spec Kit maintenance notes for `research-template.md`, public-reference caching, and skill guardrails in `docs/development.md`
-- [ ] T011 [P] Add an entry under `## Unreleased` describing the skill guardrails and research template updates in `CHANGELOG.md`
-- [ ] T012 Verify all `quickstart.md` checks (including per-skill line growth <= 10 lines and public-reference compliance) and run `pnpm format && pnpm run full-check` on repository files
+- [X] T010 [P] Sync Spec Kit maintenance notes for `research-template.md`, public-reference caching, and skill guardrails in `docs/development.md`
+- [X] T011 [P] Add an entry under `## Unreleased` describing the skill guardrails and research template updates in `CHANGELOG.md`
+- [X] T012 Verify all `quickstart.md` checks (including per-skill line growth <= 10 lines and public-reference compliance) and run `pnpm format && pnpm run full-check` on repository files
 
 ---
 

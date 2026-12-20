@@ -4,6 +4,7 @@
 
 ### Changed
 
+- 补齐 Spec Kit skill 安全护栏与研究产物约定：`speckit-worktree-finish` 增加主工作区拦截与 deliver 模式禁止强删；8 个依赖特性分支的 skill 统一校验分支格式并拦截缺失前置产物；`speckit-implement` 补读 `spec.md`、落实分阶段 commit 并禁止提交环境变量文件与密钥等敏感凭证；新增 `.specify/templates/research-template.md` 统一两阶段 `research.md` 结构，并在 `speckit-specify` 与 `speckit-plan` 中要求外部缓存遵循宪章原则 V
 - 升级项目宪章至 v3.0.0：重定义原则 II（五项测试原则）、原则 IV 交付门禁统一为 `pnpm format && pnpm run full-check`、新增原则 VII（脚本输出克制）并在 Governance 补充 Spec 阶段测试门禁表，同步更新模板、技能与文档
 - 重构测试套件：移除 7 个非插件脚本、静态元数据、前端伪渲染与产物模拟测试文件，精简 `tests/helpers.ts` 与 `tests/support/primitives.ts`，由 `tsdown.config.ts` 与 `package.json` `exports` 单一事实源派生全量构建产物并回归 `package-pack`，`dependency-versions.test.ts` 改用 `yaml` 解析
 - 重构 `.dsh/skills/real-device-test/` 强制四重隔离（同版本独立 `@deepseek-ai/dsh`、独立 `DSH_HOME`、独立 profile 与独立非仓库 `test-workspace`），新增 `gui-down.sh`、补强浏览器控制台零报错断言并修复 `run-test.mjs` 异常分支重复执行缺陷
