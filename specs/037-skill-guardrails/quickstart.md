@@ -37,7 +37,7 @@ git diff --stat main -- .dsh/skills/
 
 ### 3. 核对文档同步与公开引用
 
-- 检查 `docs/development.md` 与 `CHANGELOG.md` 已同步更新，无失效相对链接与本机绝对路径。
+- 检查 `AGENTS.md`、`docs/development.md` 与 `CHANGELOG.md` 已同步更新，无失效相对链接与本机绝对路径。
 
 ### 4. 运行仓库质量门禁
 

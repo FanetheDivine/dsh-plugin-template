@@ -81,7 +81,7 @@ Agent 在 `/speckit-specify` 初始化并在 `/speckit-plan` 复用 `research.md
 - **FR-005**: `.dsh/skills/speckit-implement/SKILL.md` MUST 在 Step 2 读取列表中显式包含 `spec.md`，在 Step 3 明确每个实施阶段完成后按 `AGENTS.md` 提交规则创建一个包含本阶段产出与对应 `[X]` 勾选的 commit，并明确禁止暂存或提交环境变量文件（如 `.env*`）、私钥、API key、token 与其他敏感凭证（提交前核查暂存文件并确保敏感文件由 `.gitignore` 排除）。
 - **FR-006**: `.dsh/skills/speckit-specify/SKILL.md` 与 `.dsh/skills/speckit-plan/SKILL.md` MUST 在缓存 `references/` 与索引 `research.md` 的步骤中引用 `.specify/constitution.md` 原则 V（公开引用），要求提交到 git 的文件只含公网 URL 与仓库内相对路径，私有来源仅记录脱敏摘要并省略私有 URL。
 - **FR-007**: 仓库 MUST 新增 `.specify/templates/research-template.md`，定义 `External References`（可选）、`Repository Findings` 与 `Technical Decisions` 结构，并由 `speckit-specify`（初始化）与 `speckit-plan`（复用并补充）直接读取。
-- **FR-008**: `docs/development.md` 与 `CHANGELOG.md` MUST 同步反映上述模板与流程护栏调整，遵守宪章原则 III（单一文档归属）与 `AGENTS.md` 写作规范。
+- **FR-008**: `AGENTS.md`（提交规则限定为产生文件变更的步骤结束后 MUST commit）、`docs/development.md` 与 `CHANGELOG.md` MUST 同步反映上述模板与流程护栏调整，遵守宪章原则 III（单一文档归属）与 `AGENTS.md` 写作规范。
 
 ## Success Criteria *(mandatory)*
 

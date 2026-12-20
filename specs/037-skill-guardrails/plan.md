@@ -75,6 +75,7 @@ specs/037-skill-guardrails/
 docs/
 └── development.md                    # 同步维护 Spec Kit 流程说明（引用 research-template.md 与护栏要点）
 
+AGENTS.md                             # 提交规则限定为产生文件变更的步骤结束后 MUST commit
 CHANGELOG.md                          # Unreleased 新增本次变更条目
 ```
 

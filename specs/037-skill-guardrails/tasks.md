@@ -80,6 +80,16 @@ description: "Task list for Spec Kit skill guardrails and research template"
 
 ---
 
+## Phase 6: Issue I-003 - AGENTS.md Commit Rule Scope
+
+**Purpose**: 将 `AGENTS.md` 的步骤提交规则限定为产生文件变更的步骤，消除与无改动步骤的歧义。
+
+- [ ] T016 Narrow the per-step commit rule to file-changing steps in `AGENTS.md`
+- [ ] T017 Sync the `## Unreleased` entry in `CHANGELOG.md` and mark `I-003` `Resolved` in `specs/037-skill-guardrails/issues.md`
+- [ ] T018 Run `pnpm format && pnpm run full-check` on repository files
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
