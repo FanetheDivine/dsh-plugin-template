@@ -35,10 +35,10 @@ Require explicit user acceptance before starting, and run inside `WORKTREE_PATH`
    - Exit 4: report `CONFLICTS` and stop.
    - Exit 1: report the error and stop.
 
-5. Push the branch, open a PR, and record `<PR>`:
+5. Push the branch. Open a PR and record `<PR>` only when no open PR exists for `<BRANCH_NAME>`, and reuse the existing `<PR>` on restarts from step 6 or 7:
    ```sh
    git push -u origin "<BRANCH_NAME>"
-   gh pr create --fill --base main
+   gh pr create --fill --base main   # first run only; skip when <PR> already exists
    ```
 
 6. Run the CI wait as a background job with no deadline. Keep at most one wait job active at a time:

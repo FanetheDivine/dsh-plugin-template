@@ -74,9 +74,9 @@ description: "Task list for Spec Kit skill guardrails and research template"
 
 **Purpose**: 修复 `speckit-worktree-finish` 从第 6、7 步重启回第 2 步后重复执行 `gh pr create` 的缺陷。
 
-- [ ] T013 Update Step 5 in `.dsh/skills/speckit-worktree-finish/SKILL.md` to create a PR only when none exists for `<BRANCH_NAME>` and reuse the recorded `<PR>` on restarts
-- [ ] T014 Sync the `## Unreleased` entry in `CHANGELOG.md` and mark `I-002` `Resolved` in `specs/037-skill-guardrails/issues.md`
-- [ ] T015 Re-verify per-skill line growth <= 10 lines and run `pnpm format && pnpm run full-check` on repository files
+- [X] T013 Update Step 5 in `.dsh/skills/speckit-worktree-finish/SKILL.md` to create a PR only when none exists for `<BRANCH_NAME>` and reuse the recorded `<PR>` on restarts
+- [X] T014 Sync the `## Unreleased` entry in `CHANGELOG.md` and mark `I-002` `Resolved` in `specs/037-skill-guardrails/issues.md`
+- [X] T015 Re-verify per-skill line growth <= 10 lines and run `pnpm format && pnpm run full-check` on repository files
 
 ---
 
