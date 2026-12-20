@@ -64,7 +64,7 @@ DSH 插件模板，用 TypeScript 开发，用 tsdown 构建，用 biome 检查�
 
 ## 提交规则
 
-- 主流程的每个步骤结束后 MUST commit。
+- 主流程中产生文件变更的每个步骤结束后 MUST commit。
 - `tasks.md` 的每个实施阶段 MUST 对应一个 commit，包含本阶段产出与对应任务的 `[X]` 勾选。
 - 已提交的 commit 禁止使用 `git reset` 或交互式 rebase 抹除。
 
