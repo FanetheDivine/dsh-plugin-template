@@ -8,7 +8,7 @@
 
 **变更类别**: 模板变更
 
-**Input**: User description: "补齐 speckit skill 精简后缺失的 5 项护栏与约定：worktree-finish 主工作区拦截与 deliver 模式禁止强删；核心 skill 分支格式校验与前置文件缺失中止条件；implement 读取 spec.md 并提醒每阶段收口 commit；外部缓存遵循公开引用约束；补充 research.md 结构约定。"
+**Input**: User description: "补齐 speckit skill 精简后缺失的 5 项护栏与约定：worktree-finish 主工作区拦截与 deliver 模式禁止强删；核心 skill 分支格式校验与前置文件缺失中止条件；implement 读取 spec.md、提醒每阶段收口 commit 且禁止提交环境变量与关键密钥；外部缓存遵循公开引用约束；补充 research.md 结构约定。"
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -29,18 +29,19 @@
 
 ---
 
-### User Story 2 - 实施阶段读取完整规格并落实分阶段提交 (Priority: P1)
+### User Story 2 - 实施阶段读取完整规格、落实分阶段提交并防止敏感信息入库 (Priority: P1)
 
-Agent 执行 `/speckit-implement` 时，在实施前完整读取 `spec.md`、`plan.md` 与 `tasks.md`，并在每个阶段结束后按项目提交规则完成独立 commit。
+Agent 执行 `/speckit-implement` 时，在实施前完整读取 `spec.md`、`plan.md` 与 `tasks.md`，在每个阶段结束后按项目提交规则完成独立 commit，并在提交前确保环境变量文件与密钥、令牌等敏感凭证不会进入 git 历史。
 
-**Why this priority**: `speckit-implement` 验收步骤要求核对实现是否匹配 `spec.md`，同时 `AGENTS.md` 强制要求每个实施阶段对应一个包含 `[X]` 勾选的 commit，遗漏任一项都会导致实现漂移或提交历史失真。
+**Why this priority**: `speckit-implement` 验收步骤要求核对实现是否匹配 `spec.md`，`AGENTS.md` 强制要求每个实施阶段对应一个包含 `[X]` 勾选的 commit，且一旦环境变量或密钥被提交到 git 历史将引发严重安全风险。
 
-**Independent Test**: 核查 `.dsh/skills/speckit-implement/SKILL.md`，确认上下文读取列表显式包含 `spec.md`，且阶段执行规则显式要求按 `AGENTS.md` 提交规则逐阶段提交。
+**Independent Test**: 核查 `.dsh/skills/speckit-implement/SKILL.md`，确认上下文读取列表显式包含 `spec.md`，阶段执行规则显式要求按 `AGENTS.md` 提交规则逐阶段提交，且明确禁止提交环境变量文件、密钥、令牌与敏感凭证。
 
 **Acceptance Scenarios**:
 
 1. **Given** Agent 启动 `/speckit-implement`，**When** 执行上下文加载步骤，**Then** 读取列表显式包含 `spec.md`、`plan.md`、`tasks.md`、`.specify/constitution.md` 与已存在的辅助设计产物。
 2. **Given** Agent 完成 `tasks.md` 的一个实施阶段，**When** 该阶段全部任务完成并勾选 `[X]`，**Then** skill 明确指示按 `AGENTS.md` 提交规则为本阶段创建独立 commit，再进入下一阶段。
+3. **Given** Agent 在实施与提交阶段暂存变更，**When** 工作区存在 `.env*` 等环境变量文件、私钥、API key、token 或其他敏感凭证，**Then** skill 明确禁止将其暂存或提交到 git，并要求通过 `.gitignore` 排除或移出跟踪范围。
 
 ---
 
@@ -77,7 +78,7 @@ Agent 在 `/speckit-specify` 初始化并在 `/speckit-plan` 复用 `research.md
   - `speckit-plan`：`spec.md`（指向 `/speckit-specify`）。
   - `speckit-tasks`：`spec.md`、`plan.md`（指向 `/speckit-specify` 或 `/speckit-plan`）。
   - `speckit-analyze`、`speckit-implement`、`speckit-converge`：`spec.md`、`plan.md`、`tasks.md`（指向对应前置命令）。
-- **FR-005**: `.dsh/skills/speckit-implement/SKILL.md` MUST 在 Step 2 读取列表中显式包含 `spec.md`，并在 Step 3 明确每个实施阶段完成后按 `AGENTS.md` 提交规则创建一个包含本阶段产出与对应 `[X]` 勾选的 commit。
+- **FR-005**: `.dsh/skills/speckit-implement/SKILL.md` MUST 在 Step 2 读取列表中显式包含 `spec.md`，在 Step 3 明确每个实施阶段完成后按 `AGENTS.md` 提交规则创建一个包含本阶段产出与对应 `[X]` 勾选的 commit，并明确禁止暂存或提交环境变量文件（如 `.env*`）、私钥、API key、token 与其他敏感凭证（提交前核查暂存文件并确保敏感文件由 `.gitignore` 排除）。
 - **FR-006**: `.dsh/skills/speckit-specify/SKILL.md` 与 `.dsh/skills/speckit-plan/SKILL.md` MUST 在缓存 `references/` 与索引 `research.md` 的步骤中引用 `.specify/constitution.md` 原则 V（公开引用），要求提交到 git 的文件只含公网 URL 与仓库内相对路径，私有来源仅记录脱敏摘要并省略私有 URL。
 - **FR-007**: 仓库 MUST 新增 `.specify/templates/research-template.md`，定义 `External References`（可选）、`Repository Findings` 与 `Technical Decisions` 结构，并由 `speckit-specify`（初始化）与 `speckit-plan`（复用并补充）直接读取。
 - **FR-008**: `docs/development.md` 与 `CHANGELOG.md` MUST 同步反映上述模板与流程护栏调整，遵守宪章原则 III（单一文档归属）与 `AGENTS.md` 写作规范。

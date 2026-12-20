@@ -10,7 +10,7 @@
 | `speckit-plan` | Step 1 仅做路径推导；Step 3 复用并补充 `research.md` 与 `references/` | 补齐分支格式校验与缺少 `spec.md` 时的中止提示；沿用 `research-template.md` 结构补充 `Technical Decisions`；新增外部缓存时声明遵守宪章原则 V |
 | `speckit-tasks` | Step 1 仅做路径推导 | 补齐分支格式校验与缺少 `spec.md` / `plan.md` 时的中止提示 |
 | `speckit-analyze` | Step 1 仅做路径推导 | 补齐分支格式校验与缺少 `spec.md` / `plan.md` / `tasks.md` 时的中止提示 |
-| `speckit-implement` | Step 1 仅做路径推导；Step 2 读取 `tasks.md`、`plan.md` 等（缺 `spec.md`）；Step 3 未提阶段 commit | 补齐分支格式校验与缺少 `spec.md` / `plan.md` / `tasks.md` 时的中止提示；Step 2 显式读取 `spec.md`；Step 3 明确每阶段完成后按 `AGENTS.md` 提交规则 commit |
+| `speckit-implement` | Step 1 仅做路径推导；Step 2 读取 `tasks.md`、`plan.md` 等（缺 `spec.md`）；Step 3 未提阶段 commit，亦未约束禁止提交敏感文件 | 补齐分支格式校验与缺少 `spec.md` / `plan.md` / `tasks.md` 时的中止提示；Step 2 显式读取 `spec.md`；Step 3 明确每阶段完成后按 `AGENTS.md` 提交规则 commit，且禁止暂存或提交 `.env*` 等环境变量文件、密钥、令牌与敏感凭证 |
 | `speckit-converge` | Step 1 仅做路径推导 | 补齐分支格式校验与缺少 `spec.md` / `plan.md` / `tasks.md` 时的中止提示 |
 | `speckit-intake` | Step 1 仅做路径推导 | 补齐分支格式校验与中止提示 |
 | `speckit-worktree-finish` | Deliver Mode 仅写 `run inside WORKTREE_PATH`；Cleanup 未说明 deliver 模式下拒绝强删 | 补齐 `WORKTREE_PATH == MAIN_WORKTREE` 拦截、分支格式校验，以及 deliver 模式下 `finish-worktree.sh` 拒绝执行时停止且禁止强删的约束 |
