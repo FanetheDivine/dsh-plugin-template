@@ -9,7 +9,9 @@ Run a read-only consistency and quality check across `spec.md`, `plan.md`, `task
 
 ## Steps
 
-1. Derive `FEATURE_DIR=specs/<NNN>-<name>/` from the current branch `<type>/<NNN>-<name>`.
+1. Resolve `FEATURE_DIR=specs/<segment>/` from the segment after the last `/` of `git branch --show-current`:
+   - Stop and instruct the user to run `/speckit-worktree-create` when the segment fails to match `^[0-9]{3,}-`.
+   - Stop and point to `/speckit-specify`, `/speckit-plan`, or `/speckit-tasks` when `FEATURE_DIR/spec.md`, `FEATURE_DIR/plan.md`, or `FEATURE_DIR/tasks.md` is missing.
 
 2. Read `spec.md`, `plan.md`, `tasks.md`, `.specify/constitution.md`, and `data-model.md` when present.
 

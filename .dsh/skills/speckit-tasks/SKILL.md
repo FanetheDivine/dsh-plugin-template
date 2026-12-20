@@ -9,7 +9,9 @@ Generate `specs/<NNN>-<name>/tasks.md` organized by phase and user story from th
 
 ## Steps
 
-1. Derive `FEATURE_DIR=specs/<NNN>-<name>/` from the current branch `<type>/<NNN>-<name>`.
+1. Resolve `FEATURE_DIR=specs/<segment>/` from the segment after the last `/` of `git branch --show-current`:
+   - Stop and instruct the user to run `/speckit-worktree-create` when the segment fails to match `^[0-9]{3,}-`.
+   - Stop and point to `/speckit-specify` or `/speckit-plan` when `FEATURE_DIR/spec.md` or `FEATURE_DIR/plan.md` is missing.
 
 2. Read `plan.md`, `spec.md`, `.specify/templates/tasks-template.md`, `.specify/constitution.md`, and existing files under `FEATURE_DIR` including `data-model.md`, `contracts/`, `research.md`, and `quickstart.md`.
 

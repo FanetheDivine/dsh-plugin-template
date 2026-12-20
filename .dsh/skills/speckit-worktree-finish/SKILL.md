@@ -7,6 +7,11 @@ description: Push the feature branch, open a PR, wait for CI, reviews and the me
 
 Deliver the accepted feature via PR and clean up the worktree, or discard it in **abandon** mode. Select **abandon** mode when user input contains `abandon`, `放弃`, or `中断`.
 
+## Preconditions
+
+- Resolve `WORKTREE_PATH` (`git rev-parse --show-toplevel`), `BRANCH_NAME` (`git rev-parse --abbrev-ref HEAD`), and `MAIN_WORKTREE` (first `worktree` line of `git worktree list --porcelain`). Stop when `WORKTREE_PATH` equals `MAIN_WORKTREE`.
+- Verify the segment of `BRANCH_NAME` after the last `/` matches `^[0-9]{3,}-`, and set `FEATURE_DIR=specs/<segment>/`. Stop and report `BRANCH_NAME` when it fails to match.
+
 ## Deliver Mode
 
 Require explicit user acceptance before starting, and run inside `WORKTREE_PATH`:
@@ -30,10 +35,10 @@ Require explicit user acceptance before starting, and run inside `WORKTREE_PATH`
    - Exit 4: report `CONFLICTS` and stop.
    - Exit 1: report the error and stop.
 
-5. Push the branch, open a PR, and record `<PR>`:
+5. Push the branch. Open a PR and record `<PR>` only when no open PR exists for `<BRANCH_NAME>`, and reuse the existing `<PR>` on restarts from step 6 or 7:
    ```sh
    git push -u origin "<BRANCH_NAME>"
-   gh pr create --fill --base main
+   gh pr create --fill --base main   # first run only; skip when <PR> already exists
    ```
 
 6. Run the CI wait as a background job with no deadline. Keep at most one wait job active at a time:
@@ -67,4 +72,5 @@ Confirm with the user that uncommitted and unpushed work in `WORKTREE_PATH` will
    .specify/scripts/finish-worktree.sh --json --merged --path "<WORKTREE_PATH>"   # deliver
    .specify/scripts/finish-worktree.sh --json --abandon --path "<WORKTREE_PATH>"  # abandon
    ```
+   In deliver mode, when the script refuses removal due to uncommitted changes, unpushed commits, or merge state, report the reason and stop. Keep the worktree intact and forbid forced removal.
 4. Report the PR URL or discarded branch, cleanup status, and any `STASHED`, `TEMP_BRANCH`, `WARNINGS`, or sync failure.

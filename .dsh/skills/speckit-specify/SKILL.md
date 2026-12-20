@@ -9,13 +9,13 @@ Explore repository context, cache external references, and produce `specs/<NNN>-
 
 ## Steps
 
-1. Derive `FEATURE_DIR=specs/<NNN>-<name>/` and `SPEC_FILE=FEATURE_DIR/spec.md` from the current branch `<type>/<NNN>-<name>`.
+1. Resolve `FEATURE_DIR=specs/<segment>/` and `SPEC_FILE=FEATURE_DIR/spec.md` from the segment after the last `/` of `git branch --show-current`. Stop and instruct the user to run `/speckit-worktree-create` when the segment fails to match `^[0-9]{3,}-`.
 
 2. **Explore and cache**:
    - Inspect relevant source files, project docs, and `.specify/constitution.md`.
-   - Record findings, constraints, and facts in `FEATURE_DIR/research.md`.
-   - Fetch user-provided external docs or UI sources such as Figma URLs, web docs, and screenshots into `FEATURE_DIR/references/`.
-   - Record each source URL and cached local path in `FEATURE_DIR/research.md`.
+   - Initialize `FEATURE_DIR/research.md` from `.specify/templates/research-template.md` and record findings, constraints, and facts under `Repository Findings`.
+   - Fetch user-provided external docs or UI sources such as Figma URLs, web docs, and screenshots into `FEATURE_DIR/references/` and index them under `External References` in `FEATURE_DIR/research.md`.
+   - Follow `.specify/constitution.md` Principle V (Public References): commit only public URLs and repository-relative paths; for private or restricted sources, record sanitized summaries and omit private URLs.
 
 3. **Write `SPEC_FILE`**:
    - Read `.specify/templates/spec-template.md` and preserve its section order and headings.
