@@ -24,11 +24,11 @@ description: "Task list for Spec Kit skill guardrails and research template"
 
 **Independent Test**: 核查 5 个目标 `SKILL.md`，确认分支末段 `^[0-9]{3,}-` 校验、缺失前置产物中止提示以及 `speckit-worktree-finish` 的主工作区拦截与 deliver 模式禁止强删均准确落盘且行数增幅 ≤ 10 行。
 
-- [ ] T001 [P] [US1] Add `## Preconditions` (`WORKTREE_PATH == MAIN_WORKTREE` and `^[0-9]{3,}-` branch guard) and deliver-mode no-force-removal guard in `.dsh/skills/speckit-worktree-finish/SKILL.md`
-- [ ] T002 [P] [US1] Add branch format guard (`^[0-9]{3,}-`) and missing `spec.md`/`plan.md` abort guard in `.dsh/skills/speckit-tasks/SKILL.md`
-- [ ] T003 [P] [US1] Add branch format guard (`^[0-9]{3,}-`) and missing `spec.md`/`plan.md`/`tasks.md` abort guard in `.dsh/skills/speckit-analyze/SKILL.md`
-- [ ] T004 [P] [US1] Add branch format guard (`^[0-9]{3,}-`) and missing `spec.md`/`plan.md`/`tasks.md` abort guard in `.dsh/skills/speckit-converge/SKILL.md`
-- [ ] T005 [P] [US1] Add branch format guard (`^[0-9]{3,}-`) in `.dsh/skills/speckit-intake/SKILL.md`
+- [X] T001 [P] [US1] Add `## Preconditions` (`WORKTREE_PATH == MAIN_WORKTREE` and `^[0-9]{3,}-` branch guard) and deliver-mode no-force-removal guard in `.dsh/skills/speckit-worktree-finish/SKILL.md`
+- [X] T002 [P] [US1] Add branch format guard (`^[0-9]{3,}-`) and missing `spec.md`/`plan.md` abort guard in `.dsh/skills/speckit-tasks/SKILL.md`
+- [X] T003 [P] [US1] Add branch format guard (`^[0-9]{3,}-`) and missing `spec.md`/`plan.md`/`tasks.md` abort guard in `.dsh/skills/speckit-analyze/SKILL.md`
+- [X] T004 [P] [US1] Add branch format guard (`^[0-9]{3,}-`) and missing `spec.md`/`plan.md`/`tasks.md` abort guard in `.dsh/skills/speckit-converge/SKILL.md`
+- [X] T005 [P] [US1] Add branch format guard (`^[0-9]{3,}-`) in `.dsh/skills/speckit-intake/SKILL.md`
 
 **Checkpoint**: `speckit-worktree-finish` 与 4 个核心 skill 的前置安全护栏全部到位。
 
