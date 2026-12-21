@@ -17,7 +17,7 @@ Shared questioning protocol for `/speckit-specify` and `/speckit-plan`.
    - Adopt locally confirmed facts directly.
 
 2. **Provide context first**:
-   - Link active artifact files and relevant line ranges using GitHub Markdown links such as `[spec.md#L10-L25](specs/<NNN>-<name>/spec.md#L10-L25)` before listing questions.
+   - Link active artifact files and relevant line ranges before listing questions.
    - Summarize what has been drafted or discovered so the user knows what the questions refer to.
 
 3. **Track open questions**:
