@@ -25,13 +25,13 @@ disable-model-invocation: true
 
    ```sh
    gh run list --limit 3
-   .specify/scripts/wait-ci-run.sh <run-id>
+   ./scripts/wait-ci-run.sh <run-id>
    ```
 
-5. 确认 npm 上的版本与 `package.json` 一致：
+5. 等待 npm 上的版本与 `package.json` 一致：
 
    ```sh
-   npm view dsh-plugin-template version
+   ./scripts/wait-npm-version.sh
    ```
 
 6. 向用户汇报：
@@ -46,4 +46,4 @@ disable-model-invocation: true
 | `pnpm run full-check` 失败 | 停止发布，报告错误。版本号尚未改动 |
 | push 失败 | 报告错误，请用户确认远程权限后重试 `git push && git push --tags` |
 | CI 的 publish 失败 | 报告日志。常见原因是 npm 的 Trusted Publisher 没有绑定本仓库 |
-| npm 版本未更新 | npm 同步有延迟，等待一分钟后重查 |
+| npm 版本轮询超时 | 报告脚本输出的最后观测版本，请用户确认 npm 发布结果 |
