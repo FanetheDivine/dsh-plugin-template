@@ -4,6 +4,7 @@
 
 ### Changed
 
+- `pnpm build` 与 `pnpm dev` 为 `tsdown` 传入 `--logLevel warn`，抑制正常构建与热重建的 info 级冗余输出，保留警告与错误
 - 新增 `.dsh/skills/release/scripts/wait-npm-version.sh` 轮询 npm 上的包版本直到与 `package.json` 一致；`wait-ci-run.sh` 移入 `.dsh/skills/release/scripts/`，`release` skill 通过相对路径 `./scripts/` 调用两个脚本
 - 补齐 Spec Kit skill 安全护栏与研究产物约定：`speckit-worktree-finish` 增加主工作区拦截、deliver 模式禁止强删与重启交付复用已有 PR；8 个依赖特性分支的 skill 统一校验分支格式并拦截缺失前置产物；`speckit-implement` 补读 `spec.md`、落实分阶段 commit 并禁止提交环境变量文件与密钥等敏感凭证；新增 `.specify/templates/research-template.md` 统一两阶段 `research.md` 结构，并在 `speckit-specify` 与 `speckit-plan` 中要求外部缓存遵循宪章原则 V；`AGENTS.md` 步骤提交规则限定为产生文件变更的步骤
 - 升级项目宪章至 v3.0.0：重定义原则 II（五项测试原则）、原则 IV 交付门禁统一为 `pnpm format && pnpm run full-check`、新增原则 VII（脚本输出克制）并在 Governance 补充 Spec 阶段测试门禁表，同步更新模板、技能与文档

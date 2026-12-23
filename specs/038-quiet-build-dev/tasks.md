@@ -51,8 +51,8 @@ description: "Task list for 038-quiet-build-dev"
 
 **Purpose**: 同步变更记录、审查合规并执行全量质量门禁。
 
-- [ ] T005 在 `CHANGELOG.md` 的 `## Unreleased` → `### Changed` 新增一条记录，说明 `pnpm build` 与 `pnpm dev` 将 `tsdown` 日志级别设为 `warn`
-- [ ] T006 复核宪章原则 II、IV、VII 合规性并执行 `pnpm format && pnpm run full-check`（参考 `specs/038-quiet-build-dev/quickstart.md` 第 4 步），确认退出码为 0
+- [X] T005 在 `CHANGELOG.md` 的 `## Unreleased` → `### Changed` 新增一条记录，说明 `pnpm build` 与 `pnpm dev` 将 `tsdown` 日志级别设为 `warn`
+- [X] T006 复核宪章原则 II、IV、VII 合规性并执行 `pnpm format && pnpm run full-check`（参考 `specs/038-quiet-build-dev/quickstart.md` 第 4 步），确认退出码为 0
 
 ---
 
