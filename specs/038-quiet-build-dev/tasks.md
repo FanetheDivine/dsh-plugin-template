@@ -25,8 +25,8 @@ description: "Task list for 038-quiet-build-dev"
 
 ### Implementation & Verification for User Story 1
 
-- [ ] T001 [US1] 更新 `package.json` 的 `scripts.build`，将 `tsdown` 改为 `tsdown --logLevel warn`，保持 `tsc -p tsconfig.build.json && pnpm run test:dist --reporter=minimal --silent=passed-only` 不变
-- [ ] T002 [US1] 按 `specs/038-quiet-build-dev/quickstart.md` 第 1、3 步验证 `package.json` 的 `pnpm run build` 正常零 `tsdown` 噪音与语法错误非零退出（测试后还原临时改动）
+- [X] T001 [US1] 更新 `package.json` 的 `scripts.build`，将 `tsdown` 改为 `tsdown --logLevel warn`，保持 `tsc -p tsconfig.build.json && pnpm run test:dist --reporter=minimal --silent=passed-only` 不变
+- [X] T002 [US1] 按 `specs/038-quiet-build-dev/quickstart.md` 第 1、3 步验证 `package.json` 的 `pnpm run build` 正常零 `tsdown` 噪音与语法错误非零退出（测试后还原临时改动）
 
 **Checkpoint**: `pnpm build` 可独立验证且产物与错误语义完整。
 
