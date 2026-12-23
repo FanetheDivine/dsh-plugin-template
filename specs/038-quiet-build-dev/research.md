@@ -26,4 +26,24 @@
 
 ## Technical Decisions
 
-*待 `/speckit-plan` Phase 0 在需求确认后补充。*
+### Decision 1: 在 `package.json` 的 `dev` 与 `build` 脚本通过 CLI 传入 `--logLevel warn`
+
+- **Decision**: 将 `package.json` 中 `dev` 改为 `tsdown --watch --logLevel warn`，`build` 中的 `tsdown` 改为 `tsdown --logLevel warn`。
+- **Rationale**: `tsdown` 在 CLI 入口按 `flags.logLevel || "info"` 初始化 `globalLogger.level`，仅在 `tsdown.config.ts` 中配置 `logLevel` 仍会输出版本横幅、配置文件路径、`Build start` 与 `Cleaning` 行。通过 CLI 传 `--logLevel warn` 同时作用于全局日志器与各构建组日志器，正常构建与 watch 重建输出 0 行，同时保留打包警告与错误，并保持 `tsdown.config.ts` 仅描述构建配置本身。
+- **Alternatives considered**:
+  - 仅在 `tsdown.config.ts` 设置 `logLevel: 'warn'`：无法抑制 `globalLogger` 的启动与清理信息。
+  - 使用 `--logLevel error` 或 `--logLevel silent`：会掩盖打包警告（用户已确认选 `warn`）。
+
+### Decision 2: 保持 `build` 中的 `test:dist` 参数不变
+
+- **Decision**: `build` 末尾保留 `pnpm run test:dist --reporter=minimal --silent=passed-only`。
+- **Rationale**: 与用户确认结论一致，且与 `check` 中的 `test:code` 参数保持统一口径。
+- **Alternatives considered**:
+  - 改为 `pnpm -s run test:dist ...` 或完全静音：用户明确要求保持现状。
+
+### Decision 3: 文档与变更记录同步范围
+
+- **Decision**: 在 `CHANGELOG.md` 的 `Unreleased` 下记录 `dev` 与 `build` 收紧 `tsdown` 日志级别为 `warn`；`docs/development.md` 的命令表已准确描述两个命令职责，保持原样。
+- **Rationale**: 遵守宪章原则 III（单一文档归属与按分支维护 `CHANGELOG.md`）。
+- **Alternatives considered**:
+  - 在 `docs/development.md` 重复展开 CLI 参数细节：会与 `package.json` 形成双写，违背原则 III。
