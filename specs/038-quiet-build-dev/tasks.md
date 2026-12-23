@@ -40,8 +40,8 @@ description: "Task list for 038-quiet-build-dev"
 
 ### Implementation & Verification for User Story 2
 
-- [ ] T003 [US2] 更新 `package.json` 的 `scripts.dev`，将 `tsdown --watch` 改为 `tsdown --watch --logLevel warn`
-- [ ] T004 [US2] 按 `specs/038-quiet-build-dev/quickstart.md` 第 2 步验证 `package.json` 的 `pnpm run dev` 启动与源码保存重建均安静且产物更新（测试后还原临时改动并停止监听进程）
+- [X] T003 [US2] 更新 `package.json` 的 `scripts.dev`，将 `tsdown --watch` 改为 `tsdown --watch --logLevel warn`
+- [X] T004 [US2] 按 `specs/038-quiet-build-dev/quickstart.md` 第 2 步验证 `package.json` 的 `pnpm run dev` 启动与源码保存重建均安静且产物更新（测试后还原临时改动并停止监听进程）
 
 **Checkpoint**: `pnpm build` 与 `pnpm dev` 均已独立验证通过。
 

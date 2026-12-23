@@ -50,7 +50,7 @@
     "node": ">=24.9.0"
   },
   "scripts": {
-    "dev": "tsdown --watch",
+    "dev": "tsdown --watch --logLevel warn",
     "build": "tsdown --logLevel warn && tsc -p tsconfig.build.json && pnpm run test:dist --reporter=minimal --silent=passed-only",
     "check": "pnpm run typecheck && pnpm run lint --diagnostic-level=error && pnpm run test:code --reporter=minimal --silent=passed-only",
     "full-check": "pnpm run check && pnpm run build",
