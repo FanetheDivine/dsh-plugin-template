@@ -31,7 +31,7 @@ disable-model-invocation: true
 5. 等待 npm 上的版本与 `package.json` 一致：
 
    ```sh
-   .specify/scripts/wait-npm-version.sh
+   .dsh/skills/release/scripts/wait-npm-version.sh
    ```
 
 6. 向用户汇报：

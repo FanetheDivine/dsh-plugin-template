@@ -17,7 +17,7 @@ TIMEOUT=300
 MAX_ERRORS=5
 PACKAGE=""
 VERSION=""
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 PKG_FILE="$ROOT_DIR/package.json"
 
 die() {
