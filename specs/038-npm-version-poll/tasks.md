@@ -10,9 +10,9 @@
 
 **Independent Test**: 按 quickstart.md 用桩 `npm` 验证版本一致、延迟发布、超时与连续失败四类场景的输出与退出码。
 
-- [ ] T001 [US1] 创建可执行脚本 `.specify/scripts/wait-npm-version.sh`，从仓库根目录 `package.json` 读取 `Inputs.package` 与 `Inputs.targetVersion`，支持 `--package`、`--version`、`--interval`、`--timeout`、`--max-errors` 参数与 `NPM_BIN` 环境变量，非法参数或缺失字段输出错误并退出非 0
-- [ ] T002 [US1] 在 `.specify/scripts/wait-npm-version.sh` 实现轮询状态 `PollState.startedAt`、`PollState.lastVersion`、`PollState.errorCount`：匹配目标版本退出 0；版本变化输出摘要；未变化周期零输出；查询失败或空输出按 `errorCount` 重试并在超限时退出非 0；达到 `timeout` 输出含最后观测版本的超时行并退出非 0
-- [ ] T003 [US1] 按 `specs/038-npm-version-poll/quickstart.md` 用桩 `npm` 验证版本一致、延迟发布、超时与连续失败四类场景的输出与退出码
+- [X] T001 [US1] 创建可执行脚本 `.specify/scripts/wait-npm-version.sh`，从仓库根目录 `package.json` 读取 `Inputs.package` 与 `Inputs.targetVersion`，支持 `--package`、`--version`、`--interval`、`--timeout`、`--max-errors` 参数与 `NPM_BIN` 环境变量，非法参数或缺失字段输出错误并退出非 0
+- [X] T002 [US1] 在 `.specify/scripts/wait-npm-version.sh` 实现轮询状态 `PollState.startedAt`、`PollState.lastVersion`、`PollState.errorCount`：匹配目标版本退出 0；版本变化输出摘要；未变化周期零输出；查询失败或空输出按 `errorCount` 重试并在超限时退出非 0；达到 `timeout` 输出含最后观测版本的超时行并退出非 0
+- [X] T003 [US1] 按 `specs/038-npm-version-poll/quickstart.md` 用桩 `npm` 验证版本一致、延迟发布、超时与连续失败四类场景的输出与退出码
 
 **Checkpoint**: 脚本可独立运行并满足 FR-001 至 FR-005。
 
