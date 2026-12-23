@@ -34,8 +34,8 @@
 
 ## Phase 3: Polish & Cross-Cutting Concerns
 
-- [ ] T007 运行 `pnpm format && pnpm run full-check`，确认退出码为 0
-- [ ] T008 复核 `specs/038-npm-version-poll/quickstart.md` 命令与脚本实际参数一致
+- [X] T007 运行 `pnpm format && pnpm run full-check`，确认退出码为 0
+- [X] T008 复核 `specs/038-npm-version-poll/quickstart.md` 命令与脚本实际参数一致
 
 ---
 
