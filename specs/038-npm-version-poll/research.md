@@ -26,7 +26,7 @@
 
 ### Decision 3: 轮询与超时行为
 
-- **Decision**: 默认 `--interval 10`、`--timeout 300`、`--max-errors 5`。每轮执行 `npm view <package> version`；输出与目标版本相等即成功退出 0；超过总等待时长退出非 0 并打印最后观测到的版本；连续查询失败或输出为空超过 `--max-errors` 时中止。
+- **Decision**: 默认 `--interval 10`、`--timeout 300`、`--max-errors 5`。每轮执行 `npm view <package> version`，解释器可用环境变量 `NPM_BIN` 覆盖（默认 `npm`，与现有脚本的 `WORKTREE_GH` 约定一致）；输出与目标版本相等即成功退出 0；超过总等待时长退出非 0 并打印最后观测到的版本；连续查询失败或输出为空超过 `--max-errors` 时中止。
 - **Rationale**: npm 发布后同步通常在数秒到数分钟，5 分钟兜底避免发布流程无限挂起；连续错误上限区分临时网络抖动与持续故障。
 - **Alternatives considered**: 固定循环次数（无法直接表达 5 分钟等时长语义）；无限等待（CI 异常时 release 流程无法结束）。
 
