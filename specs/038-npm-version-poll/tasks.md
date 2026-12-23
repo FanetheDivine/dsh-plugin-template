@@ -24,9 +24,9 @@
 
 **Independent Test**: 核对 `.dsh/skills/release/SKILL.md`、`docs/development.md` 与 `CHANGELOG.md` 的引用与说明。
 
-- [ ] T004 [P] [US2] 更新 `.dsh/skills/release/SKILL.md` 第 5 步为运行 `.specify/scripts/wait-npm-version.sh`，并将失败处理表中 npm 版本未更新条目改为轮询超时处理
-- [ ] T005 [P] [US2] 在 `docs/development.md` 脚本清单增加 `wait-npm-version.sh` 条目
-- [ ] T006 [P] [US2] 在 `CHANGELOG.md` 的 `## Unreleased` 增加本次变更条目
+- [X] T004 [P] [US2] 更新 `.dsh/skills/release/SKILL.md` 第 5 步为运行 `.specify/scripts/wait-npm-version.sh`，并将失败处理表中 npm 版本未更新条目改为轮询超时处理
+- [X] T005 [P] [US2] 在 `docs/development.md` 脚本清单增加 `wait-npm-version.sh` 条目
+- [X] T006 [P] [US2] 在 `CHANGELOG.md` 的 `## Unreleased` 增加本次变更条目
 
 **Checkpoint**: skill 与文档指向新脚本，无残留单次 `npm view dsh-plugin-template version` 调用。
 

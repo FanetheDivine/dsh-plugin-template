@@ -180,6 +180,7 @@ worktree 与 CI 轮询脚本在 `.specify/scripts/`，配置在 `.specify/worktr
 - `wait-pr-checks.sh`：克制输出等待 PR CI 检查完成或快速失败。
 - `wait-pr-merge.sh`：克制输出等待 PR 合并、关闭、冲突或评审反馈。
 - `wait-ci-run.sh`：克制输出等待 GitHub Actions workflow run 完成。
+- `wait-npm-version.sh`：克制输出等待 npm 上的包版本与 `package.json` 一致。
 
 ## 文件地图
 
