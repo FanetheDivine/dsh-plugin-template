@@ -16,4 +16,10 @@
 
 ## Technical Decisions
 
-*待 `/speckit-plan` Phase 0 补充。*
+### Decision 1: `release` skill 命令块路径基准
+
+- **Decision**: 在 `.dsh/skills/release/SKILL.md` 的 `sh` 代码块中使用仓库根目录相对路径 `.dsh/skills/release/scripts/wait-ci-run.sh <run-id>` 与 `.dsh/skills/release/scripts/wait-npm-version.sh`，同步更新 `CHANGELOG.md` 第 8 行。
+- **Rationale**: 与仓库内 `speckit-worktree-create`、`speckit-worktree-finish` 及 `real-device-test` 的 `sh` 命令块约定一致；命令在主工作区根目录执行时无需切换目录或人工改写，也避免了与仓库根目录 `scripts/` 混淆。
+- **Alternatives considered**:
+  - 维持 `./scripts/...` 并在文档中补充「先 `cd` 到 skill 目录或自行改写路径」：仍与其余 skill 的仓库根基准冲突，且易直接报错。
+  - 将两个脚本迁回 `.specify/scripts/`：两脚本仅为 `release` skill 专用，保留在 `.dsh/skills/release/scripts/` 内聚性更好。
