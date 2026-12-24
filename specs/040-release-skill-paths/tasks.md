@@ -43,8 +43,8 @@ description: "Task list for unifying release skill script invocation paths"
 
 **Purpose**: 宪章审查、端到端路径验证与全量门禁
 
-- [ ] T004 对照 `.specify/constitution.md` 原则 II、III、V、VII 审查 `.dsh/skills/release/SKILL.md` 与 `CHANGELOG.md` 及测试范围合规性
-- [ ] T005 按 `specs/040-release-skill-paths/quickstart.md` 验证仓库根目录直接执行 `.dsh/skills/release/scripts/wait-ci-run.sh --help` 与 `.dsh/skills/release/scripts/wait-npm-version.sh --help`，并运行 `pnpm format && pnpm run full-check`
+- [X] T004 对照 `.specify/constitution.md` 原则 II、III、V、VII 审查 `.dsh/skills/release/SKILL.md` 与 `CHANGELOG.md` 及测试范围合规性
+- [X] T005 按 `specs/040-release-skill-paths/quickstart.md` 验证仓库根目录直接执行 `.dsh/skills/release/scripts/wait-ci-run.sh --help` 与 `.dsh/skills/release/scripts/wait-npm-version.sh --help`，并运行 `pnpm format && pnpm run full-check`
 
 ---
 
