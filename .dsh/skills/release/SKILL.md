@@ -25,13 +25,13 @@ disable-model-invocation: true
 
    ```sh
    gh run list --limit 3
-   ./scripts/wait-ci-run.sh <run-id>
+   .dsh/skills/release/scripts/wait-ci-run.sh <run-id>
    ```
 
 5. 等待 npm 上的版本与 `package.json` 一致：
 
    ```sh
-   ./scripts/wait-npm-version.sh
+   .dsh/skills/release/scripts/wait-npm-version.sh
    ```
 
 6. 向用户汇报：
