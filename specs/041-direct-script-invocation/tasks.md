@@ -69,8 +69,8 @@
 
 **Purpose**: 全仓验证与交付门禁。
 
-- [ ] T021 按 `specs/041-direct-script-invocation/quickstart.md` 执行 grep、索引 mode 与直接执行验证
-- [ ] T022 运行 `pnpm format && pnpm run full-check` 并确认退出码为 0
+- [X] T021 按 `specs/041-direct-script-invocation/quickstart.md` 执行 grep、索引 mode 与直接执行验证
+- [X] T022 运行 `pnpm format && pnpm run full-check` 并确认退出码为 0
 
 ---
 
