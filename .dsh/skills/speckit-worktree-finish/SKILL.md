@@ -43,18 +43,32 @@ Require explicit user acceptance before starting, and run inside `WORKTREE_PATH`
 
 6. Run the CI wait as a background job with no deadline. Keep at most one wait job active at a time:
    ```sh
-   .specify/scripts/wait-pr-checks.sh "<PR>"
-   ```
-   On non-zero exit, inspect the failed check output or `gh pr checks "<PR>"`, fix the issue, and restart from step 2.
-
-7. Run the merge and feedback wait as a background job. Leave merging the PR to the reviewer:
-   ```sh
-   .specify/scripts/wait-pr-merge.sh "<PR>"
+   .specify/scripts/wait-pr-checks.sh --base-branch main "<PR>"
    ```
    - `MERGED`: run Cleanup with `--merged`.
+   - Non-zero exit: handle by output token (before restarting from step 2, fetch and incorporate any external commits on `origin/<BRANCH_NAME>`):
+     - `FAILED`: inspect `gh pr checks "<PR>"` or failed run logs, fix the issue, and restart from step 2.
+     - `CONFLICTING` or `BEHIND`: restart from step 2.
+     - `FEEDBACK`: inspect `gh pr view "<PR>" --json reviews,comments` (and inline PR comments if needed), apply changes, and restart from step 2.
+     - `DRAFT`: run `gh pr ready "<PR>"` or confirm with the user if draft state is intentional, then restart from step 6.
+     - `BASE_MISMATCH`: run `gh pr edit "<PR>" --base main` or confirm with the user, then restart from step 2.
+     - `CLOSED`: report and stop.
+     - `ERROR:`: report the query, auth, or network error and stop after recovery fails.
+
+7. Run the merge and exception wait as a background job. Leave merging the PR to the reviewer:
+   ```sh
+   .specify/scripts/wait-pr-merge.sh --base-branch main "<PR>"
+   ```
+   Before restarting from step 2 on any exception below, fetch and incorporate any external commits on `origin/<BRANCH_NAME>`:
+   - `MERGED`: run Cleanup with `--merged`.
    - `CLOSED ...`: report and stop.
-   - `CONFLICTING`: restart from step 2.
-   - `FEEDBACK`: inspect `gh pr view "<PR>" --json reviews,comments`, apply changes, and restart from step 2.
+   - `CONFLICTING` or `BEHIND`: restart from step 2.
+   - `CHECKS_FAILED`: inspect `gh pr checks "<PR>"` or failed run logs, fix the issue, and restart from step 2.
+   - `FEEDBACK`: inspect `gh pr view "<PR>" --json reviews,comments` (and inline PR comments if needed), apply changes, and restart from step 2.
+   - `DRAFT`: run `gh pr ready "<PR>"` or confirm with the user if draft state is intentional, then restart from step 6.
+   - `BASE_MISMATCH ...`: run `gh pr edit "<PR>" --base main` or confirm with the user, then restart from step 2.
+   - `BLOCKED`: inspect branch protection blockers (unresolved conversations, commit signing, linear history, or missing required checks), resolve actionable items or report external blockers to the user, then restart from step 2 (or step 6/7 if no code changed).
+   - Non-zero exit (`ERROR:`): report the query, auth, or network error and stop after recovery fails.
 
 ## Abandon Mode
 
