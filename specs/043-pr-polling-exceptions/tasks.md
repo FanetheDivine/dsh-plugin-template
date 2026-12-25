@@ -22,9 +22,9 @@
 
 ### Implementation for User Story 1
 
-- [ ] T002 [US1] 在 `.specify/scripts/wait-pr-checks.sh` 中新增 `--base-branch` 参数、初始 `gh pr view` 基线采集并写入 `$TMP_DIR/baseline.json`，实现 `data-model.md` 的 `PRBaseline.reviewDecision`、`PRBaseline.expectedBaseBranch`、`PRBaseline.baseRefOid`、`PRBaseline.headRefOid` 与 `PRBaseline.feedbackMap`
-- [ ] T003 [US1] 在 `.specify/scripts/wait-pr-checks.sh` 的轮询循环内合并 `gh pr view` 与 `gh pr checks` 到单次 `node -e` 解析，维护 `data-model.md` 的 `PRPollCache.checkedBaseOid`、`PRPollCache.checkedHeadOid`、`PRPollCache.isBehind`，按优先级判定 `MERGED`、`CLOSED`、`BASE_MISMATCH`、`CONFLICTING`、`DRAFT`、`BEHIND`、`FEEDBACK` 与 `FAILED`/`PASS`，保持原则 VII 克制输出
-- [ ] T004 [US1] 按 `specs/043-pr-polling-exceptions/quickstart.md` 步骤 2 在隔离临时 git 仓库与 `WORKTREE_GH` 桩脚本中验证 `.specify/scripts/wait-pr-checks.sh` 全部验收场景
+- [X] T002 [US1] 在 `.specify/scripts/wait-pr-checks.sh` 中新增 `--base-branch` 参数、初始 `gh pr view` 基线采集并写入 `$TMP_DIR/baseline.json`，实现 `data-model.md` 的 `PRBaseline.reviewDecision`、`PRBaseline.expectedBaseBranch`、`PRBaseline.baseRefOid`、`PRBaseline.headRefOid` 与 `PRBaseline.feedbackMap`
+- [X] T003 [US1] 在 `.specify/scripts/wait-pr-checks.sh` 的轮询循环内合并 `gh pr view` 与 `gh pr checks` 到单次 `node -e` 解析，维护 `data-model.md` 的 `PRPollCache.checkedBaseOid`、`PRPollCache.checkedHeadOid`、`PRPollCache.isBehind`，按优先级判定 `MERGED`、`CLOSED`、`BASE_MISMATCH`、`CONFLICTING`、`DRAFT`、`BEHIND`、`FEEDBACK` 与 `FAILED`/`PASS`，保持原则 VII 克制输出
+- [X] T004 [US1] 按 `specs/043-pr-polling-exceptions/quickstart.md` 步骤 2 在隔离临时 git 仓库与 `WORKTREE_GH` 桩脚本中验证 `.specify/scripts/wait-pr-checks.sh` 全部验收场景
 
 **Checkpoint**: `wait-pr-checks.sh` 在存在任何 PR 异常时立即退出，不挂起在 `no checks reported yet`。
 
