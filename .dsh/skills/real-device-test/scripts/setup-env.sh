@@ -3,8 +3,8 @@
 # 1. 从仓库 package.json 解析锁定的 @deepseek-ai/dsh-* 版本，在隔离临时缓存目录安装同版本 @deepseek-ai/dsh。
 # 2. 在临时目录创建独立 DSH_HOME、独立 profile 与独立 test-workspace，严禁触碰 ~/.dsh 或将仓库作为工作区。
 # 用法：
-#   bash setup-env.sh <插件仓库绝对路径> [profile名]
-#   eval "$(bash setup-env.sh --export <插件仓库绝对路径> [profile名])"
+#   .dsh/skills/real-device-test/scripts/setup-env.sh <插件仓库绝对路径> [profile名]
+#   eval "$(.dsh/skills/real-device-test/scripts/setup-env.sh --export <插件仓库绝对路径> [profile名])"
 set -euo pipefail
 
 EXPORT_MODE=0
@@ -37,7 +37,7 @@ to_posix_path() {
   fi
 }
 
-REPO_IN=${1:?用法: bash setup-env.sh [--export] <插件仓库绝对路径> [profile名]}
+REPO_IN=${1:?用法: $0 [--export] <插件仓库绝对路径> [profile名]}
 REPO=$(to_host_path "$REPO_IN")
 REPO_U=$(to_posix_path "$REPO_IN")
 PLUGIN=$(node -p "require(process.argv[1]).name" "$REPO/package.json")
@@ -288,7 +288,7 @@ if [ "$EXPORT_MODE" = "1" ]; then
 else
   printf '\n隔离环境就绪。依次执行：\n%s\n' "$EXPORTS"
   printf '  (cd "%s" && node run-test.mjs)\n' "$PDIR_U"
-  printf '  eval "$(bash "%s/gui-up.sh" "%s")"\n' "$SCRIPTS_DIR" "$PROFILE"
+  printf '  eval "$("%s/gui-up.sh" "%s")"\n' "$SCRIPTS_DIR" "$PROFILE"
   printf '  (cd "%s" && node "%s/browser-test.mjs")\n' "$REPO_U" "$SCRIPTS_DIR"
-  printf '  bash "%s/gui-down.sh" "%s"\n' "$SCRIPTS_DIR" "$PROFILE"
+  printf '  "%s/gui-down.sh" "%s"\n' "$SCRIPTS_DIR" "$PROFILE"
 fi

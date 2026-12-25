@@ -11,10 +11,10 @@
 ## 搭建与启动
 
 ```sh
-bash .dsh/skills/real-device-test/scripts/setup-env.sh <repo> rdt-hot
+.dsh/skills/real-device-test/scripts/setup-env.sh <repo> rdt-hot
 export RDT_PROFILE=rdt-hot RDT_PROFILE_DIR=<profile目录> RDT_REPO=<repo>
 cd <profile目录> && node run-test.mjs
-eval $(bash <repo>/.dsh/skills/real-device-test/scripts/gui-up.sh rdt-hot)
+eval $(<repo>/.dsh/skills/real-device-test/scripts/gui-up.sh rdt-hot)
 cd <repo> && node .dsh/skills/real-device-test/scripts/browser-test.mjs
 ```
 

@@ -1,10 +1,10 @@
 #!/bin/bash
 # 在后台启动隔离 profile 的 GUI，记录真实 OS PID，并从日志提取访问 token 与实际端口。
-# 用法：eval "$(bash gui-up.sh <profile名> [端口])"
+# 用法：eval "$(.dsh/skills/real-device-test/scripts/gui-up.sh <profile名> [端口])"
 # 前置：已通过 setup-env.sh 导出隔离 DSH_HOME 与 RDT_DSH_PKG。
 set -euo pipefail
 
-PROFILE=${1:?用法: bash gui-up.sh <profile名> [端口]}
+PROFILE=${1:?用法: $0 <profile名> [端口]}
 PORT=${2:-${RDT_GUI_PORT:-0}}
 SCRIPTS_DIR=$(cd "$(dirname "$0")" && pwd)
 
@@ -58,7 +58,7 @@ fi
 cd "$PDIR" || exit 1
 
 if [ -f gui.pid ]; then
-  bash "$SCRIPTS_DIR/gui-down.sh" "$PROFILE" >&2 || true
+  "$SCRIPTS_DIR/gui-down.sh" "$PROFILE" >&2 || true
 fi
 
 # 跨平台检测指定端口是否被占用
@@ -97,7 +97,7 @@ process.stdout.write(String(child.pid));
 printf '%s\n' "$GUI_PID" >gui.pid
 
 cleanup_on_fail() {
-  bash "$SCRIPTS_DIR/gui-down.sh" "$PROFILE" >&2 || true
+  "$SCRIPTS_DIR/gui-down.sh" "$PROFILE" >&2 || true
 }
 
 is_alive() {

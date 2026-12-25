@@ -37,9 +37,9 @@ pnpm check
 ## 实机回归
 
 ```sh
-bash .dsh/skills/real-device-test/scripts/setup-env.sh <repo> [profile名]
+.dsh/skills/real-device-test/scripts/setup-env.sh <repo> [profile名]
 cd <profile目录> && node run-test.mjs
-eval $(bash .dsh/skills/real-device-test/scripts/gui-up.sh <profile名>)
+eval $(.dsh/skills/real-device-test/scripts/gui-up.sh <profile名>)
 node .dsh/skills/real-device-test/scripts/browser-test.mjs
 ```
 

@@ -58,6 +58,6 @@ pnpm format && pnpm check
 
 按 `.dsh/skills/real-device-test/SKILL.md` 运行：
 
-1. `bash .dsh/skills/real-device-test/scripts/setup-env.sh <repo>`，宿主版本取自 `package.json`，为 `0.2.2-rc.3`。
+1. `.dsh/skills/real-device-test/scripts/setup-env.sh <repo>`，宿主版本取自 `package.json`，为 `0.2.2-rc.3`。
 2. 运行后端用例与浏览器用例。
 3. 确认插件装载、`demo_echo` 工具调用与 `agent/created` 日志。

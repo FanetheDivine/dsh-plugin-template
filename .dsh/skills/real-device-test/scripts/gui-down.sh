@@ -1,9 +1,9 @@
 #!/bin/bash
 # 按隔离 profile 记录的 gui.pid 精确停止本次实机测试启动的 GUI 进程，不影响本机其他进程。
-# 用法：bash gui-down.sh <profile名>
+# 用法：.dsh/skills/real-device-test/scripts/gui-down.sh <profile名>
 set -euo pipefail
 
-PROFILE=${1:?用法: bash gui-down.sh <profile名>}
+PROFILE=${1:?用法: $0 <profile名>}
 if [ -z "${DSH_HOME:-}" ]; then
   echo "错误：DSH_HOME 未设置，拒绝停止未知进程" >&2
   exit 1

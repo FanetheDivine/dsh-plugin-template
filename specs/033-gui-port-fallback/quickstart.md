@@ -19,7 +19,7 @@ pnpm format && pnpm check
 ## 实机验证（可选）
 
 1. 在 Git Bash 中占用 3210 端口，例如另起一个监听 3210 的进程。
-2. 执行 `eval $(bash .dsh/skills/real-device-test/scripts/gui-up.sh <profile名>)`。
+2. 执行 `eval $(.dsh/skills/real-device-test/scripts/gui-up.sh <profile名>)`。
 3. 预期：
    - 占用 3210 的进程仍在运行。
    - `echo $RDT_GUI_PORT` 不是 3210。

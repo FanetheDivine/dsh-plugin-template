@@ -33,7 +33,7 @@ description: 在完全隔离的同版本真实 DSH 宿主上端到端测试本�
 ## 阶段 1：搭建完全隔离环境
 
 ```sh
-eval "$(bash .dsh/skills/real-device-test/scripts/setup-env.sh --export "$(pwd)" "rdt-$(date +%Y%m%d-%H%M%S)")"
+eval "$(.dsh/skills/real-device-test/scripts/setup-env.sh --export "$(pwd)" "rdt-$(date +%Y%m%d-%H%M%S)")"
 ```
 
 脚本依次完成：
@@ -65,7 +65,7 @@ eval "$(bash .dsh/skills/real-device-test/scripts/setup-env.sh --export "$(pwd)"
 ## 阶段 3：启动隔离 GUI 并执行浏览器用例（C）
 
 ```sh
-eval "$(bash .dsh/skills/real-device-test/scripts/gui-up.sh "$RDT_PROFILE")"
+eval "$(.dsh/skills/real-device-test/scripts/gui-up.sh "$RDT_PROFILE")"
 node .dsh/skills/real-device-test/scripts/browser-test.mjs
 ```
 
@@ -83,7 +83,7 @@ node .dsh/skills/real-device-test/scripts/browser-test.mjs
 ## 阶段 4：停止隔离 GUI 并清理
 
 ```sh
-bash .dsh/skills/real-device-test/scripts/gui-down.sh "$RDT_PROFILE"
+.dsh/skills/real-device-test/scripts/gui-down.sh "$RDT_PROFILE"
 ```
 
 - `gui-down.sh` 按 `$RDT_PROFILE_DIR/gui.pid` 精确停止本次测试 GUI 进程树并清理 `gui.pid`。

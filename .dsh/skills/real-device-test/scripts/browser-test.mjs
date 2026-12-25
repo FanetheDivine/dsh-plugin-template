@@ -11,7 +11,10 @@ import { chromium } from 'playwright';
 
 const root = process.env.RDT_PROFILE_DIR ?? dirname(fileURLToPath(import.meta.url));
 const url = process.env.RDT_GUI_URL;
-if (!url) throw new Error('RDT_GUI_URL 必填：先 eval "$(bash gui-up.sh <profile名>)"');
+if (!url)
+  throw new Error(
+    'RDT_GUI_URL 必填：先 eval "$(.dsh/skills/real-device-test/scripts/gui-up.sh <profile名>)"',
+  );
 const REPO = process.env.RDT_REPO;
 if (!REPO) throw new Error('RDT_REPO 必填：插件仓库绝对路径');
 const WORKSPACE = process.env.RDT_WORKSPACE;

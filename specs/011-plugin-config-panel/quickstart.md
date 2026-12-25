@@ -13,9 +13,9 @@ pnpm format && pnpm check && pnpm build
 
 按 `.dsh/skills/real-device-test` 的流程：
 
-1. `bash .dsh/skills/real-device-test/scripts/setup-env.sh <仓库路径>` 搭建 profile。
+1. `.dsh/skills/real-device-test/scripts/setup-env.sh <仓库路径>` 搭建 profile。
 2. `node run-test.mjs`：A1 与 B1–B5 全部通过。
-3. `eval $(bash .dsh/skills/real-device-test/scripts/gui-up.sh <profile>)` 启动 GUI。
+3. `eval $(.dsh/skills/real-device-test/scripts/gui-up.sh <profile>)` 启动 GUI。
 4. `node .dsh/skills/real-device-test/scripts/browser-test.mjs`：C1–C5 全部通过。
 
 ## 手动验证
