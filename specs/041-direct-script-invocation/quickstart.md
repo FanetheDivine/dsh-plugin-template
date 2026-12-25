@@ -44,9 +44,19 @@
    .dsh/skills/real-device-test/scripts/gui-down.sh
    ```
 
-   期望：输出用法提示，其中命令使用 `./<script>.sh`，不出现 `bash` 前缀；退出码为 1。
+   期望：输出用法提示，其中命令使用从仓库根目录可直接执行的路径，不出现 `bash` 前缀；退出码为 1。
 
-5. 运行交付门禁：
+5. 执行文档中的直接调用链路：
+
+   ```sh
+   eval "$(.dsh/skills/real-device-test/scripts/setup-env.sh --export "$(pwd)" "rdt-check")"
+   eval "$(.dsh/skills/real-device-test/scripts/gui-up.sh "$RDT_PROFILE")"
+   .dsh/skills/real-device-test/scripts/gui-down.sh "$RDT_PROFILE"
+   ```
+
+   期望：三条命令均正常执行，`gui-up.sh` 输出 GUI 地址，`gui-down.sh` 停止对应进程并退出 0。
+
+6. 运行交付门禁：
 
    ```sh
    pnpm format && pnpm run full-check

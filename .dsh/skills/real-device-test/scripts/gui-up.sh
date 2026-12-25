@@ -1,10 +1,10 @@
 #!/bin/bash
 # 在后台启动隔离 profile 的 GUI，记录真实 OS PID，并从日志提取访问 token 与实际端口。
-# 用法：eval "$(./gui-up.sh <profile名> [端口])"
+# 用法：eval "$(.dsh/skills/real-device-test/scripts/gui-up.sh <profile名> [端口])"
 # 前置：已通过 setup-env.sh 导出隔离 DSH_HOME 与 RDT_DSH_PKG。
 set -euo pipefail
 
-PROFILE=${1:?用法: ./gui-up.sh <profile名> [端口]}
+PROFILE=${1:?用法: $0 <profile名> [端口]}
 PORT=${2:-${RDT_GUI_PORT:-0}}
 SCRIPTS_DIR=$(cd "$(dirname "$0")" && pwd)
 

@@ -20,7 +20,7 @@ pnpm format && pnpm run full-check
 # 分别用管道运行以模拟非 TTY 后台任务：
 WORKTREE_GH="<mock-gh>" .specify/scripts/wait-pr-checks.sh --interval 1 123 | cat
 WORKTREE_GH="<mock-gh>" .specify/scripts/wait-pr-merge.sh 123 | cat
-WORKTREE_GH="<mock-gh>" .specify/scripts/wait-ci-run.sh --interval 1 999 | cat
+WORKTREE_GH="<mock-gh>" .dsh/skills/release/scripts/wait-ci-run.sh --interval 1 999 | cat
 ```
 
 预期结果：

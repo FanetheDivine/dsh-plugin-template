@@ -74,6 +74,16 @@
 
 ---
 
+## Phase 6: PR Feedback
+
+**Purpose**: 修复 PR 评审反馈，确保每个受影响示例可直接执行。
+
+- [X] T023 修改 `specs/036-tests-and-scripts/quickstart.md` 中失效的 `.specify/scripts/wait-ci-run.sh` 路径为 `.dsh/skills/release/scripts/wait-ci-run.sh`
+- [X] T024 修改 `.dsh/skills/real-device-test/scripts/gui-up.sh`、`gui-down.sh`、`setup-env.sh` 的用法注释为仓库相对路径，参数错误提示使用 `$0`
+- [X] T025 修改 `.dsh/skills/real-device-test/scripts/browser-test.mjs` 的 `RDT_GUI_URL` 错误提示为仓库相对路径，并直接执行验证 setup-env、gui-up 与 gui-down 调用链路
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies
@@ -83,6 +93,7 @@
 - **User Story 1 (Phase 3)**: 依赖 Phase 2。
 - **User Story 2 (Phase 4)**: 依赖 Phase 2，与 US1 文件不重叠。
 - **Polish (Phase 5)**: 依赖 Phase 3 与 Phase 4。
+- **PR Feedback (Phase 6)**: 依赖 Phase 5，处理 PR 评审反馈。
 
 ### Parallel Opportunities
 
