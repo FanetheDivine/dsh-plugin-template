@@ -13,8 +13,8 @@
 2. 在仓库根目录执行脚本 `--help` 验证路径可直接解析：
 
    ```sh
-   bash .dsh/skills/release/scripts/wait-ci-run.sh --help
-   bash .dsh/skills/release/scripts/wait-npm-version.sh --help
+   .dsh/skills/release/scripts/wait-ci-run.sh --help
+   .dsh/skills/release/scripts/wait-npm-version.sh --help
    ```
 
    预期两个命令均退出 0 并输出对应 Usage 说明。

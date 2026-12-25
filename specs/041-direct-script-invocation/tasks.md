@@ -35,16 +35,16 @@
 
 **Independent Test**: `git grep` 确认文档与 skill 中无 `bash <script>.sh` 调用示例，直接执行示例脚本成功。
 
-- [ ] T007 [P] [US1] 修改 `.dsh/skills/real-device-test/SKILL.md` 中 3 处 `bash` 调用示例为直接执行脚本路径
-- [ ] T008 [P] [US1] 修改 `.dsh/skills/real-device-test/references/pitfalls.md` 中 1 处 `eval "$(bash ...)"` 示例为直接执行
-- [ ] T009 [P] [US1] 修改 `specs/005-upgrade-dsh-deps/quickstart.md` 中 `setup-env.sh` 示例为直接执行
-- [ ] T010 [P] [US1] 修改 `specs/008-web-client-example/quickstart.md` 中 `setup-env.sh` 与 `gui-up.sh` 示例为直接执行
-- [ ] T011 [P] [US1] 修改 `specs/011-plugin-config-panel/quickstart.md` 中 `setup-env.sh` 与 `gui-up.sh` 示例为直接执行
-- [ ] T012 [P] [US1] 修改 `specs/013-i18n-metadata/quickstart.md` 中 `setup-env.sh` 示例为直接执行
-- [ ] T013 [P] [US1] 修改 `specs/020-hot-plugin-update/quickstart.md` 中 `setup-env.sh` 与 `gui-up.sh` 示例为直接执行
-- [ ] T014 [P] [US1] 修改 `specs/033-gui-port-fallback/quickstart.md` 中 `gui-up.sh` 示例为直接执行
-- [ ] T015 [P] [US1] 修改 `specs/036-tests-and-scripts/quickstart.md` 中 6 处 `setup-env.sh`、`gui-up.sh`、`gui-down.sh`、`wait-pr-checks.sh`、`wait-pr-merge.sh`、`wait-ci-run.sh` 示例为直接执行，保留 `WORKTREE_GH="<mock-gh>"` 环境变量前缀
-- [ ] T016 [P] [US1] 修改 `specs/040-release-skill-paths/quickstart.md` 中 `wait-ci-run.sh` 与 `wait-npm-version.sh` 示例为直接执行
+- [X] T007 [P] [US1] 修改 `.dsh/skills/real-device-test/SKILL.md` 中 3 处 `bash` 调用示例为直接执行脚本路径
+- [X] T008 [P] [US1] 修改 `.dsh/skills/real-device-test/references/pitfalls.md` 中 1 处 `eval "$(bash ...)"` 示例为直接执行
+- [X] T009 [P] [US1] 修改 `specs/005-upgrade-dsh-deps/quickstart.md` 中 `setup-env.sh` 示例为直接执行
+- [X] T010 [P] [US1] 修改 `specs/008-web-client-example/quickstart.md` 中 `setup-env.sh` 与 `gui-up.sh` 示例为直接执行
+- [X] T011 [P] [US1] 修改 `specs/011-plugin-config-panel/quickstart.md` 中 `setup-env.sh` 与 `gui-up.sh` 示例为直接执行
+- [X] T012 [P] [US1] 修改 `specs/013-i18n-metadata/quickstart.md` 中 `setup-env.sh` 示例为直接执行
+- [X] T013 [P] [US1] 修改 `specs/020-hot-plugin-update/quickstart.md` 中 `setup-env.sh` 与 `gui-up.sh` 示例为直接执行
+- [X] T014 [P] [US1] 修改 `specs/033-gui-port-fallback/quickstart.md` 中 `gui-up.sh` 示例为直接执行
+- [X] T015 [P] [US1] 修改 `specs/036-tests-and-scripts/quickstart.md` 中 6 处 `setup-env.sh`、`gui-up.sh`、`gui-down.sh`、`wait-pr-checks.sh`、`wait-pr-merge.sh`、`wait-ci-run.sh` 示例为直接执行，保留 `WORKTREE_GH="<mock-gh>"` 环境变量前缀
+- [X] T016 [P] [US1] 修改 `specs/040-release-skill-paths/quickstart.md` 中 `wait-ci-run.sh` 与 `wait-npm-version.sh` 示例为直接执行
 
 **Checkpoint**: 文档与 skill 示例中不再出现 `bash <script>.sh`。
 

@@ -18,9 +18,9 @@ pnpm format && pnpm run full-check
 
 ```sh
 # 分别用管道运行以模拟非 TTY 后台任务：
-WORKTREE_GH="<mock-gh>" bash .specify/scripts/wait-pr-checks.sh --interval 1 123 | cat
-WORKTREE_GH="<mock-gh>" bash .specify/scripts/wait-pr-merge.sh 123 | cat
-WORKTREE_GH="<mock-gh>" bash .specify/scripts/wait-ci-run.sh --interval 1 999 | cat
+WORKTREE_GH="<mock-gh>" .specify/scripts/wait-pr-checks.sh --interval 1 123 | cat
+WORKTREE_GH="<mock-gh>" .specify/scripts/wait-pr-merge.sh 123 | cat
+WORKTREE_GH="<mock-gh>" .specify/scripts/wait-ci-run.sh --interval 1 999 | cat
 ```
 
 预期结果：
@@ -35,17 +35,17 @@ WORKTREE_GH="<mock-gh>" bash .specify/scripts/wait-ci-run.sh --interval 1 999 | 
 
 ```sh
 # 1) 搭建四重隔离环境并导出隔离环境变量
-eval "$(bash .dsh/skills/real-device-test/scripts/setup-env.sh --export "$(pwd)" "rdt-$(date +%Y%m%d-%H%M%S)")"
+eval "$(.dsh/skills/real-device-test/scripts/setup-env.sh --export "$(pwd)" "rdt-$(date +%Y%m%d-%H%M%S)")"
 
 # 2) 后端装载与热重载用例（A1, B1-B5）
 (cd "$RDT_PROFILE_DIR" && node run-test.mjs)
 
 # 3) 启动隔离 GUI 并执行浏览器用例（C1-C5 + 控制台 0 error）
-eval "$(bash .dsh/skills/real-device-test/scripts/gui-up.sh "$RDT_PROFILE")"
+eval "$(.dsh/skills/real-device-test/scripts/gui-up.sh "$RDT_PROFILE")"
 node .dsh/skills/real-device-test/scripts/browser-test.mjs
 
 # 4) 精确停止隔离 GUI 进程并验证无残留
-bash .dsh/skills/real-device-test/scripts/gui-down.sh "$RDT_PROFILE"
+.dsh/skills/real-device-test/scripts/gui-down.sh "$RDT_PROFILE"
 ```
 
 预期结果：

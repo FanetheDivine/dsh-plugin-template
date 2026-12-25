@@ -31,7 +31,7 @@ pnpm format && pnpm check
 ## 4. 实机核对（推荐）
 
 ```sh
-bash .dsh/skills/real-device-test/scripts/setup-env.sh <仓库绝对路径>
+.dsh/skills/real-device-test/scripts/setup-env.sh <仓库绝对路径>
 ```
 
 按脚本结尾提示启动隔离 profile，然后：
