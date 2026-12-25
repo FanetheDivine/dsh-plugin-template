@@ -75,8 +75,8 @@
 
 **Purpose**: 全量语法、shebang、权限位检查、规则审查与交付门禁。
 
-- [ ] T016 按 `specs/042-harden-workflow-scripts/quickstart.md` 步骤 1 检查全部 `.sh` 脚本语法、shebang 与 `100755` 索引 mode
-- [ ] T017 审查全部变更是否符合 `.specify/constitution.md` 原则 II、IV、V、VII，并运行 `pnpm format && pnpm run full-check` 确认退出码为 0
+- [X] T016 按 `specs/042-harden-workflow-scripts/quickstart.md` 步骤 1 检查全部 `.sh` 脚本语法、shebang 与 `100755` 索引 mode
+- [X] T017 审查全部变更是否符合 `.specify/constitution.md` 原则 II、IV、V、VII，并运行 `pnpm format && pnpm run full-check` 确认退出码为 0
 
 ---
 
