@@ -18,12 +18,12 @@
 
 **Purpose**: 补齐脚本可执行位，保证两个用户故事的直接调用在 POSIX 上成立。
 
-- [ ] T001 [P] 将 `.dsh/skills/real-device-test/scripts/gui-down.sh` 的 Git 索引 mode 设为 `100755`
-- [ ] T002 [P] 将 `.dsh/skills/release/scripts/wait-ci-run.sh` 的 Git 索引 mode 设为 `100755`
-- [ ] T003 [P] 将 `.dsh/skills/release/scripts/wait-npm-version.sh` 的 Git 索引 mode 设为 `100755`
-- [ ] T004 [P] 将 `.specify/scripts/sync-baseline.sh` 的 Git 索引 mode 设为 `100755`
-- [ ] T005 [P] 将 `.specify/scripts/wait-pr-checks.sh` 的 Git 索引 mode 设为 `100755`
-- [ ] T006 [P] 将 `.specify/scripts/wait-pr-merge.sh` 的 Git 索引 mode 设为 `100755`
+- [X] T001 [P] 将 `.dsh/skills/real-device-test/scripts/gui-down.sh` 的 Git 索引 mode 设为 `100755`
+- [X] T002 [P] 将 `.dsh/skills/release/scripts/wait-ci-run.sh` 的 Git 索引 mode 设为 `100755`
+- [X] T003 [P] 将 `.dsh/skills/release/scripts/wait-npm-version.sh` 的 Git 索引 mode 设为 `100755`
+- [X] T004 [P] 将 `.specify/scripts/sync-baseline.sh` 的 Git 索引 mode 设为 `100755`
+- [X] T005 [P] 将 `.specify/scripts/wait-pr-checks.sh` 的 Git 索引 mode 设为 `100755`
+- [X] T006 [P] 将 `.specify/scripts/wait-pr-merge.sh` 的 Git 索引 mode 设为 `100755`
 
 **Checkpoint**: 全部 `.sh` 脚本索引 mode 为 `100755`，两个用户故事可开始实现。
 
