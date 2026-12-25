@@ -65,9 +65,9 @@
 
 **Purpose**: 补充 `CHANGELOG.md`、执行全量脚本与仓库交付门禁检查。
 
-- [ ] T010 在 `CHANGELOG.md` 的 `## Unreleased` 下补充本次 PR 异常轮询改进条目
-- [ ] T011 执行 `specs/043-pr-polling-exceptions/quickstart.md` 步骤 1（语法、shebang、`node -e` 计数、`100755` 模式）与全部桩脚本端到端回归
-- [ ] T012 运行 `pnpm format && pnpm run full-check` 确认退出码为 `0`
+- [X] T010 在 `CHANGELOG.md` 的 `## Unreleased` 下补充本次 PR 异常轮询改进条目
+- [X] T011 执行 `specs/043-pr-polling-exceptions/quickstart.md` 步骤 1（语法、shebang、`node -e` 计数、`100755` 模式）与全部桩脚本端到端回归
+- [X] T012 运行 `pnpm format && pnpm run full-check` 确认退出码为 `0`
 
 ## Dependencies & Execution Order
 
