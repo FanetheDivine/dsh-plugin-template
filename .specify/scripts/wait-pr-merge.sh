@@ -75,17 +75,30 @@ trap cleanup EXIT
 OUT_FILE="$TMP_DIR/out.json"
 ERR_FILE="$TMP_DIR/err.txt"
 
-if ! "$GH" pr view "$PR" --json reviews,comments >"$OUT_FILE" 2>"$ERR_FILE"; then
+if ! "$GH" pr view "$PR" --json reviewDecision,reviews,comments >"$OUT_FILE" 2>"$ERR_FILE"; then
   err_msg="$(head -n 1 "$ERR_FILE" | tr -d '\r')"
   die "failed to read initial PR #${PR} baseline: ${err_msg:-unknown error}"
 fi
 
-base="$(node -e '
+base_info="$(node -e '
 const fs = require("node:fs");
 const d = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-const count = (Array.isArray(d.reviews) ? d.reviews.length : 0) + (Array.isArray(d.comments) ? d.comments.length : 0);
-process.stdout.write(String(count));
+const isBot = (item) => {
+  const author = item && typeof item === "object" ? item.author : null;
+  if (!author || typeof author !== "object") return false;
+  if (author.is_bot === true) return true;
+  return /\[bot\]$/i.test(String(author.login ?? ""));
+};
+const reviews = Array.isArray(d.reviews) ? d.reviews.filter((item) => !isBot(item)).length : 0;
+const comments = Array.isArray(d.comments) ? d.comments.filter((item) => !isBot(item)).length : 0;
+const decision = String(d.reviewDecision ?? "");
+process.stdout.write(`${reviews + comments}\n${decision}\n`);
 ' "$OUT_FILE")"
+
+{
+  IFS= read -r base || true
+  IFS= read -r base_decision || true
+} <<<"$base_info"
 
 echo "[wait-pr-merge] waiting for PR #${PR} merge or feedback (baseline=${base})" >&2
 
@@ -112,39 +125,52 @@ while :; do
     parsed="$(node -e '
 const fs = require("node:fs");
 const base = Number(process.argv[2]);
+const baseDecision = String(process.argv[3] ?? "");
+const isBot = (item) => {
+  const author = item && typeof item === "object" ? item.author : null;
+  if (!author || typeof author !== "object") return false;
+  if (author.is_bot === true) return true;
+  return /\[bot\]$/i.test(String(author.login ?? ""));
+};
 let d;
 try {
   d = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
 } catch (err) {
-  process.stdout.write(JSON.stringify({ kind: "parse_error", message: String(err.message || err) }));
+  const msg = String(err.message || err).replace(/[\r\n]+/g, " ");
+  process.stdout.write(`parse_error\n${msg}\n`);
   process.exit(0);
 }
 const state = String(d.state ?? "");
 const mergedAt = d.mergedAt ? String(d.mergedAt) : "none";
 const mergeable = String(d.mergeable ?? "");
 const reviewDecision = String(d.reviewDecision ?? "");
-const reviews = Array.isArray(d.reviews) ? d.reviews.length : 0;
-const comments = Array.isArray(d.comments) ? d.comments.length : 0;
+const reviews = Array.isArray(d.reviews) ? d.reviews.filter((item) => !isBot(item)).length : 0;
+const comments = Array.isArray(d.comments) ? d.comments.filter((item) => !isBot(item)).length : 0;
 
 if (state === "MERGED") {
-  process.stdout.write(JSON.stringify({ kind: "done", token: "MERGED" }));
+  process.stdout.write("done\nMERGED\n");
 } else if (state === "CLOSED") {
-  process.stdout.write(JSON.stringify({ kind: "done", token: `CLOSED ${mergedAt}` }));
+  process.stdout.write(`done\nCLOSED ${mergedAt}\n`);
 } else if (mergeable === "CONFLICTING") {
-  process.stdout.write(JSON.stringify({ kind: "done", token: "CONFLICTING" }));
-} else if (reviewDecision === "CHANGES_REQUESTED" || reviews + comments > base) {
-  process.stdout.write(JSON.stringify({ kind: "done", token: "FEEDBACK" }));
+  process.stdout.write("done\nCONFLICTING\n");
+} else if ((reviewDecision === "CHANGES_REQUESTED" && baseDecision !== "CHANGES_REQUESTED") || reviews + comments > base) {
+  process.stdout.write("done\nFEEDBACK\n");
 } else {
   const signature = `${state}|${mergeable}|${reviewDecision}|${reviews}|${comments}`;
   const summary = `state=${state || "UNKNOWN"} mergeable=${mergeable || "UNKNOWN"} review=${reviewDecision || "NONE"}`;
-  process.stdout.write(JSON.stringify({ kind: "waiting", signature, summary }));
+  process.stdout.write(`waiting\n${signature}\n${summary}\n`);
 }
-' "$OUT_FILE" "$base")"
+' "$OUT_FILE" "$base" "$base_decision")"
 
-    kind="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).kind)' "$parsed")"
+    {
+      IFS= read -r kind || true
+      IFS= read -r field1 || true
+      IFS= read -r field2 || true
+    } <<<"$parsed"
+
     case "$kind" in
       parse_error)
-        err_msg="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).message)' "$parsed")"
+        err_msg="$field1"
         errors=$((errors + 1))
         if [[ "$errors" -eq 1 ]]; then
           echo "[wait-pr-merge] invalid response, retrying: $err_msg" >&2
@@ -154,17 +180,14 @@ if (state === "MERGED") {
         fi
         ;;
       done)
-        token="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).token)' "$parsed")"
-        echo "$token"
+        echo "$field1"
         exit 0
         ;;
       waiting)
         errors=0
-        sig="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).signature)' "$parsed")"
-        if [[ "$sig" != "$prev_sig" ]]; then
-          summary="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).summary)' "$parsed")"
-          echo "[wait-pr-merge] $summary" >&2
-          prev_sig="$sig"
+        if [[ "$field1" != "$prev_sig" ]]; then
+          echo "[wait-pr-merge] $field2" >&2
+          prev_sig="$field1"
         fi
         ;;
     esac

@@ -90,25 +90,35 @@ let d;
 try {
   d = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
 } catch (err) {
-  process.stdout.write(JSON.stringify({ kind: "parse_error", message: String(err.message || err) }));
+  const msg = String(err.message || err).replace(/[\r\n]+/g, " ");
+  process.stdout.write(`parse_error\n${msg}\n`);
   process.exit(0);
 }
 const name = String(d.name ?? "workflow");
 const status = String(d.status ?? "unknown");
 const conclusion = String(d.conclusion ?? "");
-const url = String(d.url ?? "");
+const url = d.url ? ` ${d.url}` : "";
 if (status === "completed") {
   const ok = conclusion === "success" || conclusion === "skipped" || conclusion === "neutral";
-  process.stdout.write(JSON.stringify({ kind: ok ? "passed" : "failed", name, conclusion, url }));
+  if (ok) {
+    process.stdout.write(`passed\n[wait-ci-run] PASS: ${name} (${conclusion})${url}\n`);
+  } else {
+    process.stdout.write(`failed\n[wait-ci-run] FAILED: ${name} (${conclusion || "unknown"})${url}\n`);
+  }
 } else {
-  process.stdout.write(JSON.stringify({ kind: "running", signature: `${name}|${status}`, summary: `${name}: ${status}` }));
+  process.stdout.write(`running\n${name}|${status}\n${name}: ${status}\n`);
 }
 ' "$OUT_FILE")"
 
-  kind="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).kind)' "$parsed")"
+  {
+    IFS= read -r kind || true
+    IFS= read -r field1 || true
+    IFS= read -r field2 || true
+  } <<<"$parsed"
+
   case "$kind" in
     parse_error)
-      err_msg="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).message)' "$parsed")"
+      err_msg="$field1"
       errors=$((errors + 1))
       if [[ "$errors" -eq 1 ]]; then
         echo "[wait-ci-run] invalid response, retrying: $err_msg" >&2
@@ -118,28 +128,18 @@ if (status === "completed") {
       fi
       ;;
     passed)
-      node -e '
-const d = JSON.parse(process.argv[1]);
-const url = d.url ? ` ${d.url}` : "";
-console.log(`[wait-ci-run] PASS: ${d.name} (${d.conclusion})${url}`);
-' "$parsed"
+      echo "$field1"
       exit 0
       ;;
     failed)
-      node -e '
-const d = JSON.parse(process.argv[1]);
-const url = d.url ? ` ${d.url}` : "";
-console.log(`[wait-ci-run] FAILED: ${d.name} (${d.conclusion || "unknown"})${url}`);
-' "$parsed"
+      echo "$field1"
       exit 1
       ;;
     running)
       errors=0
-      sig="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).signature)' "$parsed")"
-      if [[ "$sig" != "$prev_sig" ]]; then
-        summary="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).summary)' "$parsed")"
-        echo "[wait-ci-run] $summary"
-        prev_sig="$sig"
+      if [[ "$field1" != "$prev_sig" ]]; then
+        echo "[wait-ci-run] $field2"
+        prev_sig="$field1"
       fi
       ;;
   esac

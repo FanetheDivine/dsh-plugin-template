@@ -46,10 +46,10 @@
 
 **Independent Test**: 使用模拟 `WORKTREE_GH` 桩脚本验证 `wait-pr-merge.sh`、`wait-pr-checks.sh` 与 `wait-ci-run.sh` 的反馈判定、克制输出与单次 Node 解析。
 
-- [ ] T007 [P] [US3] 修改 `.specify/scripts/wait-pr-merge.sh`：基线记录初始 `reviewDecision` 与过滤 bot 后的 `reviews + comments` 计数，仅在新转 `CHANGES_REQUESTED` 或新增非 bot 评审/评论时返回 `FEEDBACK`，并将每轮 JSON 解析合并为单次 `node -e`
-- [ ] T008 [P] [US3] 修改 `.specify/scripts/wait-pr-checks.sh`：将每轮 JSON 解析与终态格式化合并为单次 `node -e`，保持原则 VII 克制输出
-- [ ] T009 [P] [US3] 修改 `.dsh/skills/release/scripts/wait-ci-run.sh`：将每轮 JSON 解析与终态格式化合并为单次 `node -e`，保持原则 VII 克制输出
-- [ ] T010 [US3] 按 `specs/042-harden-workflow-scripts/quickstart.md` 步骤 3 用模拟 `WORKTREE_GH` 桩脚本验证 `.specify/scripts/wait-pr-merge.sh`、`.specify/scripts/wait-pr-checks.sh` 与 `.dsh/skills/release/scripts/wait-ci-run.sh`
+- [X] T007 [P] [US3] 修改 `.specify/scripts/wait-pr-merge.sh`：基线记录初始 `reviewDecision` 与过滤 bot 后的 `reviews + comments` 计数，仅在新转 `CHANGES_REQUESTED` 或新增非 bot 评审/评论时返回 `FEEDBACK`，并将每轮 JSON 解析合并为单次 `node -e`
+- [X] T008 [P] [US3] 修改 `.specify/scripts/wait-pr-checks.sh`：将每轮 JSON 解析与终态格式化合并为单次 `node -e`，保持原则 VII 克制输出
+- [X] T009 [P] [US3] 修改 `.dsh/skills/release/scripts/wait-ci-run.sh`：将每轮 JSON 解析与终态格式化合并为单次 `node -e`，保持原则 VII 克制输出
+- [X] T010 [US3] 按 `specs/042-harden-workflow-scripts/quickstart.md` 步骤 3 用模拟 `WORKTREE_GH` 桩脚本验证 `.specify/scripts/wait-pr-merge.sh`、`.specify/scripts/wait-pr-checks.sh` 与 `.dsh/skills/release/scripts/wait-ci-run.sh`
 
 **Checkpoint**: 三个轮询脚本均满足单次 Node 解析与准确反馈判定。
 
