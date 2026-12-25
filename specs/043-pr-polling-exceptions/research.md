@@ -22,4 +22,26 @@
 
 ## Technical Decisions
 
-*待 `/speckit-plan` Phase 0 补充。*
+### Decision 1: 双脚本协同与统一异常优先级
+
+- **Decision**: 保留 `wait-pr-checks.sh`（第 6 步）与 `wait-pr-merge.sh`（第 7 步）两个独立脚本与各自 CLI 定位，让两个脚本在每轮循环均执行完整的 PR 异常评估，统一按以下优先级判定：`MERGED` > `CLOSED` > `BASE_MISMATCH` > `CONFLICTING` > `DRAFT` > `BEHIND` > `FEEDBACK` > `FAILED`/`CHECKS_FAILED` > `BLOCKED`。
+- **Rationale**: 既保持既有文档与工作流分阶段语义（CI 门禁完成即转入合并等待），又确保无论异常发生在 CI 启动前、CI 运行中还是 CI 通过后的等待阶段，均在第一时间响应。
+- **Alternatives considered**: 合并为单一 `wait-pr.sh` 脚本。会破坏 `docs/development.md`、既有引用及分步反馈节奏，改动面更大且无额外收益。
+
+### Decision 2: 「未同步到最新主分支（`BEHIND`）」双重判定
+
+- **Decision**: 在 `node -e` 单次解析中同时依据（1）`mergeStateStatus === "BEHIND"`，以及（2）本地 git DAG 祖先检查 `git merge-base --is-ancestor "$baseRefOid" "$headRefOid"`（仅在首次或 `baseRefOid`/`headRefOid` 变化且本地缺少提交对象时按需执行 `git fetch --quiet origin <branch>`）识别落后；当运行在无对应 git 对象的模拟桩环境且 `baseRefOid` 相对基线前进但 `headRefOid` 未变时，同样判定为 `BEHIND`。
+- **Rationale**: 即使仓库未开启 GitHub 分支保护的严格最新分支要求（`mergeStateStatus` 仍显示 `CLEAN` 或 `BLOCKED`），也能准确捕获主分支推进；未变化周期不触发 `git fetch`，零额外网络开销。
+- **Alternatives considered**: 每轮无条件 `git fetch origin main`。会增加轮询网络请求与错误面。
+
+### Decision 3: 单次 `node -e` + `$TMP_DIR` 状态文件协议
+
+- **Decision**: 将启动基线与跨轮缓存（`baseline.json`、`state.json`）保存在 `$TMP_DIR`，`wait-pr-checks.sh` 每轮通过 1 次 `gh pr view` + 1 次 `gh pr checks` + 1 次 `node -e` 完成全部解析；`wait-pr-merge.sh` 每轮通过 1 次 `gh pr view`（含 `statusCheckRollup`）+ 1 次 `node -e` 完成全部解析。
+- **Rationale**: 遵守 `042` 确立的每轮最多 1 次 Node 进程约束与原则 VII 克制输出，避免多行 JSON/文本经 bash 变量传递产生转义问题，并支持追踪 `BLOCKED` 连续计数（连续 2 轮才触发，避免 GitHub 最终一致性瞬态抖动）。
+- **Alternatives considered**: 在 bash 侧用多次 `node -e` 或正则解析 JSON。会在 Windows Git Bash 下显著增加进程启动开销并引入解析脆弱性。
+
+### Decision 4: 反馈指纹与 `BLOCKED` 误报防护
+
+- **Decision**: 过滤 bot（`author.is_bot === true` 或 `author.login` 匹配 `/\[bot\]$/i`）与无正文纯 `APPROVED` 评审（`state === "APPROVED"` 且 `body.trim() === ""`），构建 `key -> state|body` 映射检测新增或编辑的人工反馈；`BLOCKED` 仅在 `mergeable === "MERGEABLE"`、无 pending/失败检查且 `reviewDecision !== "REVIEW_REQUIRED"` 下连续出现 2 轮时上报。
+- **Rationale**: 保护维护者审批不被无意义重启重推作废，同时捕获评论正文编辑与真正卡死合并的规则阻断（未解决会话、签名提交、线性历史等），避免把正常等待审批（`REVIEW_REQUIRED`）误判为异常。
+- **Alternatives considered**: 凡 `mergeStateStatus === "BLOCKED"` 立即退出。会在所有需要人工审批的 PR 上首轮即误报退出。
