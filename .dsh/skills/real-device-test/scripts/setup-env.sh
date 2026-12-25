@@ -1,16 +1,48 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # 搭建完全隔离的实机测试环境：
 # 1. 从仓库 package.json 解析锁定的 @deepseek-ai/dsh-* 版本，在隔离临时缓存目录安装同版本 @deepseek-ai/dsh。
 # 2. 在临时目录创建独立 DSH_HOME、独立 profile 与独立 test-workspace，严禁触碰 ~/.dsh 或将仓库作为工作区。
 # 用法：
-#   .dsh/skills/real-device-test/scripts/setup-env.sh <插件仓库绝对路径> [profile名]
-#   eval "$(.dsh/skills/real-device-test/scripts/setup-env.sh --export <插件仓库绝对路径> [profile名])"
+#   .dsh/skills/real-device-test/scripts/setup-env.sh [--export] [--profile <名称>] [插件仓库路径] [profile名]
+#   eval "$(.dsh/skills/real-device-test/scripts/setup-env.sh --export)"
 set -euo pipefail
 
 EXPORT_MODE=0
-if [ "${1:-}" = "--export" ]; then
-  EXPORT_MODE=1
+PROFILE_OPT=""
+POSITIONAL=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --export)
+      EXPORT_MODE=1
+      ;;
+    --profile)
+      [[ $# -ge 2 ]] || { echo "错误：--profile 需要参数" >&2; exit 1; }
+      PROFILE_OPT="$2"
+      shift
+      ;;
+    -h | --help)
+      sed -n '2,7p' "$0"
+      exit 0
+      ;;
+    --)
+      shift
+      POSITIONAL+=("$@")
+      break
+      ;;
+    -*)
+      echo "错误：未知参数 $1（使用 --help 查看用法）" >&2
+      exit 1
+      ;;
+    *)
+      POSITIONAL+=("$1")
+      ;;
+  esac
   shift
+done
+
+if [[ ${#POSITIONAL[@]} -gt 2 ]]; then
+  echo "错误：参数过多（用法：$0 [--export] [--profile <名称>] [插件仓库路径] [profile名]）" >&2
+  exit 1
 fi
 
 log() {
@@ -37,11 +69,15 @@ to_posix_path() {
   fi
 }
 
-REPO_IN=${1:?用法: $0 [--export] <插件仓库绝对路径> [profile名]}
+REPO_IN="${POSITIONAL[0]:-$PWD}"
 REPO=$(to_host_path "$REPO_IN")
 REPO_U=$(to_posix_path "$REPO_IN")
+if [ ! -f "$REPO_U/package.json" ]; then
+  echo "错误：未找到 $REPO/package.json，请在插件仓库根目录运行或显式传入仓库路径" >&2
+  exit 1
+fi
 PLUGIN=$(node -p "require(process.argv[1]).name" "$REPO/package.json")
-PROFILE=${2:-rdt-$(date +%Y%m%d-%H%M%S)}
+PROFILE="${PROFILE_OPT:-${POSITIONAL[1]:-rdt-$(date +%Y%m%d-%H%M%S)}}"
 SCRIPTS_DIR=$(cd "$(dirname "$0")" && pwd)
 
 # 若位于 worktree 内，同步解析主仓库根目录一并纳入防重叠校验
@@ -290,5 +326,5 @@ else
   printf '  (cd "%s" && node run-test.mjs)\n' "$PDIR_U"
   printf '  eval "$("%s/gui-up.sh" "%s")"\n' "$SCRIPTS_DIR" "$PROFILE"
   printf '  (cd "%s" && node "%s/browser-test.mjs")\n' "$REPO_U" "$SCRIPTS_DIR"
-  printf '  "%s/gui-down.sh" "%s"\n' "$SCRIPTS_DIR" "$PROFILE"
+  printf '  "%s/gui-down.sh" --clean "%s"\n' "$SCRIPTS_DIR" "$PROFILE"
 fi

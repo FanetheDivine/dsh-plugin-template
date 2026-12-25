@@ -172,6 +172,8 @@ else
     FEATURE_NUM="$(printf '%03d' "$next")"
     FEATURE_NAME="$FEATURE_NUM-$SLUG"
     BRANCH_NAME="$TYPE/$FEATURE_NAME"
+    WORKTREE_PATH="$MAIN_WORKTREE/worktrees/$FEATURE_NAME"
+    [[ ! -e "$WORKTREE_PATH" ]] || die "path '$WORKTREE_PATH' already exists"
     git show-ref --verify --quiet "refs/heads/$BRANCH_NAME" && die "branch '$BRANCH_NAME' already exists"
     git -C "$MAIN_WORKTREE" branch --no-track "$BRANCH_NAME" "$BASE_REF" >&2 ||
       die "failed to create branch '$BRANCH_NAME'"
@@ -209,12 +211,15 @@ fi
 
 # Nested layout: worktrees/<NNN>-<slug> inside the primary checkout.
 WORKTREE_PATH="$MAIN_WORKTREE/worktrees/$FEATURE_NAME"
-[[ -e "$WORKTREE_PATH" ]] && die "path '$WORKTREE_PATH' already exists"
+if [[ -e "$WORKTREE_PATH" ]]; then
+  $CLAIMED && release_claim "$BRANCH_NAME"
+  die "path '$WORKTREE_PATH' already exists"
+fi
 
 CREATED=false
 if ! $DRY_RUN; then
-  mkdir -p "$MAIN_WORKTREE/worktrees"
-  if ! git -C "$MAIN_WORKTREE" worktree add --quiet "$WORKTREE_PATH" "$BRANCH_NAME" >&2; then
+  if ! mkdir -p "$MAIN_WORKTREE/worktrees" ||
+    ! git -C "$MAIN_WORKTREE" worktree add --quiet "$WORKTREE_PATH" "$BRANCH_NAME" >&2; then
     git -C "$MAIN_WORKTREE" worktree remove --force "$WORKTREE_PATH" >/dev/null 2>&1 || true
     release_claim "$BRANCH_NAME"
     die "failed to create worktree at '$WORKTREE_PATH'"

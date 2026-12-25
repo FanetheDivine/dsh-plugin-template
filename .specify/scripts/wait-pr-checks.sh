@@ -100,15 +100,16 @@ let items;
 try {
   items = raw ? JSON.parse(raw) : [];
 } catch (err) {
-  process.stdout.write(JSON.stringify({ kind: "parse_error", message: String(err.message || err) }));
+  const msg = String(err.message || err).replace(/[\r\n]+/g, " ");
+  process.stdout.write(`parse_error\n${msg}\n`);
   process.exit(0);
 }
 if (!Array.isArray(items)) {
-  process.stdout.write(JSON.stringify({ kind: "parse_error", message: "expected JSON array" }));
+  process.stdout.write("parse_error\nexpected JSON array\n");
   process.exit(0);
 }
 if (items.length === 0) {
-  process.stdout.write(JSON.stringify({ kind: "empty" }));
+  process.stdout.write("empty\n");
   process.exit(0);
 }
 const sorted = [...items].sort((a, b) => String(a.name ?? "").localeCompare(String(b.name ?? "")));
@@ -118,11 +119,10 @@ let passed = 0;
 for (const item of sorted) {
   const bucket = String(item.bucket ?? "").toLowerCase();
   if (bucket === "fail" || bucket === "cancel") {
-    failed.push({
-      name: String(item.name ?? "<unnamed>"),
-      state: String(item.state ?? bucket),
-      link: String(item.link ?? ""),
-    });
+    const name = String(item.name ?? "<unnamed>");
+    const state = String(item.state ?? bucket);
+    const link = item.link ? ` ${item.link}` : "";
+    failed.push(`[wait-pr-checks] FAILED: ${name} (${state})${link}`);
   } else if (bucket === "pass" || bucket === "skipping") {
     passed += 1;
   } else {
@@ -131,20 +131,21 @@ for (const item of sorted) {
 }
 const signature = sorted.map((item) => `${item.name ?? ""}=${item.bucket ?? ""}`).join(";");
 if (failed.length > 0) {
-  process.stdout.write(JSON.stringify({ kind: "failed", failed, total: sorted.length }));
+  process.stdout.write(`failed\n${failed.join("\n")}\n`);
 } else if (pending.length === 0) {
-  process.stdout.write(JSON.stringify({ kind: "passed", total: sorted.length }));
+  process.stdout.write(`passed\n${sorted.length}\n`);
 } else {
   const summary = `${passed}/${sorted.length} passed, ${pending.length} pending (${pending.join(", ")})`;
-  process.stdout.write(JSON.stringify({ kind: "pending", signature, summary }));
+  process.stdout.write(`pending\n${signature}\n${summary}\n`);
 }
 ' "$OUT_FILE")"
 
-  kind="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).kind)' "$parsed")"
+  kind="${parsed%%$'\n'*}"
+  rest="${parsed#*$'\n'}"
 
   case "$kind" in
     parse_error)
-      err_msg="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).message)' "$parsed")"
+      err_msg="$rest"
       errors=$((errors + 1))
       if [[ "$errors" -eq 1 ]]; then
         echo "[wait-pr-checks] invalid response, retrying: $err_msg" >&2
@@ -161,25 +162,20 @@ if (failed.length > 0) {
       fi
       ;;
     passed)
-      total="$(node -e 'process.stdout.write(String(JSON.parse(process.argv[1]).total))' "$parsed")"
-      echo "[wait-pr-checks] PASS: ${total} check(s) completed"
+      echo "[wait-pr-checks] PASS: ${rest} check(s) completed"
       exit 0
       ;;
     failed)
-      node -e '
-const data = JSON.parse(process.argv[1]);
-for (const item of data.failed) {
-  const link = item.link ? ` ${item.link}` : "";
-  console.log(`[wait-pr-checks] FAILED: ${item.name} (${item.state})${link}`);
-}
-' "$parsed"
+      printf '%s\n' "$rest"
       exit 1
       ;;
     pending)
       errors=0
-      sig="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).signature)' "$parsed")"
+      {
+        IFS= read -r sig || true
+        IFS= read -r summary || true
+      } <<<"$rest"
       if [[ "$sig" != "$prev_sig" ]]; then
-        summary="$(node -e 'process.stdout.write(JSON.parse(process.argv[1]).summary)' "$parsed")"
         echo "[wait-pr-checks] $summary"
         prev_sig="$sig"
       fi

@@ -33,7 +33,7 @@ description: 在完全隔离的同版本真实 DSH 宿主上端到端测试本�
 ## 阶段 1：搭建完全隔离环境
 
 ```sh
-eval "$(.dsh/skills/real-device-test/scripts/setup-env.sh --export "$(pwd)" "rdt-$(date +%Y%m%d-%H%M%S)")"
+eval "$(.dsh/skills/real-device-test/scripts/setup-env.sh --export)"
 ```
 
 脚本依次完成：
@@ -65,7 +65,7 @@ eval "$(.dsh/skills/real-device-test/scripts/setup-env.sh --export "$(pwd)" "rdt
 ## 阶段 3：启动隔离 GUI 并执行浏览器用例（C）
 
 ```sh
-eval "$(.dsh/skills/real-device-test/scripts/gui-up.sh "$RDT_PROFILE")"
+eval "$(.dsh/skills/real-device-test/scripts/gui-up.sh)"
 node .dsh/skills/real-device-test/scripts/browser-test.mjs
 ```
 
@@ -83,11 +83,11 @@ node .dsh/skills/real-device-test/scripts/browser-test.mjs
 ## 阶段 4：停止隔离 GUI 并清理
 
 ```sh
-.dsh/skills/real-device-test/scripts/gui-down.sh "$RDT_PROFILE"
+.dsh/skills/real-device-test/scripts/gui-down.sh --clean
 ```
 
 - `gui-down.sh` 按 `$RDT_PROFILE_DIR/gui.pid` 精确停止本次测试 GUI 进程树并清理 `gui.pid`。
-- 保存报告与截图后删除本次运行目录：`rm -rf "$RDT_RUN_ROOT"`。
+- 传入 `--clean` 时，停止进程后校验隔离不变量并删除 `$RDT_RUN_ROOT`；如需先保存报告与截图，可先不带 `--clean` 停止 GUI，再执行 `gui-down.sh --clean`。
 
 ## 迭代与排障
 
