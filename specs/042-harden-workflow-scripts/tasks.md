@@ -61,11 +61,11 @@
 
 **Independent Test**: 执行 `--help`、简化命令链路（`setup-env.sh --export` → `gui-up.sh` → `gui-down.sh --clean`）以及 `--clean` 非法路径拒绝校验。
 
-- [ ] T011 [P] [US4] 修改 `.dsh/skills/real-device-test/scripts/setup-env.sh`：改为 `#!/usr/bin/env bash`，支持 `-h | --help` 与 `--profile <name>`，仓库路径默认取 `$PWD` 并保持位置参数兼容
-- [ ] T012 [P] [US4] 修改 `.dsh/skills/real-device-test/scripts/gui-up.sh`：改为 `#!/usr/bin/env bash`，支持 `-h | --help`，缺省 profile 回落到 `RDT_PROFILE`
-- [ ] T013 [P] [US4] 修改 `.dsh/skills/real-device-test/scripts/gui-down.sh`：改为 `#!/usr/bin/env bash`，支持 `-h | --help`、`--clean` 及缺省 `RDT_PROFILE`，在 `--clean` 时校验 `$RDT_RUN_ROOT` 隔离不变量并以带重试的 `fs.rmSync` 删除
-- [ ] T014 [P] [US4] 同步更新 `.dsh/skills/real-device-test/SKILL.md` 与 `.dsh/skills/real-device-test/references/pitfalls.md` 中的简化调用示例与 `gui-down.sh --clean` 说明
-- [ ] T015 [US4] 按 `specs/042-harden-workflow-scripts/quickstart.md` 步骤 4 验证 `.dsh/skills/real-device-test/scripts/` 的 `--help`、简化命令链路与 `--clean` 隔离保护
+- [X] T011 [P] [US4] 修改 `.dsh/skills/real-device-test/scripts/setup-env.sh`：改为 `#!/usr/bin/env bash`，支持 `-h | --help` 与 `--profile <name>`，仓库路径默认取 `$PWD` 并保持位置参数兼容
+- [X] T012 [P] [US4] 修改 `.dsh/skills/real-device-test/scripts/gui-up.sh`：改为 `#!/usr/bin/env bash`，支持 `-h | --help`，缺省 profile 回落到 `RDT_PROFILE`
+- [X] T013 [P] [US4] 修改 `.dsh/skills/real-device-test/scripts/gui-down.sh`：改为 `#!/usr/bin/env bash`，支持 `-h | --help`、`--clean` 及缺省 `RDT_PROFILE`，在 `--clean` 时校验 `$RDT_RUN_ROOT` 隔离不变量并以带重试的 `fs.rmSync` 删除
+- [X] T014 [P] [US4] 同步更新 `.dsh/skills/real-device-test/SKILL.md` 与 `.dsh/skills/real-device-test/references/pitfalls.md` 中的简化调用示例与 `gui-down.sh --clean` 说明
+- [X] T015 [US4] 按 `specs/042-harden-workflow-scripts/quickstart.md` 步骤 4 验证 `.dsh/skills/real-device-test/scripts/` 的 `--help`、简化命令链路与 `--clean` 隔离保护
 
 **Checkpoint**: `real-device-test` 脚本与文档均支持简化直接调用与安全清理。
 

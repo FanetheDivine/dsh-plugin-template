@@ -9,7 +9,7 @@
 | `setup-env.sh` 报版本锁定错误 | `package.json` 的 `@deepseek-ai/dsh-*` 版本不唯一，或 `RDT_DSH_VERSION` 与其不一致 | 确保 `package.json` 全部 `@deepseek-ai/dsh-*` 锁定同一确切版本，并移除不匹配的 `RDT_DSH_VERSION` |
 | `setup-env.sh` 或 `register-workspace.mjs` 报隔离校验失败 | `DSH_HOME` 指向 `~/.dsh`，或测试工作区与插件仓库/worktree 重叠 | 使用 `setup-env.sh --export` 生成的默认临时目录，勿将仓库目录作为工作区 |
 | 本地宿主启动报 `user patch-layer watching requires the Cordis HMR service` | 旧版宿主的依赖按 caret 范围解析到之后发布的不兼容版本 | `setup-env.sh` 用 `npm i --before=<宿主发布时间>` 安装。手动安装时同样加这个参数 |
-| 驱动报 `RDT_DSH_PKG 必填` 或 TypeError | 未导入隔离环境变量 | 先执行 `eval "$(.dsh/skills/real-device-test/scripts/setup-env.sh --export "$(pwd)")"` |
+| 驱动报 `RDT_DSH_PKG 必填` 或 TypeError | 未导入隔离环境变量 | 先执行 `eval "$(.dsh/skills/real-device-test/scripts/setup-env.sh --export)"` |
 | 启动报 `.credentials.yaml must be a string` | 旧版宿主读取了新版宿主写的凭据文件 | 隔离配置把 `credentials.path` 指向独立 profile 目录 |
 | 旧版宿主报 `profile does not exist` | 旧版没有 `--from-default-profile` | `setup-env.sh` 按 web 模板写 profile 的 `package.json` |
 | mock provider 加载失败 | 旧版 loader 不接受裸路径 | 插件行的 `name` 用 `file:///` 开头的 URL |
