@@ -33,8 +33,8 @@
 
 **Independent Test**: 在隔离临时 git 仓库中预建同名目录运行 `create-worktree.sh`，确认报错退出且远程仓库无新增占号分支。
 
-- [ ] T005 [US2] 在 `.specify/scripts/create-worktree.sh` 的占号循环中于 `git branch` 与 `git push` 之前校验目标 `worktrees/<NNN>-<slug>` 不存在，并确保占号后任意失败均执行 `release_claim`
-- [ ] T006 [US2] 按 `specs/042-harden-workflow-scripts/quickstart.md` 步骤 2 在隔离临时 git 仓库中验证 `.specify/scripts/create-worktree.sh` 冲突拦截与正常创建
+- [X] T005 [US2] 在 `.specify/scripts/create-worktree.sh` 的占号循环中于 `git branch` 与 `git push` 之前校验目标 `worktrees/<NNN>-<slug>` 不存在，并确保占号后任意失败均执行 `release_claim`
+- [X] T006 [US2] 按 `specs/042-harden-workflow-scripts/quickstart.md` 步骤 2 在隔离临时 git 仓库中验证 `.specify/scripts/create-worktree.sh` 冲突拦截与正常创建
 
 **Checkpoint**: `create-worktree.sh` 在本地残留目录冲突时零远程占号残留。
 
