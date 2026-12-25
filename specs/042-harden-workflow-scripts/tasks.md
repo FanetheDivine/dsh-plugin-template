@@ -18,10 +18,10 @@
 
 **Independent Test**: 在隔离临时 git 仓库中运行 `finish-worktree.sh`，验证未注册路径拒绝、正常 `--merged` 清理、stderr 保留与远程删除失败退出码 `5` 及 `WARNINGS`。
 
-- [ ] T001 [US1] 在 `.specify/scripts/finish-worktree.sh` 中实现 `git worktree list --porcelain` 规范化路径比对，拦截主工作区与未注册目录
-- [ ] T002 [US1] 在 `.specify/scripts/finish-worktree.sh` 中改为 `git -c core.longpaths=true worktree remove --force`（stdout 重定向到 stderr 并保留 stderr），并为回退 `fs.rmSync` 增加 `maxRetries: 5, retryDelay: 500`
-- [ ] T003 [US1] 在 `.specify/scripts/finish-worktree.sh` 中将 `--merged` 调整为先执行前置检查、再执行本地 worktree 与分支清理、最后删除远程分支并在远程失败时记录 `WARNINGS` 且以退出码 `5` 退出
-- [ ] T004 [US1] 按 `specs/042-harden-workflow-scripts/quickstart.md` 步骤 2 在隔离临时 git 仓库中验证 `.specify/scripts/finish-worktree.sh` 全部验收场景
+- [X] T001 [US1] 在 `.specify/scripts/finish-worktree.sh` 中实现 `git worktree list --porcelain` 规范化路径比对，拦截主工作区与未注册目录
+- [X] T002 [US1] 在 `.specify/scripts/finish-worktree.sh` 中改为 `git -c core.longpaths=true worktree remove --force`（stdout 重定向到 stderr 并保留 stderr），并为回退 `fs.rmSync` 增加 `maxRetries: 5, retryDelay: 500`
+- [X] T003 [US1] 在 `.specify/scripts/finish-worktree.sh` 中将 `--merged` 调整为先执行前置检查、再执行本地 worktree 与分支清理、最后删除远程分支并在远程失败时记录 `WARNINGS` 且以退出码 `5` 退出
+- [X] T004 [US1] 按 `specs/042-harden-workflow-scripts/quickstart.md` 步骤 2 在隔离临时 git 仓库中验证 `.specify/scripts/finish-worktree.sh` 全部验收场景
 
 **Checkpoint**: `finish-worktree.sh` 独立可用且通过全部隔离场景验证。
 

@@ -45,9 +45,33 @@ done
 [[ -d "$WT_PATH" ]] || die "worktree path '$WT_PATH' does not exist"
 WT_PATH="$(cd "$WT_PATH" && pwd)"
 
-MAIN_WORKTREE="$(git -C "$WT_PATH" worktree list --porcelain | sed -n '1s/^worktree //p')"
-MAIN_WORKTREE="$(cd "$MAIN_WORKTREE" && pwd)"
+wt_list="$(git -C "$WT_PATH" worktree list --porcelain 2>/dev/null)" ||
+  die "worktree path '$WT_PATH' is not inside a git repository"
+
+MAIN_WORKTREE=""
+REGISTERED=false
+FIRST=true
+while IFS= read -r line; do
+  line="${line%$'\r'}"
+  case "$line" in
+    "worktree "*)
+      entry="${line#worktree }"
+      if [[ -d "$entry" ]]; then
+        entry="$(cd "$entry" && pwd)"
+      fi
+      if $FIRST; then
+        FIRST=false
+        MAIN_WORKTREE="$entry"
+      elif [[ "$entry" == "$WT_PATH" ]]; then
+        REGISTERED=true
+      fi
+      ;;
+  esac
+done <<<"$wt_list"
+
+[[ -n "$MAIN_WORKTREE" ]] || die "cannot determine the primary checkout"
 [[ "$WT_PATH" != "$MAIN_WORKTREE" ]] || die "refusing to remove the primary checkout"
+$REGISTERED || die "path '$WT_PATH' is not a registered linked worktree"
 case "$(pwd)/" in
   "$WT_PATH"/*) die "current directory is inside the worktree; switch to $MAIN_WORKTREE first" ;;
 esac
@@ -62,29 +86,20 @@ if ! $ABANDON; then
     [[ "$(git -C "$WT_PATH" rev-list --count "$upstream..HEAD")" == "0" ]] ||
       die "branch '$BRANCH_NAME' has unpushed commits"
   fi
-  remote_heads="$(git -C "$MAIN_WORKTREE" ls-remote --heads origin "$BRANCH_NAME")" ||
-    die "failed to query remote 'origin'"
-  if [[ -n "$remote_heads" ]]; then
-    git -C "$MAIN_WORKTREE" push --quiet origin --delete "$BRANCH_NAME" ||
-      die "failed to delete remote branch '$BRANCH_NAME'"
-    REMOTE_DELETED=true
-    [[ -z "$(git -C "$MAIN_WORKTREE" ls-remote --heads origin "$BRANCH_NAME")" ]] ||
-      die "remote branch '$BRANCH_NAME' still exists"
-  fi
 fi
 
-if ! git -C "$MAIN_WORKTREE" worktree remove --force "$WT_PATH" 2>/dev/null; then
-  # Windows: deep node_modules paths exceed MAX_PATH; git fails with "Filename too long".
-  # Fall back to Node.js rmSync which uses a different Windows API without the limit.
+if ! git -C "$MAIN_WORKTREE" -c core.longpaths=true worktree remove --force "$WT_PATH" >&2; then
+  # Windows: deep node_modules paths or transient file handles may break git worktree remove.
+  # Fall back to Node.js rmSync with retries.
   command -v node >/dev/null 2>&1 || die "git worktree remove failed and 'node' is not on PATH; remove '$WT_PATH' manually"
-  node -e "require('fs').rmSync(process.argv[1], {recursive:true, force:true})" "$WT_PATH" \
+  echo "NOTE: git worktree remove failed; falling back to Node.js rmSync with retries" >&2
+  node -e 'require("node:fs").rmSync(process.argv[1], { recursive: true, force: true, maxRetries: 5, retryDelay: 500 })' "$WT_PATH" \
     || die "failed to remove worktree directory '$WT_PATH'"
   git -C "$MAIN_WORKTREE" worktree prune
 fi
 git -C "$MAIN_WORKTREE" branch -D "$BRANCH_NAME" >/dev/null
 
-# Abandon mode: close the open PRs and delete the remote branch. The local
-# cleanup above is already done; failures here are recorded and exit 5.
+# Remote cleanup runs after local cleanup; failures are recorded in WARNINGS and exit 5.
 PR_CLOSED=""
 WARNINGS=""
 warn() {
@@ -108,16 +123,24 @@ if $ABANDON; then
       fi
     done
   fi
+fi
 
-  if ! remote_heads="$(git -C "$MAIN_WORKTREE" ls-remote --heads origin "$BRANCH_NAME")"; then
-    warn "failed to query remote 'origin'; delete '$BRANCH_NAME' manually"
-  elif [[ -z "$remote_heads" ]]; then
+if ! remote_heads="$(git -C "$MAIN_WORKTREE" ls-remote --heads origin "$BRANCH_NAME")"; then
+  warn "failed to query remote 'origin'; delete '$BRANCH_NAME' manually"
+elif [[ -z "$remote_heads" ]]; then
+  if $ABANDON; then
     echo "NOTE: remote branch '$BRANCH_NAME' does not exist" >&2
-  elif git -C "$MAIN_WORKTREE" push --quiet origin --delete "$BRANCH_NAME" >&2; then
-    REMOTE_DELETED=true
-  else
-    warn "failed to delete remote branch '$BRANCH_NAME'"
   fi
+elif git -C "$MAIN_WORKTREE" push --quiet origin --delete "$BRANCH_NAME" >&2; then
+  REMOTE_DELETED=true
+  if ! $ABANDON; then
+    if [[ -n "$(git -C "$MAIN_WORKTREE" ls-remote --heads origin "$BRANCH_NAME" 2>/dev/null || true)" ]]; then
+      REMOTE_DELETED=false
+      warn "remote branch '$BRANCH_NAME' still exists; delete it manually"
+    fi
+  fi
+else
+  warn "failed to delete remote branch '$BRANCH_NAME'"
 fi
 
 if $JSON; then
