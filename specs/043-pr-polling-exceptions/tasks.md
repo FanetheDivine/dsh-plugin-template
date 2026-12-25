@@ -54,8 +54,8 @@
 
 ### Implementation for User Story 3
 
-- [ ] T008 [P] [US3] 更新 `.dsh/skills/speckit-worktree-finish/SKILL.md` 第 6 步与第 7 步：为 `CONFLICTING`、`BEHIND`、`FAILED`/`CHECKS_FAILED`、`FEEDBACK`、`DRAFT`、`BLOCKED`、`BASE_MISMATCH`、`CLOSED`、`MERGED` 与脚本异常退出定义明确处置步骤，并补充重启第 2 步前的远程分支头同步说明
-- [ ] T009 [P] [US3] 更新 `docs/development.md`「维护 worktree 与轮询脚本」节中 `wait-pr-checks.sh` 与 `wait-pr-merge.sh` 的职责描述
+- [X] T008 [P] [US3] 更新 `.dsh/skills/speckit-worktree-finish/SKILL.md` 第 6 步与第 7 步：为 `CONFLICTING`、`BEHIND`、`FAILED`/`CHECKS_FAILED`、`FEEDBACK`、`DRAFT`、`BLOCKED`、`BASE_MISMATCH`、`CLOSED`、`MERGED` 与脚本异常退出定义明确处置步骤，并补充重启第 2 步前的远程分支头同步说明
+- [X] T009 [P] [US3] 更新 `docs/development.md`「维护 worktree 与轮询脚本」节中 `wait-pr-checks.sh` 与 `wait-pr-merge.sh` 的职责描述
 
 **Checkpoint**: 轮询脚本、Skill 交付流程与开发者文档口径一致。
 

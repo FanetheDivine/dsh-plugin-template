@@ -177,8 +177,8 @@ worktree 与 CI 轮询脚本在 `.specify/scripts/`，配置在 `.specify/worktr
 - `sync-main.sh`：主工作区 `main` 同步。
 - `sync-baseline.sh`：把 `origin/main` 合入当前分支。
 - `finish-worktree.sh`：清理 worktree 与分支。
-- `wait-pr-checks.sh`：克制输出等待 PR CI 检查完成或快速失败。
-- `wait-pr-merge.sh`：克制输出等待 PR 合并、关闭、冲突或评审反馈。
+- `wait-pr-checks.sh`：克制输出等待 PR CI 检查完成，并监测冲突、落后基线、Draft、关闭、基线不匹配与评审反馈等全部 PR 异常。
+- `wait-pr-merge.sh`：克制输出等待 PR 合并，并监测关闭、冲突、落后基线、CI 失败、Draft、规则阻断、基线不匹配与评审反馈。
 
 ## 文件地图
 
