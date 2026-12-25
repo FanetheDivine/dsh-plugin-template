@@ -57,5 +57,5 @@
 | 6 | `mergeStateStatus === "BEHIND"` 或 `isBehind === true` | 打印 `BEHIND` 并退出 `1` | stdout `BEHIND`，退出 `0` |
 | 7 | `CHANGES_REQUESTED` 新转入或 `feedbackMap` 出现新增/编辑的非 bot 有效反馈 | 打印 `FEEDBACK` 并退出 `1` | stdout `FEEDBACK`，退出 `0` |
 | 8 | 检查失败/取消/超时/启动失败/过时/错误，或 `mergeStateStatus === "UNSTABLE"` 且无 pending | 逐项打印 `FAILED: ...` 并退出 `1` | stderr 打印失败项，stdout `CHECKS_FAILED`，退出 `0` |
-| 9 | `mergeStateStatus === "BLOCKED"`、`mergeable === "MERGEABLE"`、无 pending/失败检查、`reviewDecision !== "REVIEW_REQUIRED"` 且 `blockedStreak >= 2` | 继续等待检查完成 | stderr 打印原因，stdout `BLOCKED`，退出 `0` |
+| 9 | `mergeStateStatus === "BLOCKED"`、`mergeable === "MERGEABLE"`、无 pending/失败检查、`reviewDecision` 为 `""` 或 `"APPROVED"` 且 `blockedStreak >= 2` | 继续等待检查完成 | stderr 打印原因，stdout `BLOCKED`，退出 `0` |
 | 10 | 全部检查通过（仅 `wait-pr-checks.sh`） | 打印 `PASS: <N> check(s) completed` 并退出 `0` | 继续等待合并 |

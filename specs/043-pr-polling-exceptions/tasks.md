@@ -38,9 +38,9 @@
 
 ### Implementation for User Story 2
 
-- [ ] T005 [US2] 在 `.specify/scripts/wait-pr-merge.sh` 中新增 `--base-branch` 参数，扩展初始 `gh pr view` 查询字段并写入 `$TMP_DIR/baseline.json`（含 `PRBaseline.reviewDecision`、`PRBaseline.expectedBaseBranch`、`PRBaseline.baseRefOid`、`PRBaseline.headRefOid`、`PRBaseline.feedbackMap`），过滤 bot 与无正文 `APPROVED` 评审
-- [ ] T006 [US2] 在 `.specify/scripts/wait-pr-merge.sh` 的轮询循环内通过单次 `node -e` 维护 `PRPollCache.checkedBaseOid`、`PRPollCache.checkedHeadOid`、`PRPollCache.isBehind` 与 `PRPollCache.blockedStreak`，完整解析 `statusCheckRollup`（`CheckRun` 与 `StatusContext`）及 `mergeStateStatus`，输出终态令牌 `MERGED`、`CLOSED <closedAt>`、`BASE_MISMATCH <actual>`、`CONFLICTING`、`DRAFT`、`BEHIND`、`FEEDBACK`、`CHECKS_FAILED`、`BLOCKED`，保持原则 VII 克制输出
-- [ ] T007 [US2] 按 `specs/043-pr-polling-exceptions/quickstart.md` 步骤 3 在隔离临时 git 仓库与 `WORKTREE_GH` 桩脚本中验证 `.specify/scripts/wait-pr-merge.sh` 全部验收场景与误报防护
+- [X] T005 [US2] 在 `.specify/scripts/wait-pr-merge.sh` 中新增 `--base-branch` 参数，扩展初始 `gh pr view` 查询字段并写入 `$TMP_DIR/baseline.json`（含 `PRBaseline.reviewDecision`、`PRBaseline.expectedBaseBranch`、`PRBaseline.baseRefOid`、`PRBaseline.headRefOid`、`PRBaseline.feedbackMap`），过滤 bot 与无正文 `APPROVED` 评审
+- [X] T006 [US2] 在 `.specify/scripts/wait-pr-merge.sh` 的轮询循环内通过单次 `node -e` 维护 `PRPollCache.checkedBaseOid`、`PRPollCache.checkedHeadOid`、`PRPollCache.isBehind` 与 `PRPollCache.blockedStreak`，完整解析 `statusCheckRollup`（`CheckRun` 与 `StatusContext`）及 `mergeStateStatus`，输出终态令牌 `MERGED`、`CLOSED <closedAt>`、`BASE_MISMATCH <actual>`、`CONFLICTING`、`DRAFT`、`BEHIND`、`FEEDBACK`、`CHECKS_FAILED`、`BLOCKED`，保持原则 VII 克制输出
+- [X] T007 [US2] 按 `specs/043-pr-polling-exceptions/quickstart.md` 步骤 3 在隔离临时 git 仓库与 `WORKTREE_GH` 桩脚本中验证 `.specify/scripts/wait-pr-merge.sh` 全部验收场景与误报防护
 
 **Checkpoint**: `wait-pr-merge.sh` 覆盖全部 9 类终态与 PR 异常，正常审批等待与检查重跑场景误报率为 0。
 

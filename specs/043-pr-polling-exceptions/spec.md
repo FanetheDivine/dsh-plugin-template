@@ -83,7 +83,7 @@
 - **FR-003**: `wait-pr-checks.sh` 与 `wait-pr-merge.sh` MUST 同时支持通过 `mergeStateStatus === "BEHIND"` 以及 `baseRefOid` 与 `headRefOid` 祖先关系（本地 git `merge-base --is-ancestor` 核验与模拟环境变化回退）识别「未同步到最新主分支」。
 - **FR-004**: `wait-pr-checks.sh` 与 `wait-pr-merge.sh` MUST 支持可选 `--base-branch <NAME>` 参数校验目标基线分支，并在等待期间监测 `baseRefName` 意外变更（`BASE_MISMATCH`）。
 - **FR-005**: `wait-pr-merge.sh` MUST 解析 `statusCheckRollup`（覆盖 `CheckRun` 与 `StatusContext`）与 `mergeStateStatus === "UNSTABLE"`，在合并等待期间发现检查失败、取消、超时、需人工操作、启动失败、过时或错误时立即输出 `CHECKS_FAILED`。
-- **FR-006**: `wait-pr-merge.sh` MUST 仅在 `mergeable === "MERGEABLE"`、无 pending/失败检查且 `reviewDecision !== "REVIEW_REQUIRED"` 的条件下连续观察到 `mergeStateStatus === "BLOCKED"` 时报告 `BLOCKED`，避免在等待审批或 CI 运行期间误报。
+- **FR-006**: `wait-pr-merge.sh` MUST 仅在 `mergeable === "MERGEABLE"`、无 pending/失败检查且 `reviewDecision` 为空或 `APPROVED` 的条件下连续观察到 `mergeStateStatus === "BLOCKED"` 时报告 `BLOCKED`，避免在等待审批、等待复审或 CI 运行期间误报。
 - **FR-007**: `wait-pr-checks.sh` 与 `wait-pr-merge.sh` MUST 过滤 bot 评审/评论及无正文纯 `APPROVED` 评审，并在检测到新转为 `CHANGES_REQUESTED`、新增非 bot 评审/评论或已有非 bot 评审/评论正文变更时触发 `FEEDBACK`（`wait-pr-merge.sh` 启动时若已为 `CHANGES_REQUESTED` 不在首轮误报）。
 - **FR-008**: `wait-pr-checks.sh` 与 `wait-pr-merge.sh` MUST 遵守宪章原则 VII 克制输出规范，并在每轮轮询中保持最多 1 次 `node -e` 进程调用。
 - **FR-009**: `.dsh/skills/speckit-worktree-finish/SKILL.md` MUST 为上述全部 PR 异常定义明确的恢复或停止动作，包括在重启同步前合入外部更新的远程分支提交。
