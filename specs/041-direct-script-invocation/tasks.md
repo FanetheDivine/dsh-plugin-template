@@ -56,10 +56,10 @@
 
 **Independent Test**: 触发脚本用法与环境错误提示，输出中的命令使用 `./<script>.sh`；`setup-env.sh` 输出的后续命令不带 `bash`。
 
-- [ ] T017 [P] [US2] 修改 `.dsh/skills/real-device-test/scripts/gui-down.sh` 用法注释与参数错误提示为 `./gui-down.sh`
-- [ ] T018 [P] [US2] 修改 `.dsh/skills/real-device-test/scripts/gui-up.sh` 用法注释与参数错误提示为 `./gui-up.sh`，并将两处内部 `bash "$SCRIPTS_DIR/gui-down.sh"` 改为直接执行
-- [ ] T019 [P] [US2] 修改 `.dsh/skills/real-device-test/scripts/setup-env.sh` 顶部用法、参数错误与输出命令为 `./setup-env.sh`、`"$SCRIPTS_DIR/gui-up.sh"`、`"$SCRIPTS_DIR/gui-down.sh"`
-- [ ] T020 [P] [US2] 修改 `.dsh/skills/real-device-test/scripts/browser-test.mjs` 中 `RDT_GUI_URL` 错误提示为 `eval "$(./gui-up.sh <profile名>)"`
+- [X] T017 [P] [US2] 修改 `.dsh/skills/real-device-test/scripts/gui-down.sh` 用法注释与参数错误提示为 `./gui-down.sh`
+- [X] T018 [P] [US2] 修改 `.dsh/skills/real-device-test/scripts/gui-up.sh` 用法注释与参数错误提示为 `./gui-up.sh`，并将两处内部 `bash "$SCRIPTS_DIR/gui-down.sh"` 改为直接执行
+- [X] T019 [P] [US2] 修改 `.dsh/skills/real-device-test/scripts/setup-env.sh` 顶部用法、参数错误与输出命令为 `./setup-env.sh`、`"$SCRIPTS_DIR/gui-up.sh"`、`"$SCRIPTS_DIR/gui-down.sh"`
+- [X] T020 [P] [US2] 修改 `.dsh/skills/real-device-test/scripts/browser-test.mjs` 中 `RDT_GUI_URL` 错误提示为 `eval "$(./gui-up.sh <profile名>)"`
 
 **Checkpoint**: 脚本提示与输出不再出现 `bash` 前缀，脚本内部直接调用 `gui-down.sh`。
 
