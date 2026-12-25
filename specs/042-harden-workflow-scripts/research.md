@@ -24,3 +24,36 @@
   - 原则 IV：交付前运行 `pnpm format && pnpm run full-check`。
   - 原则 V：脚本与文档仅使用仓库内相对路径或公开引用。
   - 原则 VII：所有脚本保持非 TTY 安全的克制输出，轮询脚本在状态未变化周期输出 0 行。
+
+## Technical Decisions
+
+### Decision 1: `finish-worktree.sh` 已注册校验与清理顺序
+
+- **Decision**: 从 `git -C "$WT_PATH" worktree list --porcelain` 解析全部 `worktree` 条目，用 `(cd "$entry" && pwd)` 统一规范化路径，拒绝第一项（主工作区）和未匹配任何关联 worktree 的路径。`--merged` 模式在前置校验后先删本地 worktree（`git -c core.longpaths=true worktree remove --force`，stdout 重定向到 stderr，保留 stderr；失败后回退 `fs.rmSync(..., { recursive: true, force: true, maxRetries: 5, retryDelay: 500 })` 并 `worktree prune`）和本地分支，最后删远程分支；远程失败记入 `WARNINGS` 并退出 `5`。
+- **Rationale**: 规范化比较兼容 Windows Git Bash 的 `D:/` 与 `/d/` 路径差异；本地先清理可避免远程已删而本地残留的不一致状态；`WARNINGS` 与退出码 `5` 与文件顶部注释及 `--abandon` 模式保持一致。
+- **Alternatives considered**:
+  - 仅靠 `[[ -f "$WT_PATH/.git" ]]` 判断：半删除目录若残留 `.git` 文件仍会通过，不如比对 `git worktree list --porcelain` 权威。
+  - 保持远程先删：本地长路径或瞬时占用失败时会造成远程分支已删但本地残留，重试困难。
+
+### Decision 2: `create-worktree.sh` 占号前路径检查与回收
+
+- **Decision**: 在占号循环内、创建本地分支与推送远程前校验 `[[ ! -e "$MAIN_WORKTREE/worktrees/$FEATURE_NAME" ]]`；占号后任何步骤失败均调用 `release_claim "$BRANCH_NAME"`。
+- **Rationale**: 在产生任何远程副作用前拦截本地目录冲突，保证失败后零残留。
+- **Alternatives considered**:
+  - 将 `worktrees/` 目录纳入最大编号计算：会把已删除或废弃的残留目录误算作有效 spec 编号，隐藏本地垃圾目录问题。
+
+### Decision 3: `wait-pr-merge.sh` 反馈基线与单次 Node 解析协议
+
+- **Decision**: 基线同时采集 `reviewDecision` 与过滤 bot 后的 `reviews + comments` 总数。bot 判定为 `author.is_bot === true` 或 `author.login` 匹配 `/\[bot\]$/i`，保留 PR 作者/仓库所有者评论触发 `FEEDBACK`。三个轮询脚本每轮循环只调用一次 `node -e`，以按行输出的简单协议（首行为 `kind`，后续行为字段或已格式化输出行）交由 bash `read` 消费。
+- **Rationale**: 解决 `CHANGES_REQUESTED` 状态重启死循环，兼容单人维护者在自己 PR 下留言的工作流，同时将 Windows 下每轮 Node 进程启动次数从 3-4 次降为 1 次。
+- **Alternatives considered**:
+  - 忽略 PR 作者评论：在单人维护仓库中会导致仓库所有者在自己 PR 下留言时无法触发 `FEEDBACK`。
+  - 全部轮询脚本改用 Node 重写：改动面大且改变 `.sh` 入口约定，单次 `node -e` 已足够消除重复进程启动开销。
+
+### Decision 4: `real-device-test` 脚本参数兼容与 `--clean` 隔离校验
+
+- **Decision**: 三个脚本统一采用 `#!/usr/bin/env bash` 与 `-h | --help`。`setup-env.sh` 仓库路径默认 `$PWD`，新增 `--profile <name>` 选项并保留 `[<repo> [profile]]` 位置参数兼容；`gui-up.sh` 与 `gui-down.sh` 缺省 profile 取 `$RDT_PROFILE`。`gui-down.sh --clean` 在停进程（或确认无 `gui.pid`）后，用 Node 校验 `$RDT_RUN_ROOT` 非根目录、包含 `$DSH_HOME` 且不与 `~/.dsh`、`os.homedir()`、`$RDT_REPO` 或当前 git 仓库（含主仓库）重叠，再以带重试的 `fs.rmSync` 删除。
+- **Rationale**: 简化常用命令的同时保持向后兼容，`--clean` 沿用四重隔离不变量防止误删宿主或仓库目录。
+- **Alternatives considered**:
+  - 仅用 `rm -rf "$RDT_RUN_ROOT"`：缺少隔离校验且 Windows 停进程后易遇到瞬时 `EPERM`。
+
